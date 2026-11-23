@@ -119,24 +119,25 @@ h1{margin-top:12px;font-size:clamp(40px,6.2vw,80px);font-weight:800;line-height:
     </div>
     <div class="grid">
       <div class="tile">
-        <p class="label">Videos this month</p>
-        <p class="big"><span id="d-used"></span><small> / <span id="d-incl"></span> used</small></p>
+        <p class="label" id="d-vlabel">Videos this month</p>
+        <p class="big"><span id="d-used"></span><small> / <span id="d-incl"></span> <span id="d-word">used</span></small></p>
         <div class="meter" aria-hidden="true"><b id="d-bar"></b></div>
         <p class="sub" id="d-left"></p>
       </div>
       <div class="tile">
         <p class="label">Package</p>
         <p class="big" id="d-pack" style="font-size:clamp(28px,3vw,40px)"></p>
-        <p class="sub">Renews on <b id="d-renew" style="color:var(--cream)"></b></p>
+        <p class="sub" id="d-renewrow">Renews on <b id="d-renew" style="color:var(--cream)"></b></p>
         <p class="sub">Revisions used: <b id="d-rev" style="color:var(--cream)"></b></p>
       </div>
       <div class="tile">
         <p class="label">Payments</p>
-        <div class="rows">
+        <div class="rows" id="d-payrows">
           <div class="row">Deposit <span class="pill" id="d-dep"></span></div>
           <div class="row">Balance <span class="pill" id="d-bal"></span></div>
         </div>
-        <p class="sub">Package price: <b id="d-price" style="color:var(--cream)"></b></p>
+        <div class="rows" id="d-freerow" hidden><div class="row">Nothing to pay <span class="pill ok">Free</span></div></div>
+        <p class="sub" id="d-pricerow">Package price: <b id="d-price" style="color:var(--cream)"></b></p>
       </div>
     </div>
     <div class="actions">
@@ -164,8 +165,16 @@ function fmtDate(d){if(!d)return '—';const t=new Date(d+'T00:00:00');return is
 function showDash(c){
   $('d-name').textContent=c.name||'Your brand';$('d-status').textContent=c.status||'Active';
   $('d-used').textContent=c.delivered;$('d-incl').textContent=c.included||'—';
-  const left=Math.max(0,(c.included||0)-c.delivered);$('d-left').textContent=c.included?(left?left+' video'+(left>1?'s':'')+' left this month':'All videos used this month'):'';
+  // One-off jobs (Single Video) are not monthly, so they get one-off wording.
+  const oneOff=/single/i.test(c.package||''),left=Math.max(0,(c.included||0)-c.delivered),many=(c.included||0)>1;
+  $('d-vlabel').textContent=oneOff?(many?'Your videos':'Your video'):'Videos this month';
+  $('d-word').textContent=oneOff?'delivered':'used';
+  $('d-left').textContent=!c.included?'':oneOff?(left?left+' video'+(left>1?'s':'')+' in progress':(many?'Your videos are ready':'Your video is ready')):(left?left+' video'+(left>1?'s':'')+' left this month':'All videos used this month');
   $('d-pack').textContent=c.package||'—';$('d-renew').textContent=fmtDate(c.renewal);$('d-rev').textContent=c.revisions;
+  $('d-renewrow').hidden=oneOff||!c.renewal;
+  // Free work ($0 or "Free"): no deposit or balance to chase.
+  const free=/^\s*\$?\s*0+(\.0+)?\s*$/.test(String(c.price))||/free/i.test(String(c.price));
+  $('d-payrows').hidden=free;$('d-freerow').hidden=!free;$('d-pricerow').hidden=free;
   const pill=(el,yes)=>{el.textContent=yes?'Paid':'Pending';el.className='pill '+(yes?'ok':'wait')};
   pill($('d-dep'),/^y/i.test(c.deposit));pill($('d-bal'),/^y/i.test(c.balance));$('d-price').textContent=c.price||'—';
   const f=$('d-files');if(c.drive){f.href=c.drive;f.hidden=false}else f.hidden=true;
