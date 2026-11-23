@@ -275,6 +275,13 @@ body.past-hero .sticker:hover{transform:rotate(0) scale(1.06);box-shadow:0 14px 
 .offer-pop .btn{width:100%}
 .plan .bonus{margin-top:-8px;font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--mist)}
 .plan .bonus b{color:var(--cream)}
+.plan .bonus{text-wrap:balance}
+.plan.main .bonus{color:#0c2952b3}
+.plan.main .bonus b{color:var(--navy)}
+.bar::before{content:"";position:absolute;inset:0 0 auto;height:calc(env(safe-area-inset-top,0px) + 118px);background:linear-gradient(180deg,#081d3cf2 0%,#081d3cb8 52%,#081d3c00 100%);opacity:0;transition:opacity .35s;pointer-events:none;z-index:-1}
+body.past-hero .bar::before{opacity:1}
+body.menu-on .bar::before{opacity:0}
+body.past-hero.at-foot .sticker{opacity:0;pointer-events:none;transform:rotate(-30deg) scale(.4)}
 
 @media(max-width:560px){.custom{padding:24px 22px}.custom .btn{width:100%}}
 
@@ -581,6 +588,8 @@ function showOffer(){show(`<div class="offer-pop"><p class="label">New client of
 document.getElementById('offer-sticker').addEventListener('click',showOffer);
 // The offer sticker stays off the opening screen (it would cover the hero text) and pops in once you scroll.
 {const st=()=>document.body.classList.toggle('past-hero',scrollY>innerHeight*.3);addEventListener('scroll',st,{passive:true});st()}
+// Hide the sticker over the footer so it never covers the footer links.
+{const fb=document.querySelector('.foot-band');if(fb&&'IntersectionObserver' in window)new IntersectionObserver(e=>document.body.classList.toggle('at-foot',e[0].isIntersecting)).observe(fb)}
 {const op=location.pathname.replace(/\/+$/,'').toLowerCase()==='/offer'||location.hash==='#offer';
  if(op){try{history.replaceState(null,'','/')}catch(e){}addEventListener('load',()=>setTimeout(showOffer,400),{once:true})}}
 document.querySelectorAll('[data-legal]').forEach(b=>b.addEventListener('click',()=>showLegal(b.dataset.legal)));
