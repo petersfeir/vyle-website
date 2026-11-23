@@ -15,6 +15,20 @@ gtag('js',new Date());gtag('config','G-0S7D8YQK2B');
 // Load the Analytics script once the page has finished loading, so it never slows the first view.
 addEventListener('load',function(){setTimeout(function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-0S7D8YQK2B';document.head.appendChild(s)},1200)});
 </script>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1663689204719617');
+fbq('track','PageView');
+// Every tap on a WhatsApp button counts as a lead ("Contact") for Meta ads.
+document.addEventListener('click',function(e){
+  if(e.target.closest&&e.target.closest('a[href*="wa.me"]')&&window.fbq)fbq('track','Contact');
+},true);
+</script>
 <link rel="icon" href="favicon.ico?v=2" sizes="48x48">
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="favicon-96.png?v=2" type="image/png" sizes="96x96">
@@ -565,7 +579,7 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden)kick
 <script>
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const legal={
-  privacy:['Privacy','This site has no forms. We use Google Analytics to count visits and see which pages people view; it uses cookies and does not tell us who you are. The WhatsApp, email, Calendly, Instagram and TikTok links open those services, and what you share there is handled by them and by VYLE when we reply. Fonts load from Google Fonts.'],
+  privacy:['Privacy','This site has no forms. We use Google Analytics to count visits and see which pages people view; it uses cookies and does not tell us who you are. We also use the Meta Pixel to measure our Facebook and Instagram ads, for example how many people tap WhatsApp after seeing an ad. Meta may use cookies for this; you can manage it in your Facebook or Instagram ad settings. The WhatsApp, email, Calendly, Instagram and TikTok links open those services, and what you share there is handled by them and by VYLE when we reply. Fonts load from Google Fonts.'],
   terms:['Terms','Brands listed under "Noticed by" interacted with VYLE posts; these are not paid partnerships or endorsements. Pieces marked Concept in the portfolio were made by VYLE to show our style with well-known products; they were not commissioned by, or affiliated with, those brands. Scope, timing, fees, revisions and usage rights are agreed before work begins.']
 };
 
