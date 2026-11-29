@@ -637,7 +637,7 @@ const WORK=[
   const pad=n=>String(n).padStart(2,'0');
   function build(){deck.innerHTML='';cards=list.map((w,i)=>{const b=document.createElement('button');b.type='button';b.className='card';b.dataset.i=i;
     b.setAttribute('aria-label',w.t+', '+w.svc);
-    b.innerHTML=`<img alt="" decoding="async" width="540" height="960" sizes="(max-width:700px) 56vw, 280px"><span class="card-tag">${w.svc}</span>${w.client?'<span class="card-client">Client work</span>':''}`;deck.appendChild(b);return b});layout()}
+    b.innerHTML=`<img alt="${w.t}, ${w.m}" decoding="async" width="540" height="960" sizes="(max-width:700px) 56vw, 280px"><span class="card-tag">${w.svc}</span>${w.client?'<span class="card-client">Client work</span>':''}`;deck.appendChild(b);return b});layout()}
   function layout(){
     const n=list.length;
     cards.forEach((c,i)=>{let o=i-cur;if(o>n/2)o-=n;if(o<-n/2)o+=n;const a=Math.abs(o);
