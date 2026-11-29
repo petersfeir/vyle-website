@@ -1,0 +1,783 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>VYLE | من الفكرة إلى الأثر</title>
+<meta name="facebook-domain-verification" content="hyghgnc5yte5473y68vymurur8fi2r" />
+<meta name="description" content="VYLE وكالة إبداعية يديرها فريق بشري في بيروت، نعمل حول العالم في الهوية البصرية ومونتاج الفيديو والإبداع بالذكاء الاصطناعي.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap">
+<!-- Google Analytics -->
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+gtag('js',new Date());gtag('config','G-0S7D8YQK2B');
+// Load the Analytics script once the page has finished loading, so it never slows the first view.
+addEventListener('load',function(){setTimeout(function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-0S7D8YQK2B';document.head.appendChild(s)},1200)});
+</script>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1663689204719617');
+fbq('track','PageView');
+// Every tap on a WhatsApp button counts as a lead ("Contact") for Meta ads.
+document.addEventListener('click',function(e){
+  if(e.target.closest&&e.target.closest('a[href*="wa.me"]')&&window.fbq)fbq('track','Contact');
+},true);
+</script>
+<link rel="icon" href="favicon.ico?v=2" sizes="48x48">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="favicon-96.png?v=2" type="image/png" sizes="96x96">
+<link rel="canonical" href="https://vylelb.com/">
+<meta property="og:title" content="VYLE | Ideas Into Impact">
+<meta property="og:description" content="Branding, video editing and AI creative. A human-run creative agency based in Beirut.">
+<meta property="og:url" content="https://vylelb.com/">
+<meta property="og:image" content="https://vylelb.com/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="VYLE: Ideas into impact. Branding, video editing, AI creative.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VYLE">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="VYLE | Ideas Into Impact">
+<meta name="twitter:description" content="Branding, video editing and AI creative. A human-run creative agency based in Beirut.">
+<meta name="twitter:image" content="https://vylelb.com/assets/og-image.jpg">
+<meta name="theme-color" content="#081d3c">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+<link rel="manifest" href="site.webmanifest?v=2">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"VYLE","url":"https://vylelb.com/","logo":"https://vylelb.com/icon-512.png","image":"https://vylelb.com/assets/og-image.jpg","slogan":"Ideas into impact.","description":"Human-run creative agency based in Beirut, working worldwide on branding, video editing and AI creative. Currently growing 5 brands.","email":"info.vyle.lb@gmail.com","telephone":"+96170508546","address":{"@type":"PostalAddress","addressLocality":"Beirut","addressCountry":"LB"},"areaServed":"Worldwide","sameAs":["https://www.instagram.com/vyle.lb/","https://www.tiktok.com/@vyle.lb"],"knowsAbout":["Branding","Video editing","AI creative"],"makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Branding"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Video Editing"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"AI Creative"}}]}
+</script>
+<style>
+body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+/* Layout: one looping film fixed behind the whole page. Every block slides in from the
+   left or the right as it scrolls into view and slides back out when it leaves.
+   Opening, Services, brand line, Portfolio, Packages, About, contact.
+   Navy and cream only. Montserrat only. */
+:root{
+  color-scheme:light;
+  --navy:#0c2952;
+  --deep:#081d3c;
+  --cream:#faf4eb;
+  --soft:#a9bcd8;      /* secondary text over the film */
+  --mist:#a9bcd8;      /* secondary text on navy */
+  --line:#faf4eb26;
+  --dline:#faf4eb24;
+  --silver:#c9d2df;
+  --font:'Montserrat','Segoe UI',Arial,sans-serif;
+  --gl:max(24px,env(safe-area-inset-left,0px));
+  --gr:max(24px,env(safe-area-inset-right,0px));
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 84px)}
+body{overflow-x:clip}
+body{background:var(--deep);color:var(--cream);font:16px/1.6 var(--font);-webkit-font-smoothing:antialiased}
+.film{position:fixed;inset:0;z-index:-2;width:100%;height:100%;display:block;object-fit:cover;object-position:center;background:var(--deep)}
+.tint{position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,#081d3cd9 0%,#081d3c59 55%,transparent 85%),#081d3c;opacity:.4;transition:opacity .3s linear}
+/* Slide in from a side; slide back out when the block leaves the screen. */
+[data-from]{opacity:0;transition:transform .9s cubic-bezier(.2,.75,.2,1),opacity .7s ease;transition-delay:var(--d,0s);will-change:transform,opacity}
+[data-from="left"]{transform:translateX(-90px)}
+[data-from="right"]{transform:translateX(90px)}
+/* Soft entrance: comes into focus and settles instead of sliding. */
+[data-from="fade"]{transform:scale(1.07);filter:blur(16px);transition:transform 1.8s cubic-bezier(.2,.7,.2,1),opacity 1.3s ease,filter 1.5s ease}
+[data-from="fade"].in{filter:blur(0)}
+[data-from].in{opacity:1;transform:none}
+body::after{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.06;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+h1,h2,h3,p,ul{margin:0}
+ul{padding:0;list-style:none}
+.wrap{max-width:1280px;margin:0 auto;padding-left:var(--gl);padding-right:var(--gr)}
+.label{font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
+
+/* Corner bar */
+.bar{position:fixed;inset:0 0 auto;z-index:20;padding-top:env(safe-area-inset-top,0px);color:var(--cream);transition:background .3s}
+.bar .menu-btn{padding:4px 4px 4px 16px;border-radius:30px;background:#0c2952b3;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.bar .menu-btn i{border-color:#faf4eb80}
+.bar .logo{filter:drop-shadow(0 1px 8px #081d3c)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;max-width:none}
+.logo{width:78px;display:block}
+.logo svg{display:block;width:100%;height:auto;fill:currentColor}
+.menu-btn{display:flex;align-items:center;gap:14px}
+/* Live counter beside the menu: brands growing with us. Update data-to when the number grows. */
+.bar-right{display:flex;align-items:center;gap:10px}
+.stat-pill{display:flex;align-items:center;gap:10px;height:52px;padding:0 18px;border-radius:30px;background:#0c2952b3;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--cream);font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
+.stat-pill b{font-size:18px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;min-width:1ch;text-align:right}
+.stat-pill i{width:7px;height:7px;border-radius:50%;background:#7fe0a8;box-shadow:0 0 0 0 #7fe0a880;animation:live 2.2s ease-out infinite}
+@keyframes live{0%{box-shadow:0 0 0 0 #7fe0a899}70%,100%{box-shadow:0 0 0 9px #7fe0a800}}
+.menu-btn i,.close i{display:grid;place-items:center;width:44px;height:44px;border:1px solid currentColor;border-radius:50%;font-style:normal;font-size:15px}
+.menu-btn i::before{content:"";width:16px;height:6px;border-block:1.5px solid currentColor}
+
+/* Full-screen menu */
+.nav{position:fixed;inset:0;z-index:30;background:transparent;color:var(--cream);isolation:isolate;overflow:hidden;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 14px) var(--gr) calc(env(safe-area-inset-bottom,0px) + 28px) var(--gl);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.nav.open{opacity:1;visibility:visible}
+.nav-top{display:flex;justify-content:space-between;align-items:center;height:72px;margin-top:-14px}
+.close{display:flex;align-items:center;gap:14px}
+.nav ol{list-style:none;margin:auto 0;padding:0;display:grid;gap:4px}
+.nav::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#081d3ce0 0%,#081d3c80 55%,#081d3c40 100%)}
+/* The menu sits over the same landing film, which keeps playing: page content is hidden while it is open. */
+body.menu-on>:not(.film):not(.tint):not(.nav):not(script){visibility:hidden}
+body.menu-on .tint{opacity:.4!important}
+@media(max-aspect-ratio:4/5){.nav::before{background:linear-gradient(180deg,#081d3cb3 0%,#081d3c73 45%,#081d3c66 70%,#081d3cd9 100%)}}
+.nav ol a{display:flex;align-items:baseline;gap:16px;padding-block:5px;font-size:clamp(24px,3.6vw,42px);font-weight:800;letter-spacing:-.04em;line-height:1.1}
+.nav ol a span{font-size:12px;font-weight:600;letter-spacing:.14em;color:var(--mist)}
+.nav ol a:hover{color:var(--mist)}
+.nav-foot{display:flex;flex-wrap:wrap;gap:10px 28px;color:var(--mist)}
+/* Client login: in the top bar on wider screens, as a button in the menu on every screen. */
+.bar-login{display:inline-flex;align-items:center;gap:9px;height:52px;padding:0 18px;border-radius:30px;background:#0c2952b3;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--cream);transition:background .2s}
+.bar-login:hover{background:var(--navy)}
+.bar-login svg,.nav-login svg{width:12px;height:12px;fill:currentColor;flex:none}
+.nav ol li.li-login{margin-top:18px}
+.nav ol a.nav-login{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 20px;border:1px solid #faf4eb80;border-radius:30px;font-size:11px;font-weight:700;letter-spacing:.2em;line-height:1;color:var(--cream);transition:background .2s,color .2s}
+.nav ol a.nav-login:hover{background:var(--cream);color:var(--navy)}
+@media(max-width:760px){.bar-login{display:none}}
+
+.nav-foot a:hover{color:var(--cream)}
+
+/* Opening */
+.hero{position:relative;height:100svh;min-height:560px}
+.hero-in{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:calc(env(safe-area-inset-bottom,0px) + clamp(28px,5vw,56px))}
+.hero-in .wrap{width:100%;max-width:none}
+h1{font-size:clamp(40px,6.2vw,92px);line-height:.95;letter-spacing:-.045em;font-weight:800}
+.hero .sub{margin-top:20px;color:var(--mist)}
+.quick{display:grid;grid-template-columns:repeat(2,minmax(0,200px));gap:12px}
+.quick a{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;border:1px solid var(--dline)}
+.quick img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.quick a:hover img{transform:scale(1.05)}
+.quick span{position:absolute;left:8px;right:8px;bottom:8px;display:flex;justify-content:space-between;align-items:center;padding:7px 10px;background:var(--cream);color:var(--navy);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+
+/* Sections */
+.sec{padding-block:clamp(64px,8vw,112px)}
+.navy{background:transparent}
+.head{display:grid;grid-template-columns:1fr auto;align-items:end;gap:20px;margin-bottom:clamp(32px,5vw,60px)}
+.num{color:var(--soft)}
+.navy .num{color:var(--mist)}
+h2{font-size:clamp(28px,3.6vw,50px);line-height:1.05;letter-spacing:-.035em;font-weight:800}
+
+/* Portfolio */
+/* Portfolio reel deck: one 9:16 card plays in the centre, the rest fan out behind it in 3D. */
+.reel{--cw:clamp(200px,min(18vw,(100svh - 400px)*9/16),280px);--gap:calc(var(--cw)*.76)}
+.reel-filters{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:clamp(22px,3vw,34px)}
+.reel-filters button{height:38px;padding:0 16px;border:1px solid var(--dline);border-radius:20px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mist);background:#081d3c80;transition:background .2s,color .2s,border-color .2s}
+.reel-filters button:hover{color:var(--cream);border-color:var(--mist)}
+.reel-filters button[aria-pressed="true"]{background:var(--cream);color:var(--navy);border-color:var(--cream)}
+.deck{position:relative;height:calc(var(--cw)*16/9);perspective:1400px;touch-action:pan-y;outline:none;user-select:none;-webkit-user-select:none}
+.deck:focus-visible{outline:2px solid var(--cream);outline-offset:8px}
+.card{position:absolute;left:50%;top:0;width:var(--cw);aspect-ratio:9/16;margin-left:calc(var(--cw)/-2);padding:0;border-radius:18px;overflow:hidden;background:var(--deep);box-shadow:0 30px 60px #0009,0 0 0 1px #faf4eb1f;transition:transform .65s cubic-bezier(.2,.8,.2,1),opacity .5s,filter .5s;will-change:transform}
+.card img,.card video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.card video{opacity:0;transition:opacity .5s}
+.card video.on{opacity:1}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 1px 0 #faf4eb33;pointer-events:none}
+.card-tag{position:absolute;left:12px;bottom:12px;z-index:1;padding:5px 9px;border-radius:12px;background:#081d3cc0;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--cream);opacity:0;transition:opacity .4s}
+.card.now .card-tag{opacity:1}
+.card-client{position:absolute;left:12px;top:12px;z-index:1;padding:5px 9px;border-radius:12px;background:var(--cream);font-size:9px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--navy);box-shadow:0 4px 14px #081d3c59}
+.card.now{cursor:zoom-in}
+.reel-info{display:flex;justify-content:space-between;align-items:end;gap:16px;max-width:620px;margin:clamp(24px,3vw,34px) auto 0}
+.reel-text{min-width:0}
+.reel-text .label{color:var(--mist)}
+.reel-text h3{margin-top:6px;font-size:clamp(20px,2.2vw,28px);font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.reel-ctrl{display:flex;align-items:center;gap:12px;flex:none;font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--mist);font-variant-numeric:tabular-nums}
+.reel-ctrl button{width:46px;height:46px;border:1px solid var(--dline);border-radius:50%;font-size:18px;color:var(--cream);transition:background .2s,color .2s}
+.reel-ctrl button:hover{background:var(--cream);color:var(--navy)}
+.reel-foot{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px 28px;max-width:620px;margin:22px auto 0}
+.reel-foot .btn{gap:10px;background:var(--cream);color:var(--navy);border-color:var(--cream);padding-inline:26px}
+.reel-foot .btn:hover{background:var(--mist)}
+.reel-foot .btn svg{width:10px;height:12px;fill:currentColor}
+dialog.watch{width:min(440px,94vw);padding:18px}
+dialog.watch video{max-height:72svh;aspect-ratio:9/16;border-radius:12px;margin:12px 0 0}
+dialog.watch .btn{width:100%}
+
+/* Brand line */
+.brands{border-block:1px solid var(--line);overflow:hidden;padding-block:26px;display:flex;align-items:center;gap:36px}
+.brands .label{flex:none;color:var(--soft);padding-left:var(--gl)}
+.marquee{display:flex;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee ul{display:flex;flex:none;animation:slide 26s linear infinite}
+.marquee li{font-size:clamp(18px,2vw,26px);font-weight:800;letter-spacing:-.03em;white-space:nowrap;padding-right:64px}
+.marquee li::after{content:"✦";font-size:.5em;margin-left:64px;vertical-align:middle;color:var(--soft)}
+@keyframes slide{to{transform:translateX(-100%)}}
+
+/* Services list */
+.svc li{display:grid;grid-template-columns:140px 1fr 1fr;gap:20px;align-items:baseline;padding-block:clamp(22px,3vw,34px);border-top:1px solid var(--line)}
+.svc li:last-child{border-bottom:1px solid var(--line)}
+.svc h3{font-size:clamp(21px,2.4vw,32px);font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.svc p{color:var(--soft);max-width:26em;font-size:15px}
+
+.svc-cta{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:clamp(28px,4vw,44px)}
+.svc-cta .btn{background:var(--cream);color:var(--navy);border-color:var(--cream);padding-inline:28px}
+.svc-cta .btn:hover{background:var(--mist)}
+.text-link{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mist);border-bottom:1px solid currentColor;padding-bottom:2px}
+.text-link:hover{color:var(--cream)}
+
+/* Packages */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.plan{display:flex;flex-direction:column;gap:18px;padding:30px 28px;border:1px solid var(--dline);min-width:0;background:#081d3cb3}
+.plan.main{background:var(--cream);color:var(--navy);border-color:var(--cream)}
+/* Packages are dealt like cards: they start stacked behind Growth, tilted in 3D,
+   then fan out to their places. Prices count up and Growth gets one light sweep. */
+.plans{perspective:1600px}
+.plan{position:relative;overflow:hidden;opacity:0;transform:translateX(var(--fx)) translateY(46px) rotateY(var(--ry)) scale(.86);filter:blur(6px);transition:transform 1.15s cubic-bezier(.2,.85,.2,1),opacity .6s ease,filter .8s ease;transition-delay:var(--dd)}
+.plan.main{z-index:2}
+.plans.dealt .plan{opacity:1;transform:none;filter:blur(0)}
+.plan.main::after{content:"";position:absolute;inset:-20% auto -20% -60%;width:45%;background:linear-gradient(105deg,transparent,#ffffffb3,transparent);transform:skewX(-18deg);opacity:0;pointer-events:none}
+.plans.dealt .plan.main::after{animation:shine 1.1s ease 1.05s 1 both}
+@keyframes shine{0%{left:-60%;opacity:1}100%{left:120%;opacity:1}}
+.num-to{font-variant-numeric:tabular-nums}
+.plan-top{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:24px}
+.tag{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:4px 8px;background:var(--navy);color:var(--cream)}
+.price{font-size:clamp(34px,3.4vw,44px);font-weight:800;letter-spacing:-.04em;line-height:1}
+.price small{font-size:14px;font-weight:500;letter-spacing:0;opacity:.6}
+.plan ul{display:grid;gap:10px;padding-top:18px;border-top:1px solid var(--dline);flex:1;font-size:14px;align-content:start}
+.plan.main ul{border-color:#0c29521f}
+.plan li{display:flex;gap:12px}
+.plan li::before{content:"";flex:none;width:6px;height:6px;margin-top:9px;background:currentColor;opacity:.6}
+.btn{display:flex;align-items:center;justify-content:center;min-height:50px;padding:12px 20px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border:1px solid currentColor;transition:background .2s,color .2s}
+.plan .btn:hover{background:var(--cream);color:var(--navy)}
+.plan.main .btn{background:var(--navy);color:var(--cream);border-color:var(--navy)}
+.plan.main .btn:hover{background:var(--deep)}
+.plan li.more{font-weight:700}
+.plan li.more::before{content:"+";width:auto;height:auto;margin-top:0;background:none;opacity:1;font-weight:800;line-height:inherit}
+.custom{display:flex;align-items:center;justify-content:space-between;gap:20px 32px;flex-wrap:wrap;margin-top:16px;padding:26px 28px;border:1px solid var(--dline);background:#081d3cb3}
+.custom>div{flex:1 1 320px;min-width:0}
+.custom h3{font-size:clamp(20px,2vw,26px);font-weight:800;letter-spacing:-.03em;line-height:1.15}
+.custom p{margin-top:6px;color:var(--mist);font-size:14px;max-width:34em}
+.custom .btn{background:var(--cream);color:var(--navy);border-color:var(--cream);padding-inline:28px}
+.custom .btn:hover{background:var(--mist)}
+@media(max-width:900px){.custom{max-width:560px}}
+/* Shop teaser: one quiet card, nothing revealed yet. */
+.sec.shop{padding-block:clamp(48px,6vw,84px)}
+.shop-box{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:22px 40px;flex-wrap:wrap;padding:clamp(26px,3.4vw,40px) clamp(24px,3.4vw,44px);border:1px solid var(--dline);background:#081d3cb3}
+.shop-box::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,#faf4eb14 50%,transparent 65%);transform:translateX(-100%);pointer-events:none}
+.shop-box.in::after{animation:sheen 3.6s 1s ease-in-out infinite}
+@keyframes sheen{0%{transform:translateX(-100%)}55%,100%{transform:translateX(100%)}}
+.shop-text{flex:1 1 360px;min-width:0}
+.soon{display:inline-flex;align-items:center;gap:9px;height:30px;padding:0 13px;border:1px solid var(--dline);border-radius:16px;font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--mist)}
+.soon i{width:7px;height:7px;border-radius:50%;background:#7fe0a8;box-shadow:0 0 0 0 #7fe0a880;animation:live 2.2s ease-out infinite}
+@keyframes blink{50%{opacity:.25}}
+.shop-text h3{margin-top:16px;font-size:clamp(24px,3vw,40px);font-weight:800;letter-spacing:-.035em;line-height:1.05}
+.shop-text p:last-child{margin-top:10px;max-width:34em;color:var(--mist);font-size:14px}
+.shop-box .btn{background:var(--cream);color:var(--navy);border-color:var(--cream);padding-inline:32px}
+.shop-box .btn:hover{background:var(--mist)}
+@media(max-width:560px){.shop-box .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){.shop-box.in::after,.soon i{animation:none}}
+.sticker{position:fixed;z-index:25;left:calc(env(safe-area-inset-left,0px) + 20px);bottom:calc(env(safe-area-inset-bottom,0px) + 16px);width:104px;height:104px;padding:0;border:0;border-radius:50%;background:var(--cream);color:var(--navy);box-shadow:0 10px 30px #081d3c66;cursor:pointer;transform:rotate(-10deg);transition:transform .3s,box-shadow .3s,opacity .3s}
+.sticker{opacity:0;pointer-events:none;transform:rotate(-30deg) scale(.4);transition:transform .55s cubic-bezier(.34,1.56,.64,1),box-shadow .3s,opacity .3s}
+body.past-hero .sticker{opacity:1;pointer-events:auto;transform:rotate(-10deg)}
+body.past-hero .sticker:hover{transform:rotate(0) scale(1.06);box-shadow:0 14px 36px #081d3c80}
+.sticker svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 18s linear infinite}
+.sticker text{font-size:9.2px;font-weight:700;letter-spacing:.08em;fill:currentColor}
+.sticker b{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;font-size:24px;font-weight:800;letter-spacing:-.04em;line-height:.9}
+.sticker b small{margin-top:3px;font-size:10px;letter-spacing:.2em}
+@keyframes spin{to{transform:rotate(360deg)}}
+.nav.open~.sticker{opacity:0;pointer-events:none}
+@media(max-width:560px){.sticker{left:calc(env(safe-area-inset-left,0px) + 14px);bottom:calc(env(safe-area-inset-bottom,0px) + 14px);width:74px;height:74px}.sticker text{font-size:9.6px}.sticker b{font-size:18px}.sticker b small{font-size:8px}}
+@media(prefers-reduced-motion:reduce){.sticker svg{animation:none}.sticker{transition:opacity .3s}}
+.offer-pop .label{color:var(--mist)}
+.offer-pop h2{margin-top:10px;font-size:clamp(24px,5vw,30px);line-height:1.08;text-wrap:balance}
+.offer-pop h2 span{color:var(--mist)}
+.offer-deals{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 0;padding:0;list-style:none}
+.offer-deals li{padding:16px;border:1px solid var(--dline);background:#0c295280}
+.offer-deals b{display:block;font-size:30px;font-weight:800;letter-spacing:-.04em;line-height:1;white-space:nowrap}
+.offer-deals span{display:block;margin-top:8px;font-size:13px;color:var(--mist)}
+.offer-pop .how{margin-top:16px}
+.offer-pop .fine{margin-top:8px;font-size:12px}
+.offer-pop .btn{width:100%}
+.plan .bonus{margin-top:-8px;font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--mist)}
+.plan .bonus b{color:var(--cream)}
+.plan .bonus{text-wrap:balance}
+.plan.main .bonus{color:#0c2952b3}
+.plan.main .bonus b{color:var(--navy)}
+.bar::before{content:"";position:absolute;inset:0 0 auto;height:calc(env(safe-area-inset-top,0px) + 118px);background:linear-gradient(180deg,#081d3cf2 0%,#081d3cb8 52%,#081d3c00 100%);opacity:0;transition:opacity .35s;pointer-events:none;z-index:-1}
+body.past-hero .bar::before{opacity:1}
+body.menu-on .bar::before{opacity:0}
+body.past-hero.at-foot .sticker{opacity:0;pointer-events:none;transform:rotate(-30deg) scale(.4)}
+
+@media(max-width:560px){.custom{padding:24px 22px}.custom .btn{width:100%}}
+
+/* About */
+.about{display:block}
+.statement{font-size:clamp(24px,3vw,42px);line-height:1.15;letter-spacing:-.03em;font-weight:800;max-width:18em}
+.statement span{color:var(--soft)}
+
+/* Footer / contact */
+footer{position:relative;overflow:hidden;isolation:isolate;background:transparent;color:var(--cream);padding-top:clamp(72px,10vw,130px)}
+/* Navy band only under the contact call: links, details and legal. */
+.foot-band{background:#081d3ced;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 96px)}
+/* VYLE signature behind "Let's make it happen", with the brand light sweep. */
+footer::before{content:"";position:absolute;z-index:-1;inset:-40% -60%;background:linear-gradient(115deg,transparent 44%,#faf4eb17 50%,transparent 56%);animation:sweep 8s ease-in-out infinite;pointer-events:none}
+@keyframes sweep{0%{transform:translateX(-35%)}60%,100%{transform:translateX(35%)}}
+.cta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:28px;padding-bottom:clamp(48px,7vw,90px)}
+.cta .label{color:var(--mist);margin-bottom:14px}
+.cta-line{font-size:clamp(34px,5.4vw,76px);line-height:1.05;letter-spacing:-.035em;font-weight:800}
+.cta .btn{background:var(--cream);color:var(--navy);border-color:var(--cream);padding-inline:28px}
+.cta .btn:hover{background:var(--mist)}
+.cta-act{display:flex;flex-direction:column;align-items:flex-end;gap:16px}
+.review-link{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--mist);transition:color .2s}
+.review-link:hover{color:var(--cream)}
+.review-link .stars{font-size:11px;letter-spacing:2px;color:var(--cream)}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;padding-block:44px}
+.cols .label{color:var(--mist);margin-bottom:14px}
+.cols li+li{margin-top:6px}
+.cols a:hover{color:var(--mist)}
+.legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;font-size:12px;color:var(--mist)}
+.legal button{text-decoration:underline;text-underline-offset:3px;margin-left:18px}
+
+/* Floating WhatsApp button */
+.wa{position:fixed;z-index:25;right:calc(env(safe-area-inset-right,0px) + 20px);bottom:calc(env(safe-area-inset-bottom,0px) + 20px);display:flex;align-items:center;gap:10px;padding:12px 18px 12px 14px;border-radius:40px;background:var(--cream);color:var(--navy);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;box-shadow:0 10px 30px #081d3c66;transition:transform .25s,box-shadow .25s}
+.wa:hover{transform:translateY(-3px);box-shadow:0 14px 36px #081d3c80}
+.wa svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav.open~.wa{opacity:0;pointer-events:none}
+@media(max-width:560px){.wa{padding:14px}.wa span{display:none}}
+
+/* Dialog */
+dialog{width:min(520px,94vw);max-height:92svh;padding:22px;background:var(--navy);color:var(--cream);border:1px solid var(--dline);overflow:auto}
+dialog::backdrop{background:#081d3ce6;backdrop-filter:blur(8px)}
+dialog video,dialog img{display:block;width:100%;max-height:62svh;object-fit:contain;background:#000;margin:14px 0}
+dialog h2{font-size:24px;letter-spacing:-.03em}
+dialog p{font-size:14px;color:var(--mist)}
+dialog .btn{margin-top:16px;background:var(--cream);color:var(--navy);border-color:var(--cream)}
+.x{float:right;width:40px;height:40px;background:var(--cream);color:var(--navy);font-size:16px;margin:0 0 8px 12px}
+
+@media(max-width:700px){
+  .reel{--cw:min(56vw,250px,(100svh - 330px)*9/16);--gap:calc(var(--cw)*.8)}
+  .reel-filters{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(var(--gl)*-1) calc(var(--gr)*-1);padding-inline:var(--gl) var(--gr);scrollbar-width:none}
+  .reel-filters::-webkit-scrollbar{display:none}
+  .reel-filters button{flex:none}
+  .reel-foot .btn{width:100%}
+}
+@media(max-width:900px){
+  .hero-in .wrap{grid-template-columns:1fr}
+  .quick{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .head{grid-template-columns:1fr auto}
+  .svc li{grid-template-columns:1fr;gap:8px}
+  .plans{grid-template-columns:1fr}
+  .plan{max-width:560px}
+  /* Phones: each card flips up from below as it reaches the screen. */
+  .plan{transform:perspective(900px) rotateX(32deg) translateY(70px) scale(.94);transform-origin:50% 0;transition-delay:0s}
+  .plan.dealt{opacity:1;transform:none;filter:blur(0)}
+  .plan.main.dealt::after{animation:shine 1.1s ease .7s 1 both}
+
+  .cols{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+  .stat-pill{height:44px;padding:0 13px;gap:7px;font-size:9px;letter-spacing:.12em}
+  .stat-pill b{font-size:15px}
+  .hero-in{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 96px)}
+  .menu-btn b{display:none}
+  .bar .menu-btn{padding:4px;border-radius:50%;gap:0}
+  .brands{flex-direction:column;align-items:flex-start;gap:14px}
+  .marquee{width:100%}
+  .cta .btn{width:100%}
+  .cta-act{width:100%;align-items:center}
+  .review-link{font-size:11px;letter-spacing:.02em;gap:8px;white-space:nowrap}
+  .review-link .stars{font-size:10px;letter-spacing:1px}
+  .svc-cta .btn{width:100%}
+  .svc-cta{flex-direction:column;align-items:flex-start}
+  .legal button{margin:0 18px 0 0}
+}
+@media(max-width:400px){.stat-pill .opt{display:none}.bar .logo,.nav-top .logo{width:58px}.stat-pill{padding:0 11px;gap:6px;letter-spacing:.08em}.bar-right{gap:8px}}
+@media(prefers-reduced-motion:reduce){.stat-pill i{animation:none}html{scroll-behavior:auto}*{transition:none!important}.plan{opacity:1!important;transform:none!important;filter:none!important}.plan::after{display:none}.marquee ul{animation:none}footer::before{animation:none;display:none}}
+
+/* Never show the browser's own play button over background or preview videos. */
+video:not([controls])::-webkit-media-controls,video:not([controls])::-webkit-media-controls-panel,video:not([controls])::-webkit-media-controls-overlay-play-button,video:not([controls])::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none;opacity:0!important}
+video:not([controls]){pointer-events:none}
+</style>
+<link rel="alternate" hreflang="en" href="https://vylelb.com/">
+<link rel="alternate" hreflang="ar" href="https://vylelb.com/ar">
+<style>
+/* Arabic: Tajawal for Arabic letters, Montserrat stays for Latin (VYLE, numbers) */
+body,button,input,select,textarea{font-family:'Montserrat','Tajawal',system-ui,sans-serif}
+:lang(ar) *{letter-spacing:0!important}
+h1,h2,h3{line-height:1.25}
+.card-tag{left:auto;right:12px}
+#r-count{direction:ltr;unicode-bidi:isolate}
+</style>
+</head>
+<body>
+<video class="film" id="film" data-film autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+<div class="tint" id="tint"></div>
+
+<header class="bar" id="bar"><div class="wrap">
+  <a class="logo" href="#top" data-home aria-label="VYLE, back to the start"><svg viewBox="249 445 758 364" role="img" aria-label="VYLE"><path d="M253 527H291L371 670L452 527H490L381 722H362Z"/><path d="M497 527H535L614 668L683 527H719L576 805H537L595 702Z"/><path d="M738 449H771V722H738Z"/><path fill-rule="evenodd" d="M1003 636H836C842 669 868 693 902 693C927 693 945 684 964 666L991 680C968 709 940 724 902 724C844 724 802 683 802 626C802 570 844 527 901 527C959 527 1003 568 1003 625ZM836 610H970C963 578 938 557 902 557C869 557 844 576 836 610Z"/></svg></a>
+  <div class="bar-right">
+    <a class="bar-login label" href="/portal/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2h1v7h-9V7zm1.5 0h4V5a2 2 0 0 0-4 0z"/></svg>دخول العملاء</a>
+    <p class="stat-pill" role="img" aria-label="5 brands growing with us"><i aria-hidden="true"></i><b class="num-to" id="helped" data-to="5" aria-hidden="true">5</b><span aria-hidden="true">علامة تجارية <span class="opt">تنمو </span>معنا</span></p>
+    <button class="menu-btn label" type="button" aria-controls="nav" aria-expanded="false" aria-label="Open menu" id="menu-open"><b>القائمة</b><i aria-hidden="true"></i></button>
+  </div>
+</div></header>
+
+<nav class="nav" id="nav" aria-label="Menu">
+  <div class="nav-top">
+    <a class="logo" href="#top" data-home aria-label="VYLE, back to the start"><svg viewBox="249 445 758 364" aria-hidden="true"><path d="M253 527H291L371 670L452 527H490L381 722H362Z"/><path d="M497 527H535L614 668L683 527H719L576 805H537L595 702Z"/><path d="M738 449H771V722H738Z"/><path fill-rule="evenodd" d="M1003 636H836C842 669 868 693 902 693C927 693 945 684 964 666L991 680C968 709 940 724 902 724C844 724 802 683 802 626C802 570 844 527 901 527C959 527 1003 568 1003 625ZM836 610H970C963 578 938 557 902 557C869 557 844 576 836 610Z"/></svg></a>
+    <button class="close label" type="button" id="menu-close">إغلاق <i aria-hidden="true">✕</i></button>
+  </div>
+  <ol>
+    <li><a href="#services">الخدمات</a></li>
+    <li><a href="#portfolio">أعمالنا</a></li>
+    <li><a href="#packages">الباقات</a></li>
+    <li><a href="#shop">المتجر</a></li>
+    <li><a href="#about">من نحن</a></li>
+    <li><a href="#contact">تواصل معنا</a></li>
+    <li class="li-login"><a class="nav-login label" href="/portal/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2h1v7h-9V7zm1.5 0h4V5a2 2 0 0 0-4 0z"/></svg>دخول العملاء <span aria-hidden="true">&rarr;</span></a></li>
+  </ol>
+  <div class="nav-foot label">
+    <a href="https://wa.me/96170508546?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20VYLE%D8%8C%20%D9%88%D8%AC%D8%AF%D8%AA%D9%83%D9%85%20%D8%B9%D8%A8%D8%B1%20%D9%85%D9%88%D9%82%D8%B9%D9%83%D9%85%20%D9%88%D8%A3%D9%88%D8%AF%D9%91%20%D8%A7%D9%84%D8%AA%D8%AD%D8%AF%D8%AB%20%D8%B9%D9%86%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9." target="_blank" rel="noopener" data-where="menu">واتساب</a>
+    <a href="https://www.instagram.com/vyle.lb/" target="_blank" rel="noopener">إنستغرام</a>
+    <a href="https://www.tiktok.com/@vyle.lb" target="_blank" rel="noopener">تيك توك</a>
+    <a href="https://calendly.com/info-vyle-lb" target="_blank" rel="noopener">احجز مكالمة</a>
+    <a href="mailto:info.vyle.lb@gmail.com">البريد الإلكتروني</a>
+  </div>
+</nav>
+
+<script>
+// Pick the sharpest film for the screen: tall phone cut for portrait screens, full HD otherwise.
+(function(){var tall=matchMedia('(max-aspect-ratio: 4/5)').matches;
+document.querySelectorAll('video[data-film]').forEach(function(v){
+  v.poster='assets/'+(tall?'monolith-poster-phone.webp':'monolith-poster.webp');
+  v.src='assets/'+(tall?'monolith-phone.mp4':'monolith-hd.mp4');
+  if(v.autoplay){var p=v.play();if(p)p.catch(function(){})}
+});})();
+
+// iPhone Low Power Mode and some in-app browsers block autoplay and show a play button.
+// The button is hidden; the film starts on the visitor's first touch, tap or key press, and again when they come back to the tab.
+(function(){var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function kick(){if(still)return;document.querySelectorAll('video[data-film],.card video').forEach(function(v){if(v.paused&&v.isConnected){var p=v.play();if(p)p.catch(function(){})}})}
+['touchstart','touchend','pointerdown','click','keydown'].forEach(function(e){addEventListener(e,kick,{passive:true,capture:true})});
+document.addEventListener('visibilitychange',function(){if(!document.hidden)kick()});addEventListener('pageshow',kick);})();
+</script>
+<main id="top">
+<section class="hero" id="hero">
+  <div class="hero-in"><div class="wrap">
+    <div data-from="left">
+      <h1>من الفكرة<br>إلى الأثر.</h1>
+      <p class="sub label">هوية بصرية · مونتاج فيديو · إبداع بالذكاء الاصطناعي</p>
+    </div>
+  </div></div>
+</section>
+
+<section class="sec" id="services">
+  <div class="wrap">
+    <div class="head"><h2 data-from="left" style="--d:.08s">الخدمات</h2></div>
+    <ul class="svc">
+      <li data-from="left"><span class="label num">الهوية</span><h3>الهوية البصرية</h3><p>شعارات وألوان وتصاميم تجعل علامتك مميّزة ومعروفة.</p></li>
+      <li data-from="right"><span class="label num">الحركة</span><h3>مونتاج الفيديو</h3><p>ريلز وإعلانات وفيديوهات للعلامات التجارية تشدّ المشاهد حتى النهاية.</p></li>
+      <li data-from="left"><span class="label num">ذكاء اصطناعي</span><h3>إبداع بالذكاء الاصطناعي</h3><p>صور وفيديوهات واقعية بالذكاء الاصطناعي، بإخراج بشري.</p></li>
+    </ul>
+    <div class="svc-cta">
+      <a class="btn" data-from="left" data-where="services" href="https://wa.me/96170508546?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20VYLE%D8%8C%20%D9%88%D8%AC%D8%AF%D8%AA%D9%83%D9%85%20%D8%B9%D8%A8%D8%B1%20%D9%85%D9%88%D9%82%D8%B9%D9%83%D9%85%20%D9%88%D8%A3%D9%88%D8%AF%D9%91%20%D8%A7%D9%84%D8%AA%D8%AD%D8%AF%D8%AB%20%D8%B9%D9%86%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9." target="_blank" rel="noopener">ابدأ مشروعك</a>
+      <a class="text-link" data-from="right" href="#packages">شاهد الباقات ←</a>
+    </div>
+  </div>
+</section>
+
+<section class="brands" aria-label="Noticed by Swiss Butter, Beirut Beer and Deek Duke" data-from="left">
+  <p class="label">لفتنا انتباه</p>
+  <div class="marquee" aria-hidden="true">
+    <ul><li>Swiss Butter</li><li>Beirut Beer</li><li>Deek Duke</li><li>Swiss Butter</li><li>Beirut Beer</li><li>Deek Duke</li></ul>
+    <ul><li>Swiss Butter</li><li>Beirut Beer</li><li>Deek Duke</li><li>Swiss Butter</li><li>Beirut Beer</li><li>Deek Duke</li></ul>
+  </div>
+</section>
+
+<section class="sec navy" id="portfolio">
+  <div class="wrap">
+    <div class="head"><h2 data-from="left" style="--d:.08s">أعمالنا</h2></div>
+    <!-- Portfolio: pieces are listed in WORK in the script below; files live in assets/work/ (pNN.mp4 full, pNN-p.mp4 preview, pNN.webp cover). -->
+    <div class="reel" data-from="fade" style="--d:.1s">
+      <div class="reel-filters" role="group" aria-label="تصفية الأعمال">
+        <button type="button" data-f="all" aria-pressed="true">الكل</button><button type="button" data-f="client" aria-pressed="false">أعمال العملاء</button><button type="button" data-f="products" aria-pressed="false">منتجات</button><button type="button" data-f="worlds" aria-pressed="false">عوالم الذكاء الاصطناعي</button><button type="button" data-f="ads" aria-pressed="false">إعلانات</button><button type="button" data-f="edits" aria-pressed="false">مونتاج</button>
+      </div>
+      <div class="deck" id="deck" tabindex="0" role="region" aria-roledescription="carousel" aria-label="أعمالنا، استخدم الأسهم للتصفّح"></div>
+      <div class="reel-info">
+        <div class="reel-text" aria-live="polite"><p class="label" id="r-meta"></p><h3 id="r-title"></h3></div>
+        <div class="reel-ctrl"><button type="button" id="r-prev" aria-label="القطعة السابقة">&rarr;</button><span id="r-count">01 / 12</span><button type="button" id="r-next" aria-label="القطعة التالية">&larr;</button></div>
+      </div>
+      <div class="reel-foot"><button class="btn" type="button" id="r-play"><svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0l10 6-10 6z"/></svg>شاهد مع الصوت</button><a class="text-link" href="https://www.instagram.com/vyle.lb/" target="_blank" rel="noopener">المزيد على إنستغرام</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec navy" id="packages">
+  <div class="wrap">
+    <div class="head"><h2 data-from="left" style="--d:.08s">الباقات</h2></div>
+    <div class="plans" id="plans">
+      <div class="plan" style="--fx:calc(100% + 16px);--ry:38deg;--dd:.18s">
+        <div class="plan-top"><p class="label">البداية</p></div>
+        <p class="price"><span class="num-to" data-to="4">4</span><small> فيديوهات / شهرياً</small></p>
+        <p class="bonus"><b>الفيديو الأول مجاناً</b> + خصم 20% على الشهر الأول</p>
+        <ul><li>فيديوهات مونتاج أو فيديوهات وصور بالذكاء الاصطناعي: اختر المزيج الذي يناسبك</li><li>صورة غلاف ونص منشور لكل فيديو</li><li>جولتا تعديل لكل فيديو</li><li>دعم على مدار الساعة لأي تعديل</li><li class="more">والمزيد، حسب احتياجات عملك</li></ul>
+        <a class="btn" href="https://wa.me/96170508546?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20VYLE%D8%8C%20%D8%A3%D9%86%D8%A7%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%A8%D8%AF%D8%A7%D9%8A%D8%A9.%20%D9%87%D9%84%20%D9%8A%D9%85%D9%83%D9%86%D9%83%D9%85%20%D8%A5%D8%B1%D8%B3%D8%A7%D9%84%20%D8%A7%D9%84%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D9%88%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%D8%9F" target="_blank" rel="noopener">اسأل عن باقة البداية</a>
+      </div>
+      <div class="plan main" style="--fx:0px;--ry:0deg;--dd:0s">
+        <div class="plan-top"><p class="label">النمو</p><span class="tag">الأكثر طلباً</span></div>
+        <p class="price"><span class="num-to" data-to="8">8</span><small> فيديوهات / شهرياً</small></p>
+        <p class="bonus"><b>الفيديو الأول مجاناً</b> + خصم 20% على الشهر الأول</p>
+        <ul><li>فيديوهات مونتاج أو فيديوهات وصور بالذكاء الاصطناعي: اختر المزيج الذي يناسبك</li><li>صورة غلاف ونص منشور لكل فيديو</li><li>3 جولات تعديل لكل فيديو</li><li>دعم على مدار الساعة لأي تعديل</li><li class="more">والمزيد، حسب احتياجات عملك</li></ul>
+        <a class="btn" href="https://wa.me/96170508546?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20VYLE%D8%8C%20%D8%A3%D9%86%D8%A7%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D9%86%D9%85%D9%88.%20%D9%87%D9%84%20%D9%8A%D9%85%D9%83%D9%86%D9%83%D9%85%20%D8%A5%D8%B1%D8%B3%D8%A7%D9%84%20%D8%A7%D9%84%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D9%88%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%D8%9F" target="_blank" rel="noopener">اسأل عن باقة النمو</a>
+      </div>
+      <div class="plan" style="--fx:calc(-100% - 16px);--ry:-38deg;--dd:.18s">
+        <div class="plan-top"><p class="label">الاحترافية</p></div>
+        <p class="price"><span class="num-to" data-to="12">12</span><small> فيديوهات / شهرياً</small></p>
+        <p class="bonus"><b>الفيديو الأول مجاناً</b> + خصم 20% على الشهر الأول</p>
+        <ul><li>فيديوهات مونتاج أو فيديوهات وصور بالذكاء الاصطناعي: اختر المزيج الذي يناسبك</li><li>صورة غلاف ونص منشور لكل فيديو</li><li>تعديلات غير محدودة</li><li>مكالمة استراتيجية شهرية</li><li>دعم على مدار الساعة لأي تعديل</li><li class="more">والمزيد، حسب احتياجات عملك</li></ul>
+        <a class="btn" href="https://wa.me/96170508546?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20VYLE%D8%8C%20%D8%A3%D9%86%D8%A7%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%A7%D8%AD%D8%AA%D8%B1%D8%A7%D9%81%D9%8A%D8%A9.%20%D9%87%D9%84%20%D9%8A%D9%85%D9%83%D9%86%D9%83%D9%85%20%D8%A5%D8%B1%D8%B3%D8%A7%D9%84%20%D8%A7%D9%84%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D9%88%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%D8%9F" target="_blank" rel="noopener">اسأل عن الباقة الاحترافية</a>
+      </div>
+    </div>
+    <div class="custom" data-from="fade">
+      <div><h3>تحتاج شيئاً مختلفاً؟</h3><p>كل عمل مختلف. أخبرنا بما تحتاجه ونصمّم لك باقة على مقاسك.</p></div>
+      <a class="btn" href="https://wa.me/96170508546?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20VYLE%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A8%D8%A7%D9%82%D8%A9%20%D9%85%D8%AE%D8%B5%D9%91%D8%B5%D8%A9%20%D9%84%D8%B9%D9%85%D9%84%D9%8A." target="_blank" rel="noopener" data-where="custom package">صمّم باقتي</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec shop" id="shop">
+  <div class="wrap">
+    <div class="head"><h2 data-from="left" style="--d:.08s">المتجر</h2></div>
+    <div class="shop-box" data-from="right">
+      <div class="shop-text">
+        <p class="soon"><i aria-hidden="true"></i>مفتوح الآن</p>
+        <h3>أدوات من صنع VYLE.</h3>
+        <p>مواد مونتاج لصنّاع المحتوى والمحرّرين والعلامات التجارية. حمّلها فوراً واستخدمها مباشرة في أعمالك.</p>
+      </div>
+      <a class="btn" href="https://shop.vylelb.com/" data-where="shop section">زر المتجر <span aria-hidden="true" style="margin-right:10px">&larr;</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="about">
+  <div class="wrap about">
+    <div class="head"><h2 data-from="left" style="--d:.08s">من نحن</h2></div>
+    <p class="statement" data-from="right">نبني العالم البصري خلف العلامات التجارية الحديثة. <span>وكالة إبداعية يديرها فريق بشري، مقرّها بيروت ونعمل حول العالم.</span></p>
+  </div>
+</section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="head"><h2 data-from="left" style="--d:.08s">تواصل معنا</h2></div>
+    <div class="cta">
+      <div data-from="left"><p class="cta-line">لنحقّق<br>ذلك معاً.</p></div>
+      <div class="cta-act" data-from="right">
+        <a class="btn" data-where="contact panel" href="https://wa.me/96170508546?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20VYLE%D8%8C%20%D9%88%D8%AC%D8%AF%D8%AA%D9%83%D9%85%20%D8%B9%D8%A8%D8%B1%20%D9%85%D9%88%D9%82%D8%B9%D9%83%D9%85%20%D9%88%D8%A3%D9%88%D8%AF%D9%91%20%D8%A7%D9%84%D8%AA%D8%AD%D8%AF%D8%AB%20%D8%B9%D9%86%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9." target="_blank" rel="noopener">راسلنا على واتساب</a>
+        <a class="review-link" href="https://g.page/r/CadWk-wgDjI5EBI/review" target="_blank" rel="noopener" data-where="contact panel"><span class="stars" aria-hidden="true">★★★★★</span>عملت معنا؟ اترك تقييماً على Google</a>
+      </div>
+    </div>
+  </div>
+  <div class="foot-band"><div class="wrap">
+    <div class="cols">
+      <div data-from="left"><p class="label">تصفّح</p><ul><li><a href="#services">الخدمات</a></li><li><a href="#portfolio">أعمالنا</a></li><li><a href="#packages">الباقات</a></li><li><a href="#shop">المتجر</a></li><li><a href="#about">من نحن</a></li></ul></div>
+      <div data-from="left" style="--d:.08s"><p class="label">تواصل معنا</p><ul><li><a href="https://wa.me/96170508546?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20VYLE%D8%8C%20%D9%88%D8%AC%D8%AF%D8%AA%D9%83%D9%85%20%D8%B9%D8%A8%D8%B1%20%D9%85%D9%88%D9%82%D8%B9%D9%83%D9%85%20%D9%88%D8%A3%D9%88%D8%AF%D9%91%20%D8%A7%D9%84%D8%AA%D8%AD%D8%AF%D8%AB%20%D8%B9%D9%86%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9." target="_blank" rel="noopener" data-where="footer number"><bdi dir="ltr">+961 70 508 546</bdi></a></li><li><a href="mailto:info.vyle.lb@gmail.com">info.vyle.lb@gmail.com</a></li><li><a href="https://calendly.com/info-vyle-lb" target="_blank" rel="noopener">احجز مكالمة</a></li><li><a href="/portal/">دخول العملاء</a></li></ul></div>
+      <div data-from="right" style="--d:.08s"><p class="label">تابعنا</p><ul><li><a href="https://www.instagram.com/vyle.lb/" target="_blank" rel="noopener">إنستغرام</a></li><li><a href="https://www.tiktok.com/@vyle.lb" target="_blank" rel="noopener">تيك توك</a></li><li><a href="https://g.page/r/CadWk-wgDjI5EBI/review" target="_blank" rel="noopener">تقييمات Google</a></li></ul></div>
+      <div data-from="right"><p class="label">مقرّنا</p><ul><li>بيروت، لبنان</li><li>نعمل حول العالم</li></ul></div>
+    </div>
+    <div class="legal">
+      <span>© 2026 VYLE</span>
+      <span><button type="button" data-legal="privacy">الخصوصية</button><button type="button" data-legal="terms">الشروط</button><a href="/" lang="en" style="margin-inline-start:16px">English</a></span>
+    </div>
+  </div></div>
+</footer>
+
+<button class="sticker" type="button" id="offer-sticker" aria-haspopup="dialog" aria-label="New client offer: first video free and 20% off your first month"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><path id="ring" d="M50 50m-38 0a38 38 0 1 1 76 0a38 38 0 1 1-76 0"/></defs><text><textPath href="#ring" textLength="236" lengthAdjust="spacingAndGlyphs">عرض العملاء الجدد • الفيديو الأول مجاناً • </textPath></text></svg><b aria-hidden="true">20%<small>خصم</small></b></button>
+<a class="wa" data-where="floating button" href="https://wa.me/96170508546?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20VYLE%D8%8C%20%D9%88%D8%AC%D8%AF%D8%AA%D9%83%D9%85%20%D8%B9%D8%A8%D8%B1%20%D9%85%D9%88%D9%82%D8%B9%D9%83%D9%85%20%D9%88%D8%A3%D9%88%D8%AF%D9%91%20%D8%A7%D9%84%D8%AA%D8%AD%D8%AF%D8%AB%20%D8%B9%D9%86%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9." target="_blank" rel="noopener" aria-label="Chat with VYLE on WhatsApp, +961 70 508 546"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg><span>واتساب</span></a>
+
+<dialog id="viewer" aria-labelledby="viewer-title"><button class="x" type="button" aria-label="Close">✕</button><div id="viewer-body"></div></dialog>
+
+<script>
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const legal={
+  privacy:['Privacy','This site has no forms. We use Google Analytics to count visits and see which pages people view; it uses cookies and does not tell us who you are. We also use the Meta Pixel to measure our Facebook and Instagram ads, for example how many people tap WhatsApp after seeing an ad. Meta may use cookies for this; you can manage it in your Facebook or Instagram ad settings. The WhatsApp, email, Calendly, Instagram and TikTok links open those services, and what you share there is handled by them and by VYLE when we reply. Fonts load from Google Fonts.'],
+  terms:['Terms','Brands listed under "Noticed by" interacted with VYLE posts; these are not paid partnerships or endorsements. Pieces marked Concept in the portfolio were made by VYLE to show our style with well-known products; they were not commissioned by, or affiliated with, those brands. Scope, timing, fees, revisions and usage rights are agreed before work begins.']
+};
+
+// Project and legal viewer
+const dlg=document.getElementById('viewer'),body=document.getElementById('viewer-body');
+function show(html){body.innerHTML=html;dlg.showModal()}
+function shut(){body.querySelectorAll('video').forEach(v=>v.pause());body.innerHTML='';if(dlg.open)dlg.close()}
+dlg.querySelector('.x').addEventListener('click',shut);
+dlg.addEventListener('cancel',e=>{e.preventDefault();shut()});
+dlg.addEventListener('click',e=>{if(e.target===dlg)shut()});
+function showLegal(k){const [h,t]=legal[k];show(`<h2 id="viewer-title">${h}</h2><p style="margin-top:12px">${t}</p>`)}
+// New client offer: the sticker opens the details. vylelb.com/offer opens it directly.
+function showOffer(){show(`<div class="offer-pop"><p class="label">New client offer</p>
+<h2 id="viewer-title">Start with VYLE. <span>Your first video is on us.</span></h2>
+<ul class="offer-deals"><li><b>Free</b><span>First video free with any package</span></li><li><b>20% off</b><span>Your first month</span></li></ul>
+<p class="how">Pick Starter, Growth or Pro, message us on WhatsApp, and we apply both to your start.</p>
+<p class="fine">For new clients, once per brand.</p>
+<a class="btn" data-where="offer popup" href="https://wa.me/96170508546?text=Hi%20VYLE%2C%20I%27d%20like%20to%20claim%20the%20new%20client%20offer%3A%20my%20first%20video%20free%20and%2020%25%20off%20my%20first%20month." target="_blank" rel="noopener">Claim my offer</a></div>`);
+  if(typeof gtag==='function')gtag('event','offer_open')}
+document.getElementById('offer-sticker').addEventListener('click',showOffer);
+// The offer sticker stays off the opening screen (it would cover the hero text) and pops in once you scroll.
+{const st=()=>document.body.classList.toggle('past-hero',scrollY>innerHeight*.3);addEventListener('scroll',st,{passive:true});st()}
+// Hide the sticker over the footer so it never covers the footer links.
+{const fb=document.querySelector('.foot-band');if(fb&&'IntersectionObserver' in window)new IntersectionObserver(e=>document.body.classList.toggle('at-foot',e[0].isIntersecting)).observe(fb)}
+{const op=location.pathname.replace(/\/+$/,'').toLowerCase()==='/offer'||location.hash==='#offer';
+ if(op){try{history.replaceState(null,'','/')}catch(e){}addEventListener('load',()=>setTimeout(showOffer,400),{once:true})}}
+document.querySelectorAll('[data-legal]').forEach(b=>b.addEventListener('click',()=>showLegal(b.dataset.legal)));
+// vylelb.com/#privacy and /#terms open the matching notice (used by the shop's footer).
+{const k=location.hash.slice(1);if(legal[k])addEventListener('load',()=>showLegal(k),{once:true})}
+
+// Portfolio reel deck
+const WORK=[
+ ['p16','Fuelerate · Grill Advantage','مونتاج الفيديو','ريل دراسة حالة','ads',1],
+ ['p12','Brewrut · Iced Ube Latte','ذكاء اصطناعي','ريل مقهى','ads',1],
+ ['p10','OEG Outsourcing','مونتاج الفيديو','إعلان موشن غرافيك','ads',1],
+ ['p15','Gen Z Diet · Labneh Zaatar','مونتاج الفيديو','ريل وصفة','ads',1],
+ ['p02','FITTED Home Concierge','مونتاج الفيديو','إعلان علامة تجارية','ads',1],
+ ['p04','Rolex Datejust','ذكاء اصطناعي','فيلم منتج · تصوّر','products'],
+ ['p13','Vice Nights','ذكاء اصطناعي','فيلم مدينة بالذكاء الاصطناعي · تصوّر','worlds'],
+ ['p14','Portugal No. 7','ذكاء اصطناعي','فيلم منتج · تصوّر','products'],
+ ['p07','Mountain Drive','ذكاء اصطناعي','فيلم سيارة بالذكاء الاصطناعي','worlds'],
+ ['p05','Nike Air Force 1','ذكاء اصطناعي','فيلم منتج · تصوّر','products'],
+ ['p01','Blueprint to Home','ذكاء اصطناعي','تصوّر داخلي','worlds'],
+ ['p09','Good Mood','مونتاج الفيديو','المقطع نفسه، مونتاج مختلف','edits'],
+ ['p11','Handcrafted Leather','ذكاء اصطناعي','فيلم منتج · تصوّر','products'],
+ ['p03','From the Ground Up','ذكاء اصطناعي','تصوّر بناء','worlds'],
+ ['p06','Hot Wheels Tee','ذكاء اصطناعي','فيلم منتج · تصوّر','products'],
+ ['p08','Game Night','مونتاج الفيديو','مونتاج رياضي','edits'],
+ ['p17','Perla','مونتاج الفيديو','فيديو زفاف','ads',1]
+].map(([id,t,svc,m,f,client])=>({id,t,svc,m,f,client:!!client}));
+(function(){
+  const deck=document.getElementById('deck'),meta=document.getElementById('r-meta'),title=document.getElementById('r-title'),count=document.getElementById('r-count');
+  let list=WORK,cur=0,cards=[],seen=false;
+  const pad=n=>String(n).padStart(2,'0');
+  function build(){deck.innerHTML='';cards=list.map((w,i)=>{const b=document.createElement('button');b.type='button';b.className='card';b.dataset.i=i;
+    b.setAttribute('aria-label',w.t+', '+w.svc);
+    b.innerHTML=`<img alt="${w.t}, ${w.m}" decoding="async" width="540" height="960" sizes="(max-width:700px) 56vw, 280px"><span class="card-tag">${w.svc}</span>${w.client?'<span class="card-client">أعمال العملاء</span>':''}`;deck.appendChild(b);return b});layout()}
+  function layout(){
+    const n=list.length;
+    cards.forEach((c,i)=>{let o=i-cur;if(o>n/2)o-=n;if(o<-n/2)o+=n;const a=Math.abs(o);
+      c.style.transform=`translateX(calc(var(--gap) * ${o})) translateZ(${-a*140}px) rotateY(${o*-24}deg) scale(${1-Math.min(a,3)*.06})`;
+      c.style.opacity=a>2?0:1-a*.22;c.style.filter=`brightness(${1-Math.min(a,2)*.28})`;c.style.zIndex=20-a;c.style.pointerEvents=a>2?'none':'';
+      c.tabIndex=a===0?0:-1;c.classList.toggle('now',a===0);
+      const im=c.querySelector('img');if(a<=2&&!im.srcset){const id=list[i].id;im.srcset=`assets/work/${id}-s.webp 300w, assets/work/${id}.webp 540w`;im.src=`assets/work/${id}.webp`}});
+    const w=list[cur];meta.textContent=(w.client?'أعمال العملاء · ':'')+w.m;title.textContent=w.t;count.textContent=pad(cur+1)+' / '+pad(n);
+    preview()}
+  function preview(){cards.forEach((c,i)=>{const v=c.querySelector('video');if(i!==cur&&v){v.pause();v.remove()}});
+    if(reduce||!seen)return;const c=cards[cur];if(c.querySelector('video'))return;
+    const v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.src=`assets/work/${list[cur].id}-p.mp4`;
+    v.addEventListener('playing',()=>v.classList.add('on'),{once:true});c.appendChild(v);const p=v.play();if(p)p.catch(()=>{})}
+  function go(d){cur=(cur+d+list.length)%list.length;layout()}
+  function watch(){const w=list[cur];pause();
+    show(`<p class="label" style="color:var(--mist)">${w.client?'أعمال العملاء · ':''}${w.m}</p><h2 id="viewer-title" style="margin-top:6px">${w.t}</h2><video src="assets/work/${w.id}.mp4" poster="assets/work/${w.id}.webp" controls autoplay playsinline></video><a class="btn" data-where="portfolio viewer" href="https://wa.me/96170508546?text=${encodeURIComponent("مرحباً VYLE، شاهدت "+w.t+" على موقعكم وأريد شيئاً مشابهاً لعلامتي التجارية.")}" target="_blank" rel="noopener">تريد مثله لعلامتك؟</a>`);
+    dlg.classList.add('watch');if(typeof gtag==='function')gtag('event','portfolio_play',{item:w.t})}
+  function pause(){const v=cards[cur]&&cards[cur].querySelector('video');if(v)v.pause()}
+  dlg.addEventListener('close',()=>{dlg.classList.remove('watch');if(seen){const v=cards[cur]&&cards[cur].querySelector('video');if(v)v.play().catch(()=>{})}});
+  document.getElementById('r-prev').addEventListener('click',()=>go(-1));
+  document.getElementById('r-next').addEventListener('click',()=>go(1));
+  document.getElementById('r-play').addEventListener('click',watch);
+  deck.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(1)}else if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}else if(e.key==='Enter'&&e.target===deck)watch()});
+  // Swipe, or tap a side card to bring it forward and the centre card to watch it.
+  let x0=null,y0=0;
+  deck.addEventListener('pointerdown',e=>{x0=e.clientX;y0=e.clientY});
+  deck.addEventListener('pointerup',e=>{if(x0===null)return;const dx=e.clientX-x0,dy=e.clientY-y0;x0=null;
+    if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){go(dx<0?1:-1);return}
+    const c=e.target.closest('.card');if(!c)return;const i=+c.dataset.i;if(i===cur)watch();else{cur=i;layout()}});
+  deck.addEventListener('click',e=>{if(e.detail===0&&e.target.closest('.card.now'))watch()});
+  document.querySelectorAll('.reel-filters button').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('.reel-filters button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+    list=b.dataset.f==='all'?WORK:b.dataset.f==='client'?WORK.filter(w=>w.client):WORK.filter(w=>w.f===b.dataset.f);cur=0;build()}));
+  new IntersectionObserver(([e])=>{seen=e.isIntersecting;if(seen)preview();else pause()},{threshold:.35}).observe(deck);
+  build();
+})();
+
+// Clean section addresses: vylelb.com/portfolio etc. The address follows the reader as they scroll,
+// and opening one of these links lands on that section. The folders are made at deploy time.
+(function(){
+  const IDS=['services','portfolio','packages','shop','about','contact'];
+  let path=location.pathname.replace(/\/+$/,'')||'/';
+  const set=p=>{if(p!==path&&location.protocol!=='file:'){path=p;try{history.replaceState(null,'',p+location.search)}catch(e){}}};
+  const go=(id,smooth)=>{const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:smooth&&!reduce?'smooth':'auto'})};
+  const start=(path.match(/^\/([a-z]+)$/)||[])[1]||location.hash.slice(1);
+  if(IDS.includes(start)){set('/'+start);history.scrollRestoration='manual';requestAnimationFrame(()=>go(start,false));addEventListener('load',()=>go(start,false),{once:true})}
+  document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);
+    if(IDS.includes(id)){e.preventDefault();go(id,true);set('/'+id)}else if(id==='top'){e.preventDefault();set('/')}});
+  const els=IDS.map(id=>document.getElementById(id));let busy=false;
+  const track=()=>{busy=false;if(document.body.classList.contains('menu-on'))return;const mid=84+innerHeight*.22;let cur='/';
+    els.forEach((el,i)=>{if(el&&el.getBoundingClientRect().top<=mid)cur='/'+IDS[i]});set(cur)};
+  addEventListener('scroll',()=>{if(!busy){busy=true;requestAnimationFrame(track)}},{passive:true});
+})();
+
+// Background film plays on its own; scrolling only deepens the shade.
+const tint=document.getElementById('tint'), film=document.getElementById('film');
+let ticking=false;
+function onScroll(){
+  if(ticking)return; ticking=true;
+  requestAnimationFrame(()=>{
+    ticking=false;
+    const max=document.documentElement.scrollHeight-innerHeight, p=max>0?Math.min(1,Math.max(0,scrollY/max)):0;
+    tint.style.opacity=(.4+Math.min(1,scrollY/innerHeight)*.28).toFixed(3);
+  });
+}
+addEventListener('scroll',onScroll,{passive:true}); onScroll();
+if(reduce){film.removeAttribute('autoplay');film.pause()}
+
+// Blocks slide in from their side when they enter the screen and slide back out when they leave.
+const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('in',e.isIntersecting)),{rootMargin:'-6% 0px -6% 0px'});
+document.querySelectorAll('[data-from]').forEach(el=>reduce?el.classList.add('in'):io.observe(el));
+// Packages: deal the cards (desktop) or flip each up (phones), and count the prices up.
+(function(){
+  const plans=document.getElementById('plans'), cards=[...plans.querySelectorAll('.plan')], phone=matchMedia('(max-width:900px)');
+  function count(card){
+    const el=card.querySelector('.num-to'); if(!el)return; const to=+el.dataset.to;
+    if(reduce){el.textContent=to;return}
+    const t0=performance.now(), dur=1100, delay=card.classList.contains('main')?250:450;
+    el.textContent='0';
+    (function step(now){const k=Math.min(1,Math.max(0,(now-t0-delay)/dur)),e=1-Math.pow(1-k,3);el.textContent=Math.round(to*e);if(k<1)requestAnimationFrame(step)})(t0);
+  }
+  if(reduce){plans.classList.add('dealt');cards.forEach(c=>c.classList.add('dealt'));return}
+  new IntersectionObserver(([e])=>{
+    if(phone.matches)return;
+    if(e.isIntersecting&&!plans.classList.contains('dealt')){plans.classList.add('dealt');cards.forEach(count)}
+    else if(!e.isIntersecting)plans.classList.remove('dealt');
+  },{threshold:.3}).observe(plans);
+  const one=new IntersectionObserver(es=>es.forEach(e=>{
+    if(!phone.matches)return;
+    if(e.isIntersecting&&!e.target.classList.contains('dealt')){e.target.classList.add('dealt');count(e.target)}
+    else if(!e.isIntersecting)e.target.classList.remove('dealt');
+  }),{threshold:.25});
+  cards.forEach(c=>one.observe(c));
+})();
+
+// Counter beside the menu counts up once when the page opens.
+(function(){const el=document.getElementById('helped'),to=+el.dataset.to;if(reduce)return;const t0=performance.now()+500,dur=1200;el.textContent='0';
+(function step(now){const k=Math.min(1,Math.max(0,(now-t0)/dur)),e=1-Math.pow(1-k,3);el.textContent=Math.round(to*e);if(k<1)requestAnimationFrame(step)})(t0);})();
+
+
+// Full-screen menu
+const nav=document.getElementById('nav'),openBtn=document.getElementById('menu-open'),closeBtn=document.getElementById('menu-close');
+function setMenu(on){document.body.classList.toggle('menu-on',on);nav.classList.toggle('open',on);openBtn.setAttribute('aria-expanded',String(on));document.body.style.overflow=on?'hidden':'';(on?closeBtn:openBtn).focus({preventScroll:true})}
+openBtn.addEventListener('click',()=>setMenu(true));
+closeBtn.addEventListener('click',()=>setMenu(false));
+nav.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+// Count every way people reach out, so Analytics shows which part of the site brings messages.
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href]'); if(!a||typeof gtag!=='function')return;
+  const h=a.getAttribute('href'), plan=a.closest('.plan');
+  const where=a.dataset.where||(plan?plan.querySelector('.plan-top .label').textContent.trim()+' package':a.closest('#nav')?'menu':a.closest('footer')?'footer':a.closest('#portfolio')?'portfolio':'page');
+  let name=null;
+  if(h.includes('wa.me'))name='whatsapp_click';
+  else if(h.startsWith('mailto:'))name='email_click';
+  else if(h.includes('calendly.com'))name='book_call_click';
+  else if(h.includes('instagram.com'))name='instagram_click';
+  else if(h.includes('tiktok.com'))name='tiktok_click';
+  else if(h.includes('g.page/'))name='review_click';
+  else if(h.includes('shop.vylelb.com'))name='shop_click';
+  if(name)gtag('event',name,{link_location:where,transport_type:'beacon'});
+});
+
+// Logo always returns to the opening screen.
+document.querySelectorAll('[data-home]').forEach(a=>a.addEventListener('click',e=>{
+  e.preventDefault(); if(nav.classList.contains('open'))setMenu(false);
+  scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+  if(location.hash)history.replaceState(null,'',location.pathname+location.search);
+}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open'))setMenu(false)});
+
+</script>
+</body>
+</html>
