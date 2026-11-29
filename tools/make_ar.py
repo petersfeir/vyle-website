@@ -74,6 +74,35 @@ for a,b in [('aria-label="Previous piece">&larr;','aria-label="القطعة ال
             ('aria-label="Filter work"','aria-label="تصفية الأعمال"'),('aria-label="Portfolio work, use arrow keys to browse"','aria-label="أعمالنا، استخدم الأسهم للتصفّح"')]:
     body=body.replace(a,b)
 
+
+OFFER='%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20VYLE%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%A7%D8%AF%D8%A9%20%D9%85%D9%86%20%D8%B9%D8%B1%D8%B6%20%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%A1%20%D8%A7%D9%84%D8%AC%D8%AF%D8%AF%3A%20%D8%A7%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88%20%D8%A7%D9%84%D8%A3%D9%88%D9%84%20%D9%85%D8%AC%D8%A7%D9%86%D8%A7%D9%8B%20%D9%88%D8%AE%D8%B5%D9%85%2020%25%20%D8%B9%D9%84%D9%89%20%D8%A7%D9%84%D8%B4%D9%87%D8%B1%20%D8%A7%D9%84%D8%A3%D9%88%D9%84.'
+# --- offer popup, legal texts, aria labels ---
+X=[
+ ('<p class="label">New client offer</p>','<p class="label">عرض العملاء الجدد</p>'),
+ ('Start with VYLE. <span>Your first video is on us.</span>','ابدأ مع VYLE. <span>الفيديو الأول علينا.</span>'),
+ ('<li><b>Free</b><span>First video free with any package</span></li><li><b>20% off</b><span>Your first month</span></li>','<li><b>مجاناً</b><span>الفيديو الأول مجاناً مع أي باقة</span></li><li><b>خصم 20%</b><span>على شهرك الأول</span></li>'),
+ ('Pick Starter, Growth or Pro, message us on WhatsApp, and we apply both to your start.','اختر باقة البداية أو النمو أو الاحترافية، راسلنا على واتساب، ونطبّق العرضين عند بدايتك.'),
+ ('For new clients, once per brand.','للعملاء الجدد، مرة واحدة لكل علامة تجارية.'),
+ ('>Claim my offer<','>احصل على العرض<'),
+ ("Hi%20VYLE%2C%20I%27d%20like%20to%20claim%20the%20new%20client%20offer%3A%20my%20first%20video%20free%20and%2020%25%20off%20my%20first%20month.","OFFERMSG"),
+ ("privacy:['Privacy','","privacy:['الخصوصية','"),
+ ("terms:['Terms','","terms:['الشروط','"),
+ ('This site has no forms. We use Google Analytics to count visits and see which pages people view; it uses cookies and does not tell us who you are. We also use the Meta Pixel to measure our Facebook and Instagram ads, for example how many people tap WhatsApp after seeing an ad. Meta may use cookies for this; you can manage it in your Facebook or Instagram ad settings. The WhatsApp, email, Calendly, Instagram and TikTok links open those services, and what you share there is handled by them and by VYLE when we reply. Fonts load from Google Fonts.',
+  'لا يحتوي هذا الموقع على نماذج. نستخدم Google Analytics لإحصاء الزيارات ومعرفة الصفحات التي يشاهدها الزوّار؛ وهو يستخدم ملفات تعريف الارتباط ولا يخبرنا من أنت. ونستخدم أيضاً Meta Pixel لقياس إعلاناتنا على فيسبوك وإنستغرام، مثل عدد الأشخاص الذين يضغطون على واتساب بعد مشاهدة إعلان. قد تستخدم Meta ملفات تعريف الارتباط لذلك، ويمكنك التحكم بها من إعدادات الإعلانات في فيسبوك أو إنستغرام. روابط واتساب والبريد الإلكتروني وCalendly وإنستغرام وتيك توك تفتح تلك الخدمات، وما تشاركه هناك تتعامل معه تلك الخدمات وVYLE عند الرد. يتم تحميل الخطوط من Google Fonts.'),
+ ('Brands listed under "Noticed by" interacted with VYLE posts; these are not paid partnerships or endorsements. Pieces marked Concept in the portfolio were made by VYLE to show our style with well-known products; they were not commissioned by, or affiliated with, those brands. Scope, timing, fees, revisions and usage rights are agreed before work begins.',
+  'العلامات التجارية المذكورة تحت «لفتنا انتباه» تفاعلت مع منشورات VYLE، وهذه ليست شراكات مدفوعة أو تأييدات. الأعمال المُعلَّمة بـ«تصوّر» في معرض أعمالنا صنعتها VYLE لعرض أسلوبنا مع منتجات معروفة، ولم تُطلب من تلك العلامات ولا ترتبط بها. يتم الاتفاق على نطاق العمل والمواعيد والأسعار والتعديلات وحقوق الاستخدام قبل بدء العمل.'),
+ ('aria-label="VYLE, back to the start"','aria-label="VYLE، العودة إلى البداية"'),
+ ('aria-label="Open menu"','aria-label="افتح القائمة"'),
+ ('<nav class="nav" id="nav" aria-label="Menu">','<nav class="nav" id="nav" aria-label="القائمة">'),
+ ('aria-label="Noticed by Swiss Butter, Beirut Beer and Deek Duke"','aria-label="لفتنا انتباه Swiss Butter وBeirut Beer وDeek Duke"'),
+ ('aria-label="New client offer: first video free and 20% off your first month"','aria-label="عرض العملاء الجدد: الفيديو الأول مجاناً وخصم 20% على الشهر الأول"'),
+ ('aria-label="Chat with VYLE on WhatsApp, +961 70 508 546"','aria-label="تحدّث مع VYLE على واتساب، ‎+961 70 508 546"'),
+ ('<button class="x" type="button" aria-label="Close">','<button class="x" type="button" aria-label="إغلاق">'),
+]
+for a,b in X:
+    if b=='OFFERMSG': b=OFFER
+    body=body.replace(a,b)
+
 # head: lang/dir, title, description, Arabic font, RTL tweaks, hreflang
 head=head.replace('<html lang="en">','<html lang="ar" dir="rtl">')
 head=head.replace('<title>VYLE | Ideas Into Impact</title>','<title>VYLE | من الفكرة إلى الأثر</title>')
