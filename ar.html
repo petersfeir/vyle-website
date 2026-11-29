@@ -193,6 +193,30 @@ h2{font-size:clamp(28px,3.6vw,50px);line-height:1.05;letter-spacing:-.035em;font
 .reel-foot .btn{gap:10px;background:var(--cream);color:var(--navy);border-color:var(--cream);padding-inline:26px}
 .reel-foot .btn:hover{background:var(--mist)}
 .reel-foot .btn svg{width:10px;height:12px;fill:currentColor}
+/* Phone reel mode: full-screen vertical feed of portfolio pieces */
+.feed{position:fixed;inset:0;z-index:60;background:#000;color:var(--cream)}
+.feed[hidden]{display:none!important}
+.feed-track{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none}
+.feed-track::-webkit-scrollbar{display:none}
+.feed-slide{position:relative;height:100svh;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;background:#000 center/contain no-repeat}
+.feed-slide video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.feed-info{position:absolute;inset:auto 0 0 0;z-index:2;padding:80px 18px calc(18px + env(safe-area-inset-bottom,0px));background:linear-gradient(0deg,#000000d9 0%,#00000080 55%,#0000 100%);pointer-events:none}
+.feed-info .label{color:var(--mist);font-size:10px}
+.feed-info h3{margin-top:6px;font-size:22px;line-height:1.15;letter-spacing:-.02em;text-wrap:balance}
+.feed-info .btn{pointer-events:auto;margin-top:14px;width:100%;background:var(--cream);color:var(--navy);border-color:var(--cream)}
+.feed-top{position:absolute;inset:0 0 auto 0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(12px + env(safe-area-inset-top,0px)) 14px 12px;pointer-events:none}
+.feed-top > *{pointer-events:auto}
+.feed-btn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#0c2952cc;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--cream);font-size:16px;border:0}
+.feed-btn svg{width:18px;height:18px;fill:currentColor}
+.feed-count{font-size:11px;font-weight:700;letter-spacing:.16em;padding:0 14px;height:32px;display:inline-flex;align-items:center;border-radius:20px;background:#0c2952cc;direction:ltr;unicode-bidi:isolate}
+.feed-tools{display:flex;gap:8px}
+.feed-play{position:absolute;inset:0;margin:auto;z-index:2;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:#0009;pointer-events:none;opacity:0;transition:opacity .2s}
+.feed-play svg{width:24px;height:24px;fill:#fff;margin-inline-start:4px}
+.feed-slide.paused .feed-play{opacity:1}
+.feed-hint{position:absolute;left:50%;bottom:calc(150px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:3;padding:8px 14px;border-radius:20px;background:#0c2952e6;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;pointer-events:none;animation:feedhint 2.6s ease 1s both}
+@keyframes feedhint{0%{opacity:0;transform:translate(-50%,10px)}15%,75%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-6px)}}
+.feed-bar{position:absolute;inset:auto 0 0 0;z-index:3;height:3px;background:#ffffff26}
+.feed-bar b{display:block;height:100%;width:0;background:var(--cream)}
 dialog.watch{width:min(440px,94vw);padding:18px}
 dialog.watch video{max-height:72svh;aspect-ratio:9/16;border-radius:12px;margin:12px 0 0}
 dialog.watch .btn{width:100%}
@@ -589,6 +613,10 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden)kick
 <button class="sticker" type="button" id="offer-sticker" aria-haspopup="dialog" aria-label="عرض العملاء الجدد: الفيديو الأول مجاناً وخصم 20% على الشهر الأول"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><path id="ring" d="M50 50m-38 0a38 38 0 1 1 76 0a38 38 0 1 1-76 0"/></defs><text><textPath href="#ring" textLength="236" lengthAdjust="spacingAndGlyphs">عرض العملاء الجدد • الفيديو الأول مجاناً • </textPath></text></svg><b aria-hidden="true">20%<small>خصم</small></b></button>
 <a class="wa" data-where="floating button" href="https://wa.me/96170508546?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20VYLE%D8%8C%20%D9%88%D8%AC%D8%AF%D8%AA%D9%83%D9%85%20%D8%B9%D8%A8%D8%B1%20%D9%85%D9%88%D9%82%D8%B9%D9%83%D9%85%20%D9%88%D8%A3%D9%88%D8%AF%D9%91%20%D8%A7%D9%84%D8%AA%D8%AD%D8%AF%D8%AB%20%D8%B9%D9%86%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9." target="_blank" rel="noopener" aria-label="تحدّث مع VYLE على واتساب، ‎+961 70 508 546"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg><span>واتساب</span></a>
 
+<div class="feed" id="feed" hidden role="dialog" aria-modal="true" aria-label="أعمالنا بوضع الريلز">
+  <div class="feed-top"><span class="feed-count" id="feed-count"></span><div class="feed-tools"><button class="feed-btn" type="button" id="feed-sound" aria-label="الصوت مغلق"></button><button class="feed-btn" type="button" id="feed-close" aria-label="إغلاق">✕</button></div></div>
+  <div class="feed-track" id="feed-track"></div>
+</div>
 <dialog id="viewer" aria-labelledby="viewer-title"><button class="x" type="button" aria-label="إغلاق">✕</button><div id="viewer-body"></div></dialog>
 
 <script>
@@ -666,7 +694,45 @@ const WORK=[
     const v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.src=`assets/work/${list[cur].id}-p.mp4`;
     v.addEventListener('playing',()=>v.classList.add('on'),{once:true});c.appendChild(v);const p=v.play();if(p)p.catch(()=>{})}
   function go(d){cur=(cur+d+list.length)%list.length;layout()}
-  function watch(){const w=list[cur];pause();
+
+  // Phone reel mode: full-screen vertical feed, swipe up for the next piece. One shared <video> so sound keeps working after the first tap.
+  const feed=document.getElementById('feed'),track=document.getElementById('feed-track'),fcount=document.getElementById('feed-count'),fsound=document.getElementById('feed-sound');
+  const phone=matchMedia('(max-width:760px)');
+  const ICON_ON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+  const ICON_OFF='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.6 3 2.7-2.7-1.4-1.4-2.7 2.7-2.7-2.7-1.4 1.4 2.7 2.7-2.7 2.7 1.4 1.4 2.7-2.7 2.7 2.7 1.4-1.4z"/></svg>';
+  const fv=document.createElement('video');fv.playsInline=true;fv.setAttribute('playsinline','');fv.loop=true;fv.preload='auto';
+  let fslides=[],factive=-1,fio=null,fmuted=false,fopen=false;
+  function fsetSound(){fv.muted=fmuted;fsound.innerHTML=fmuted?ICON_OFF:ICON_ON;fsound.setAttribute('aria-label',fmuted?'الصوت مغلق':'الصوت مفتوح')}
+  function factivate(i){if(i===factive||!fslides[i])return;factive=i;cur=i;const w=list[i],sl=fslides[i];
+    fcount.textContent=pad(i+1)+' / '+pad(list.length);
+    fslides.forEach(x=>x.classList.remove('paused'));
+    fv.poster=`assets/work/${w.id}.webp`;fv.src=`assets/work/${w.id}.mp4`;sl.insertBefore(fv,sl.firstChild);fsetSound();
+    const p=fv.play();if(p)p.catch(()=>{fmuted=true;fsetSound();fv.play().catch(()=>sl.classList.add('paused'))});
+    if(typeof gtag==='function')gtag('event','portfolio_play',{item:w.t,mode:'reel'})}
+  fv.addEventListener('timeupdate',()=>{const sl=fslides[factive];if(!sl||!fv.duration)return;sl.querySelector('.feed-bar b').style.width=(fv.currentTime/fv.duration*100)+'%'});
+  function openFeed(){fopen=true;track.innerHTML='';factive=-1;
+    fslides=list.map((w,i)=>{const sl=document.createElement('section');sl.className='feed-slide';sl.dataset.i=i;sl.style.backgroundImage=`url(assets/work/${w.id}.webp)`;
+      sl.innerHTML=`<span class="feed-play" aria-hidden="true"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span><div class="feed-info"><p class="label">${w.client?'أعمال العملاء · ':''}${w.m}</p><h3>${w.t}</h3><a class="btn" data-where="portfolio reel" href="https://wa.me/96170508546?text=${encodeURIComponent("مرحباً VYLE، شاهدت "+w.t+" على موقعكم وأريد شيئاً مشابهاً لعلامتي التجارية.")}" target="_blank" rel="noopener">تريد مثله لعلامتك؟</a></div><div class="feed-bar"><b></b></div>`;
+      track.appendChild(sl);return sl});
+    if(!sessionStorage.getItem('vyle_reel_hint')){const h=document.createElement('p');h.className='feed-hint';h.textContent='اسحب للأعلى للمزيد ↑';fslides[cur].appendChild(h);try{sessionStorage.setItem('vyle_reel_hint','1')}catch(e){}}
+    feed.hidden=false;document.documentElement.style.overflow='hidden';pause();
+    track.scrollTop=cur*track.clientHeight;
+    fio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)factivate(+e.target.dataset.i)}),{root:track,threshold:.6});
+    fslides.forEach(x=>fio.observe(x));
+    factivate(cur);
+    try{history.pushState({reel:1},'')}catch(e){}
+    document.getElementById('feed-close').focus({preventScroll:true})}
+  function closeFeed(fromHistory){if(!fopen)return;fopen=false;fv.pause();fv.removeAttribute('src');fv.load();if(fio)fio.disconnect();
+    feed.hidden=true;track.innerHTML='';document.documentElement.style.overflow='';layout();
+    if(!fromHistory){try{if(history.state&&history.state.reel)history.back()}catch(e){}}
+    document.getElementById('r-play').focus({preventScroll:true})}
+  track.addEventListener('click',e=>{if(e.target.closest('a,button'))return;const sl=e.target.closest('.feed-slide');if(!sl||+sl.dataset.i!==factive)return;
+    if(fv.paused){fv.play().catch(()=>{});sl.classList.remove('paused')}else{fv.pause();sl.classList.add('paused')}});
+  fsound.addEventListener('click',()=>{fmuted=!fmuted;fsetSound();if(fv.paused)fv.play().catch(()=>{})});
+  document.getElementById('feed-close').addEventListener('click',()=>closeFeed(false));
+  addEventListener('popstate',()=>closeFeed(true));
+  addEventListener('keydown',e=>{if(!fopen)return;if(e.key==='Escape')closeFeed(false);else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();track.scrollBy({top:(e.key==='ArrowDown'?1:-1)*track.clientHeight,behavior:'smooth'})}});
+  function watch(){if(phone.matches){openFeed();return}const w=list[cur];pause();
     show(`<p class="label" style="color:var(--mist)">${w.client?'أعمال العملاء · ':''}${w.m}</p><h2 id="viewer-title" style="margin-top:6px">${w.t}</h2><video src="assets/work/${w.id}.mp4" poster="assets/work/${w.id}.webp" controls autoplay playsinline></video><a class="btn" data-where="portfolio viewer" href="https://wa.me/96170508546?text=${encodeURIComponent("مرحباً VYLE، شاهدت "+w.t+" على موقعكم وأريد شيئاً مشابهاً لعلامتي التجارية.")}" target="_blank" rel="noopener">تريد مثله لعلامتك؟</a>`);
     dlg.classList.add('watch');if(typeof gtag==='function')gtag('event','portfolio_play',{item:w.t})}
   function pause(){const v=cards[cur]&&cards[cur].querySelector('video');if(v)v.pause()}
@@ -693,16 +759,16 @@ const WORK=[
 // and opening one of these links lands on that section. The folders are made at deploy time.
 (function(){
   const IDS=['services','portfolio','packages','shop','about','contact'];
-  let path=location.pathname.replace(/\/+$/,'')||'/';
-  const set=p=>{if(p!==path&&location.protocol!=='file:'){path=p;try{history.replaceState(null,'',p+location.search)}catch(e){}}};
+  let path=location.pathname.replace(/\/+$/,'').replace(/\.html$/,'')+location.hash;
+  const set=p=>{if(p!==path&&location.protocol!=='file:'){path=p;try{history.replaceState(null,'',p.replace('#',location.search+'#'))}catch(e){}}};
   const go=(id,smooth)=>{const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:smooth&&!reduce?'smooth':'auto'})};
-  const start=(path.match(/^\/([a-z]+)$/)||[])[1]||location.hash.slice(1);
-  if(IDS.includes(start)){set('/'+start);history.scrollRestoration='manual';requestAnimationFrame(()=>go(start,false));addEventListener('load',()=>go(start,false),{once:true})}
+  const start=location.hash.slice(1);
+  if(IDS.includes(start)){set('/ar#'+start);history.scrollRestoration='manual';requestAnimationFrame(()=>go(start,false));addEventListener('load',()=>go(start,false),{once:true})}
   document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);
-    if(IDS.includes(id)){e.preventDefault();go(id,true);set('/'+id)}else if(id==='top'){e.preventDefault();set('/')}});
+    if(IDS.includes(id)){e.preventDefault();go(id,true);set('/ar#'+id)}else if(id==='top'){e.preventDefault();set('/ar')}});
   const els=IDS.map(id=>document.getElementById(id));let busy=false;
-  const track=()=>{busy=false;if(document.body.classList.contains('menu-on'))return;const mid=84+innerHeight*.22;let cur='/';
-    els.forEach((el,i)=>{if(el&&el.getBoundingClientRect().top<=mid)cur='/'+IDS[i]});set(cur)};
+  const track=()=>{busy=false;if(document.body.classList.contains('menu-on'))return;const mid=84+innerHeight*.22;let cur='/ar';
+    els.forEach((el,i)=>{if(el&&el.getBoundingClientRect().top<=mid)cur='/ar#'+IDS[i]});set(cur)};
   addEventListener('scroll',()=>{if(!busy){busy=true;requestAnimationFrame(track)}},{passive:true});
 })();
 

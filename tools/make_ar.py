@@ -69,6 +69,19 @@ body=body.replace('style="margin-left:10px">&rarr;','style="margin-right:10px">&
 body=body.replace('data-legal="terms">الشروط</button>','data-legal="terms">الشروط</button><a href="/" lang="en" style="margin-inline-start:16px">English</a>')
 body=body.replace('<a class="bar-lang" href="/ar" lang="ar" hreflang="ar" aria-label="النسخة العربية" data-lang-switch>عربي</a>','<a class="bar-lang" href="/" lang="en" hreflang="en" aria-label="English version" data-lang-switch style="font-family:Montserrat,sans-serif;font-size:12px;letter-spacing:.12em">EN</a>')
 body=body.replace('href="/portal/"','href="/portal/ar/"')
+for a,b in [('aria-label="Portfolio reel"','aria-label="أعمالنا بوضع الريلز"'),('aria-label="Close reel"','aria-label="إغلاق"'),
+ ("'Sound off':'Sound on'","'الصوت مغلق':'الصوت مفتوح'"),('aria-label="Sound off"','aria-label="الصوت مغلق"'),("'Swipe up for more ↑'","'اسحب للأعلى للمزيد ↑'")]:
+    assert a in body, a; body=body.replace(a,b)
+# Section addresses: keep Arabic readers on /ar (/ar#portfolio) instead of the English /portfolio
+SEC=[("const start=(path.match(/^\\/([a-z]+)$/)||[])[1]||location.hash.slice(1);","const start=location.hash.slice(1);"),
+ ("if(IDS.includes(start)){set('/'+start);","if(IDS.includes(start)){set('/ar#'+start);"),
+ ("if(IDS.includes(id)){e.preventDefault();go(id,true);set('/'+id)}else if(id==='top'){e.preventDefault();set('/')}","if(IDS.includes(id)){e.preventDefault();go(id,true);set('/ar#'+id)}else if(id==='top'){e.preventDefault();set('/ar')}"),
+ ("const mid=84+innerHeight*.22;let cur='/';","const mid=84+innerHeight*.22;let cur='/ar';"),
+ ("if(el&&el.getBoundingClientRect().top<=mid)cur='/'+IDS[i]})","if(el&&el.getBoundingClientRect().top<=mid)cur='/ar#'+IDS[i]})"),
+ ("let path=location.pathname.replace(/\\/+$/,'')||'/';","let path=location.pathname.replace(/\\/+$/,'').replace(/\\.html$/,'')+location.hash;"),
+ ("history.replaceState(null,'',p+location.search)","history.replaceState(null,'',p.replace('#',location.search+'#'))")]
+for a,b in SEC:
+    assert a in body, a; body=body.replace(a,b)
 # aria labels
 for a,b in [('aria-label="Previous piece">&larr;','aria-label="القطعة السابقة">&rarr;'),('aria-label="Next piece">&rarr;','aria-label="القطعة التالية">&larr;'),
             ('aria-label="Filter work"','aria-label="تصفية الأعمال"'),('aria-label="Portfolio work, use arrow keys to browse"','aria-label="أعمالنا، استخدم الأسهم للتصفّح"')]:
