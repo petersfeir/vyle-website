@@ -1,0 +1,86 @@
+# Builds portal/ar/index.html (Arabic, RTL) from portal/index.html. Re-run after editing the English portal.
+import os, re
+s = open('portal/index.html', encoding='utf-8').read()
+R = [
+ ('<a class="back" href="/portal/ar/" lang="ar" style="font-family:Tajawal,Montserrat,sans-serif;font-size:14px;letter-spacing:0">عربي</a>','<a class="back" href="/portal/" lang="en">EN</a>'),
+ ('family=Montserrat:wght@400;500;600;700;800&family=Tajawal:wght@700&display=swap','family=Montserrat:wght@400;500;600;700;800&display=swap'),
+ ('<html lang="en">','<html lang="ar" dir="rtl">'),
+ ('<title>Client portal | VYLE</title>','<title>بوابة العملاء | VYLE</title>'),
+ ('family=Montserrat:wght@400;500;600;700;800&display=swap','family=Montserrat:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap'),
+ ('aria-label="VYLE home"','aria-label="الصفحة الرئيسية لـ VYLE"'),
+ ('<a class="logo" href="/"','<a class="logo" href="/ar"'),
+ ('<a class="back" href="/">&larr; <span>Back to vylelb.com</span></a>','<a class="back" href="/ar"><span>العودة إلى vylelb.com</span> &rarr;</a>'),
+ ('>Client portal<','>بوابة العملاء<'),
+ ('<h1>Your work,<br>in one place.</h1>','<h1>كل أعمالك<br>في مكان واحد.</h1>'),
+ ('Track your package, see how many videos you have left this month, and open your files.','تابع باقتك، واعرف كم فيديو تبقّى لك هذا الشهر، وافتح ملفاتك.'),
+ ('<span>Your email</span>','<span>بريدك الإلكتروني</span>'),
+ ('placeholder="you@yourbrand.com"','placeholder="you@yourbrand.com" dir="ltr"'),
+ ('>Send my login code<','>أرسل رمز الدخول<'),
+ ('Use the email you gave VYLE. Not a client yet? <a href="/packages"','استخدم البريد الإلكتروني الذي أعطيته لـ VYLE. لست عميلاً بعد؟ <a href="/ar#packages"'),
+ ('>See packages<','>شاهد الباقات<'),
+ ('>Check your inbox<','>تحقّق من بريدك<'),
+ ('<h1>Enter your<br>code.</h1>','<h1>أدخل<br>الرمز.</h1>'),
+ ('We sent a 6-digit code to <b id="sent-to" style="color:var(--cream)"></b>. It works for 10 minutes.','أرسلنا رمزاً من 6 أرقام إلى <b id="sent-to" dir="ltr" style="color:var(--cream)"></b>. الرمز صالح لمدة 10 دقائق.'),
+ ('<span>Login code</span>','<span>رمز الدخول</span>'),
+ ('placeholder="••••••"','placeholder="••••••" dir="ltr"'),
+ ('>Open my portal<','>افتح بوابتي<'),
+ ('Didn\'t get it? Check spam, or <button type="button" id="resend">send a new code</button>.','لم يصلك؟ تحقّق من البريد غير المرغوب فيه، أو <button type="button" id="resend">أرسل رمزاً جديداً</button>.'),
+ ('>Welcome back<','>أهلاً بعودتك<'),
+ ('>Videos this month<','>فيديوهات هذا الشهر<'),
+ ('<small> / <span id="d-incl"></span> <span id="d-word">used</span></small>','<small> / <span id="d-incl"></span> <span id="d-word">مستخدمة</span></small>'),
+ ('>Package<','>الباقة<'),
+ ('Renews on <b','تتجدّد في <b'),
+ ('Revisions used: <b','التعديلات المستخدمة: <b'),
+ ('>Payments<','>المدفوعات<'),
+ ('">Deposit <','">الدفعة الأولى <'),
+ ('">Balance <','">الرصيد المتبقي <'),
+ ('">Nothing to pay <','">لا شيء للدفع <'),
+ ('>Free<','>مجاني<'),
+ ('Package price:','سعر الباقة:'),
+ ('>Open my files<','>افتح ملفاتي<'),
+ ('>Message VYLE<','>راسل VYLE<'),
+ ('Hi%20VYLE%2C%20I%27m%20writing%20from%20my%20client%20portal.','%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20VYLE%D8%8C%20%D8%A3%D8%B1%D8%A7%D8%B3%D9%84%D9%83%D9%85%20%D9%85%D9%86%20%D8%A8%D9%88%D8%A7%D8%A8%D8%A9%20%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%A1.'),
+ ('>Sign out<','>تسجيل الخروج<'),
+ # JS strings
+ ("toLocaleDateString('en-GB'","toLocaleDateString('ar-LB-u-nu-latn'"),
+ ("c.name||'Your brand'","c.name||'علامتك التجارية'"),
+ ("c.status||'Active'","tr(ST,c.status)||'نشط'"),
+ ("oneOff?(many?'Your videos':'Your video'):'Videos this month'","oneOff?(many?'فيديوهاتك':'الفيديو الخاص بك'):'فيديوهات هذا الشهر'"),
+ ("oneOff?'delivered':'used'","oneOff?'تم تسليمها':'مستخدمة'"),
+ ("oneOff?(left?left+' video'+(left>1?'s':'')+' in progress':(many?'Your videos are ready':'Your video is ready')):(left?left+' video'+(left>1?'s':'')+' left this month':'All videos used this month')",
+  "oneOff?(left?vids(left)+' قيد التنفيذ':(many?'فيديوهاتك جاهزة':'الفيديو الخاص بك جاهز')):(left?'تبقّى '+vids(left)+' هذا الشهر':'استخدمت كل فيديوهات هذا الشهر')"),
+ ("$('d-pack').textContent=c.package||'—'","$('d-pack').textContent=tr(PK,c.package)||'—'"),
+ ("el.textContent=yes?'Paid':'Pending'","el.textContent=yes?'مدفوع':'قيد الانتظار'"),
+ ("busy(b,true,'Sending…')","busy(b,true,'جارٍ الإرسال…')"),
+ ("'This email isn\\'t linked to a VYLE client account, so it can\\'t log in.'","'هذا البريد غير مرتبط بحساب عميل لدى VYLE، لذا لا يمكنه تسجيل الدخول.'"),
+ ("'Too many codes requested. Try again in an hour.':'Something went wrong. Please try again.'","'طلبت رموزاً كثيرة. حاول مجدداً بعد ساعة.':'حدث خطأ. يرجى المحاولة مجدداً.'"),
+ ("busy(b,false,'Send my login code')","busy(b,false,'أرسل رمز الدخول')"),
+ ("busy(b,true,'Checking…')","busy(b,true,'جارٍ التحقّق…')"),
+ ("'That code is not right. Check it and try again.':'This code has expired. Send a new one.'","'الرمز غير صحيح. تحقّق منه وحاول مجدداً.':'انتهت صلاحية الرمز. اطلب رمزاً جديداً.'"),
+ ("busy(b,false,'Open my portal')","busy(b,false,'افتح بوابتي')"),
+ ("'Sending a new code…'","'جارٍ إرسال رمز جديد…'"),
+ ("r.ok?'A new code is on its way.':'Too many codes requested. Try again in an hour.'","r.ok?'رمز جديد في الطريق إليك.':'طلبت رموزاً كثيرة. حاول مجدداً بعد ساعة.'"),
+ ("'Could not connect.'","'تعذّر الاتصال.'"),
+]
+for a,b in R:
+    n = s.count(a); assert n, 'missing: '+a
+    s = s.replace(a,b)
+s = s.replace("'Could not connect. Check your internet and try again.'","'تعذّر الاتصال. تحقّق من الإنترنت وحاول مجدداً.'")
+helpers = """
+const ST={'contacted':'تم التواصل','negotiating':'قيد التفاوض','deposit paid':'تم دفع العربون','in progress':'قيد التنفيذ','delivered':'تم التسليم','complete':'مكتمل','active':'نشط'};
+const PK={'single video':'فيديو واحد','starter':'البداية','growth':'النمو','pro':'الاحترافية'};
+function tr(m,v){if(!v)return v;return m[String(v).trim().toLowerCase()]||v}
+function vids(n){return n===1?'فيديو واحد':n===2?'فيديوهان':n<=10?n+' فيديوهات':n+' فيديو'}
+"""
+s = s.replace("const $=id=>document.getElementById(id);","const $=id=>document.getElementById(id);"+helpers,1)
+s = s.replace('</head>','''<style>
+body,button,input{font-family:'Montserrat','Tajawal',system-ui,sans-serif}
+:lang(ar) *{letter-spacing:0!important}
+h1{line-height:1.25}
+</style>
+</head>''',1)
+# English toggle next to "back" link
+os.makedirs('portal/ar', exist_ok=True)
+open('portal/ar/index.html','w',encoding='utf-8').write(s)
+body=re.sub(r'<script.*?</script>|<style.*?</style>','',s,flags=re.S)
+print('english left:',sorted({x.strip() for x in re.findall(r'>([^<]+)<',body) if re.search('[A-Za-z]{3}',x)}))

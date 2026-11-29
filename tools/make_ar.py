@@ -68,6 +68,7 @@ body=body.replace('>+961 70 508 546<','><bdi dir="ltr">+961 70 508 546</bdi><')
 body=body.replace('style="margin-left:10px">&rarr;','style="margin-right:10px">&larr;')
 body=body.replace('data-legal="terms">الشروط</button>','data-legal="terms">الشروط</button><a href="/" lang="en" style="margin-inline-start:16px">English</a>')
 body=body.replace('<a class="bar-lang" href="/ar" lang="ar" hreflang="ar" aria-label="النسخة العربية" data-lang-switch>عربي</a>','<a class="bar-lang" href="/" lang="en" hreflang="en" aria-label="English version" data-lang-switch style="font-family:Montserrat,sans-serif;font-size:12px;letter-spacing:.12em">EN</a>')
+body=body.replace('href="/portal/"','href="/portal/ar/"')
 # aria labels
 for a,b in [('aria-label="Previous piece">&larr;','aria-label="القطعة السابقة">&rarr;'),('aria-label="Next piece">&rarr;','aria-label="القطعة التالية">&larr;'),
             ('aria-label="Filter work"','aria-label="تصفية الأعمال"'),('aria-label="Portfolio work, use arrow keys to browse"','aria-label="أعمالنا، استخدم الأسهم للتصفّح"')]:
