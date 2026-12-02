@@ -270,7 +270,7 @@ const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const enc=encodeURIComponent,pad=n=>String(n).padStart(2,'0');
 // Google blocks other websites from streaming Drive files directly. With a Drive API key (limited to vylelb.com),
 // videos play in our own player like the portfolio; without one, Drive's player is used.
-const DRIVE_KEY='';
+const DRIVE_KEY='AIzaSyA67hkaaP402D26mJR4ENNcRCZ2PR0InHI';
 const V_SRC=id=>'https://www.googleapis.com/drive/v3/files/'+enc(id)+'?alt=media&key='+DRIVE_KEY;
 const V_DL=id=>'https://drive.usercontent.google.com/download?id='+enc(id)+'&export=download';
 const V_THUMB=id=>'https://drive.google.com/thumbnail?id='+enc(id)+'&sz=w1000';
