@@ -115,10 +115,15 @@ ul{padding:0;list-style:none}
 button.stat-pill{border:0;cursor:pointer;font-family:inherit;transition:background .2s}
 button.stat-pill:hover,button.stat-pill[aria-expanded=true]{background:#0c2952e6}
 .stat-roll{display:grid;overflow:hidden;height:24px}
-.stat-roll>span{grid-area:1/1;height:100%;display:flex;align-items:center;line-height:1;gap:inherit;column-gap:8px;transition:transform .6s cubic-bezier(.7,0,.2,1),opacity .6s}
+.stat-roll{flex:1;padding:0 10px;margin:0 -10px}
+.stat-roll i{flex:none;animation-name:live-sm}
+@keyframes live-sm{0%{box-shadow:0 0 0 0 #7fe0a899}70%,100%{box-shadow:0 0 0 5px #7fe0a800}}
+.stat-roll>span{grid-area:1/1;height:100%;display:flex;align-items:center;justify-content:center;line-height:1;gap:inherit;column-gap:8px;transition:transform .6s cubic-bezier(.7,0,.2,1),opacity .6s}
 .stat-b{transform:translateY(110%);opacity:0}
 .stat-roll.flip .stat-a{transform:translateY(-110%);opacity:0}.stat-roll.flip .stat-b{transform:none;opacity:1}
 .stat-b em{font-style:normal;color:var(--mist)}
+.stat-b em .m-short{display:none}
+@media(max-width:760px){.stat-b em .m-long{display:none}.stat-b em .m-short{display:inline}.stat-b em:has(.m-short:empty){display:none}}
 .stat-card{position:absolute;top:calc(100% + 10px);inset-inline-end:0;z-index:30;width:280px;padding:16px;border-radius:18px;background:#0c2952d9;-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);box-shadow:inset 0 0 0 1px #faf4eb24,0 24px 50px -20px #000c;color:var(--cream);animation:cardin .25s ease both}
 .stat-card[hidden]{display:none}
 @keyframes cardin{from{opacity:0;transform:translateY(-6px)}}
@@ -500,7 +505,7 @@ h1,h2,h3{line-height:1.25}
   <div class="bar-right">
     <a class="bar-lang" href="/" lang="en" hreflang="en" aria-label="English version" data-lang-switch style="font-family:Montserrat,sans-serif;font-size:12px;letter-spacing:.12em">EN</a>
     <a class="bar-login label" href="/portal/ar/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2h1v7h-9V7zm1.5 0h4V5a2 2 0 0 0-4 0z"/></svg>دخول العملاء</a>
-    <div class="stat-wrap"><button class="stat-pill" type="button" id="stat-btn" aria-expanded="false" aria-controls="stat-card" aria-label="5 علامات تجارية تنمو معنا"><i aria-hidden="true"></i><span class="stat-roll" aria-hidden="true"><span class="stat-a"><b class="num-to" id="helped" data-to="5">5</b><span>علامة تجارية <span class="opt">تنمو </span>معنا</span></span><span class="stat-b"><b id="stat-n"></b><span id="stat-w"></span><em class="opt" id="stat-m"></em></span></span></button>
+    <div class="stat-wrap"><button class="stat-pill" type="button" id="stat-btn" aria-expanded="false" aria-controls="stat-card" aria-label="5 علامات تجارية تنمو معنا"><span class="stat-roll" aria-hidden="true"><span class="stat-a"><i></i><b class="num-to" id="helped" data-to="5">5</b><span>علامة تجارية <span class="opt">تنمو </span>معنا</span></span><span class="stat-b"><i></i><b id="stat-n"></b><span id="stat-w"></span><em id="stat-m"><span class="m-long"></span><span class="m-short"></span></em></span></span></button>
       <div class="stat-card" id="stat-card" hidden>
         <p class="stat-row"><i class="g" aria-hidden="true"></i><b>5</b><span>علامات تجارية تنمو معنا</span></p>
         <p class="stat-row"><i class="o" aria-hidden="true"></i><b id="card-n"></b><span id="card-t"></span></p>
@@ -710,7 +715,7 @@ function showLegal(k){const [h,t]=legal[k];show(`<h2 id="viewer-title">${h}</h2>
 // Change SPOTS when a package client signs. After the CUTOFF day the label talks about next month.
 const SPOTS=2,CUTOFF=20;
 const FEED_TXT={hintPhone:'اسحب للأعلى للمزيد ↑',hintDesk:'مرّر للمزيد ↓',like:'إعجاب',share:'مشاركة',copied:'تم نسخ الرابط',shareText:t=>t+'، من صنع VYLE'};
-const SPOT_TXT={lang:'ar-LB-u-nu-latn',parts:(n,m)=>n>0?[n,n===1?'مكان متاح':'أماكن متاحة','· '+m]:['','محجوز بالكامل','· انضم لقائمة '+m],open:(n,m)=>(n===1?'مكان واحد متاح':n===2?'مكانان متاحان':n+' أماكن متاحة')+' في '+m,full:m=>'محجوز بالكامل · انضم لقائمة '+m,note:(n,m)=>' '+(n===1?'تبقّى مكان واحد':n===2?'تبقّى مكانان':'تبقّت '+n+' أماكن')+' فقط في '+m+'.',wa:m=>'مرحباً VYLE، أريد حجز أحد الأماكن المتاحة لشهر '+m+'.',card:(n,m)=>(n===1?'مكان متاح':'أماكن متاحة')+' في '+m,cta:'احجز مكانك ←',ctaFull:'انضم للقائمة ←',pill:(n,m)=>n>0?'5 علامات تجارية تنمو معنا. '+n+' أماكن متاحة في '+m:'5 علامات تجارية تنمو معنا. محجوز بالكامل'};
+const SPOT_TXT={lang:'ar-LB-u-nu-latn',short:m=>'',parts:(n,m)=>n>0?[n,n===1?'مكان متاح':'أماكن متاحة','· '+m]:['','محجوز بالكامل','· انضم لقائمة '+m],open:(n,m)=>(n===1?'مكان واحد متاح':n===2?'مكانان متاحان':n+' أماكن متاحة')+' في '+m,full:m=>'محجوز بالكامل · انضم لقائمة '+m,note:(n,m)=>' '+(n===1?'تبقّى مكان واحد':n===2?'تبقّى مكانان':'تبقّت '+n+' أماكن')+' فقط في '+m+'.',wa:m=>'مرحباً VYLE، أريد حجز أحد الأماكن المتاحة لشهر '+m+'.',card:(n,m)=>(n===1?'مكان متاح':'أماكن متاحة')+' في '+m,cta:'احجز مكانك ←',ctaFull:'انضم للقائمة ←',pill:(n,m)=>n>0?'5 علامات تجارية تنمو معنا. '+n+' أماكن متاحة في '+m:'5 علامات تجارية تنمو معنا. محجوز بالكامل'};
 const SPOT_MONTH=(()=>{const now=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Beirut'}));const d=new Date(now.getFullYear(),now.getMonth()+(now.getDate()>CUTOFF?1:0),1);return d.toLocaleString(SPOT_TXT.lang,{month:'long'})})();
 document.querySelectorAll('[data-spots]').forEach(a=>{
   const [n,w,m]=SPOT_TXT.parts(SPOTS,SPOT_MONTH);a.querySelector('b').textContent=n;a.querySelector('span').textContent=w;a.querySelector('em').textContent=m;
@@ -719,7 +724,7 @@ document.querySelectorAll('[data-spots]').forEach(a=>{
 // Top pill: flips between "5 brands" and the open spots; tap opens a small card with a WhatsApp button.
 (function(){const btn=document.getElementById('stat-btn'),card=document.getElementById('stat-card'),roll=btn.querySelector('.stat-roll');
   const [n,w,m]=SPOT_TXT.parts(SPOTS,SPOT_MONTH);
-  document.getElementById('stat-n').textContent=n;document.getElementById('stat-w').textContent=w;document.getElementById('stat-m').textContent=m;
+  document.getElementById('stat-n').textContent=n;document.getElementById('stat-w').textContent=w;const sm=document.getElementById('stat-m');sm.querySelector('.m-long').textContent=m;sm.querySelector('.m-short').textContent=SPOTS>0?SPOT_TXT.short(SPOT_MONTH):'';
   document.getElementById('card-n').textContent=SPOTS>0?SPOTS:'0';
   document.getElementById('card-t').textContent=SPOTS>0?SPOT_TXT.card(SPOTS,SPOT_MONTH):SPOT_TXT.full(SPOT_MONTH);
   const cta=document.getElementById('card-cta');cta.textContent=SPOTS>0?SPOT_TXT.cta:SPOT_TXT.ctaFull;cta.href='https://wa.me/96170508546?text='+encodeURIComponent(SPOT_TXT.wa(SPOT_MONTH));
