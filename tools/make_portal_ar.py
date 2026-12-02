@@ -47,7 +47,6 @@ R = [
   copied:'تم نسخ الرابط',change:'اطلب تعديلاً',changeMsg:n=>'مرحباً VYLE، بخصوص الفيديو «'+n+'»: ',hintPhone:'اسحب للأعلى للفيديو التالي',hintDesk:'مرّر أو استخدم الأسهم',
   play:'تشغيل',close:'إغلاق',soundOn:'الصوت مفعّل',soundOff:'الصوت مكتوم'};"""),
  ('<h2 id="v-h">Your videos</h2>','<h2 id="v-h">فيديوهاتك</h2>'),
- ('>All files ↗<','>كل الملفات ↗<'),
  (">Your videos will appear here when they're ready.<",">ستظهر فيديوهاتك هنا عندما تصبح جاهزة.<"),
  ('aria-label="Your videos">','aria-label="فيديوهاتك">'),
  ('id="feed-sound" aria-label="Sound off"','id="feed-sound" aria-label="الصوت مكتوم"'),
