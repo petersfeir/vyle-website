@@ -287,6 +287,26 @@ dialog.watch{position:fixed}
 .watch-acts .feed-act span{width:32px;height:32px;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 .watch-acts .feed-act svg{width:20px;height:20px}
 dialog .feed-toast{top:auto;bottom:90px}
+/* Comments sheet in the portfolio reel */
+.feed-sheet{position:absolute;inset:auto 0 0 0;z-index:7;max-height:72%;display:flex;flex-direction:column;background:#081d3cf5;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid #faf4eb2e;border-radius:18px 18px 0 0;transform:translateY(100%);transition:transform .3s cubic-bezier(.2,.75,.2,1);color:var(--cream)}
+.feed-sheet.open{transform:none}
+.fs-head{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 10px;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.fs-x{width:36px;height:36px;border-radius:50%;border:0;background:#faf4eb1a;color:var(--cream);cursor:pointer}
+.fs-list{list-style:none;margin:0;padding:0 18px;overflow-y:auto;overscroll-behavior:contain;flex:1;min-height:60px}
+.fs-list li{padding:10px 0;border-bottom:1px solid #faf4eb14;font-size:14px;line-height:1.45}
+.fs-list li b{font-weight:700;unicode-bidi:isolate}.fs-list li span{margin-inline-start:8px;unicode-bidi:isolate;font-size:11px;color:var(--mist)}
+.fs-list li p{margin-top:3px;text-align:start;overflow-wrap:anywhere;white-space:pre-line}
+.fs-list .fs-empty{color:var(--mist);border:0}
+.fs-form{padding:10px 18px calc(14px + env(safe-area-inset-bottom,0px));border-top:1px solid #faf4eb1a}
+.fs-form input,.fs-form textarea{width:100%;min-width:0;border:1px solid #faf4eb33;background:#faf4eb0d;color:var(--cream);font:16px/1.4 Montserrat,Tajawal,sans-serif;padding:10px 12px;border-radius:12px;outline:0}
+.fs-form input:focus,.fs-form textarea:focus{border-color:var(--cream)}
+.fs-form ::placeholder{color:#a9bcd8b3}
+.fs-row{display:flex;gap:8px;margin-top:8px;align-items:flex-end}
+.fs-row textarea{flex:1;resize:none;max-height:110px}
+.fs-row button{flex:none;height:44px;padding:0 16px;border:0;border-radius:12px;background:var(--cream);color:var(--navy);font:800 11px/1 Montserrat,Tajawal,sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.fs-row button:disabled{opacity:.5}
+.fs-note{margin-top:8px;font-size:11px;color:var(--mist)}
+.fs-hp{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0}
 
 dialog.watch video{max-height:72svh;aspect-ratio:9/16;border-radius:12px;margin:12px 0 0}
 dialog.watch .btn{width:100%}
@@ -715,6 +735,7 @@ function showLegal(k){const [h,t]=legal[k];show(`<h2 id="viewer-title">${h}</h2>
 // Change SPOTS when a package client signs. After the CUTOFF day the label talks about next month.
 const SPOTS=2,CUTOFF=20;
 const FEED_TXT={hintPhone:'اسحب للأعلى للمزيد ↑',hintDesk:'مرّر للمزيد ↓',like:'إعجاب',share:'مشاركة',copied:'تم نسخ الرابط',shareText:t=>t+'، من صنع VYLE'};
+const CMT_TXT={lang:'ar',comment:'تعليق',title:'التعليقات',empty:'لا تعليقات بعد. كن أول من يعلّق.',name:'اسمك',text:'أضف تعليقاً…',send:'إرسال',note:'تظهر التعليقات بعد موافقة VYLE عليها.',sent:'شكراً! سيظهر تعليقك بعد الموافقة عليه.',tooMany:'تعليقات كثيرة حالياً. حاول لاحقاً.',fail:'تعذّر الإرسال. تحقق من الإنترنت وحاول مجدداً.',close:'إغلاق التعليقات'};
 const SPOT_TXT={lang:'ar-LB-u-nu-latn',short:m=>'',parts:(n,m)=>n>0?[n,n===1?'مكان متاح':'أماكن متاحة','· '+m]:['','محجوز بالكامل','· انضم لقائمة '+m],open:(n,m)=>(n===1?'مكان واحد متاح':n===2?'مكانان متاحان':n+' أماكن متاحة')+' في '+m,full:m=>'محجوز بالكامل · انضم لقائمة '+m,note:(n,m)=>' '+(n===1?'تبقّى مكان واحد':n===2?'تبقّى مكانان':'تبقّت '+n+' أماكن')+' فقط في '+m+'.',wa:m=>'مرحباً VYLE، أريد حجز أحد الأماكن المتاحة لشهر '+m+'.',card:(n,m)=>(n===1?'مكان متاح':'أماكن متاحة')+' في '+m,cta:'احجز مكانك ←',ctaFull:'انضم للقائمة ←',pill:(n,m)=>n>0?'5 علامات تجارية تنمو معنا. '+n+' أماكن متاحة في '+m:'5 علامات تجارية تنمو معنا. محجوز بالكامل'};
 const SPOT_MONTH=(()=>{const now=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Beirut'}));const d=new Date(now.getFullYear(),now.getMonth()+(now.getDate()>CUTOFF?1:0),1);return d.toLocaleString(SPOT_TXT.lang,{month:'long'})})();
 document.querySelectorAll('[data-spots]').forEach(a=>{
@@ -825,7 +846,9 @@ const WORK=[
   function openFeed(){fopen=true;track.innerHTML='';factive=-1;
     fslides=list.map((w,i)=>{const sl=document.createElement('section');sl.className='feed-slide';sl.dataset.i=i;sl.style.backgroundImage=`url(assets/work/${w.id}.webp)`;
       sl.innerHTML=`<span class="feed-play" aria-hidden="true"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span><div class="feed-info"><p class="label">${w.client?'أعمال العملاء · ':''}${w.m}</p><h3>${w.t}</h3><a class="btn" data-where="portfolio reel" href="https://wa.me/96170508546?text=${encodeURIComponent("مرحباً VYLE، شاهدت "+w.t+" على موقعكم وأريد شيئاً مشابهاً لعلامتي التجارية.")}" target="_blank" rel="noopener">تريد مثله لعلامتك؟</a></div><div class="feed-acts"><button class="feed-act" type="button" data-act="like" aria-pressed="false"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 7.9 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.4 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg></span><b></b></button><button class="feed-act" type="button" data-act="share"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l7 7-7 7M21 12H10c-3.9 0-7 3.1-7 7"/></svg></span><b></b></button></div><div class="feed-bar"><b></b></div>`;
-      track.appendChild(sl);likeUI(sl,w.id);sl.querySelector('[data-act=share] b').textContent=FEED_TXT.share;return sl});
+      track.appendChild(sl);likeUI(sl,w.id);sl.querySelector('[data-act=share] b').textContent=FEED_TXT.share;
+      const cb=document.createElement('button');cb.className='feed-act';cb.type='button';cb.dataset.act='comment';cb.setAttribute('aria-label',CMT_TXT.title);cb.innerHTML='<span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/></svg></span><b></b>';sl.querySelector('.feed-acts').insertBefore(cb,sl.querySelector('[data-act=share]'));cmtUI(sl,w.id);return sl});
+    loadComments().then(()=>fslides.forEach((x,i)=>cmtUI(x,list[i].id)));
     loadLikes().then(()=>fslides.forEach((x,i)=>likeUI(x,list[i].id)));
     if(!sessionStorage.getItem('vyle_reel_hint')){const h=document.createElement('p');h.className='feed-hint';h.textContent=phone.matches?FEED_TXT.hintPhone:FEED_TXT.hintDesk;fslides[cur].appendChild(h);try{sessionStorage.setItem('vyle_reel_hint','1')}catch(e){}}
     feed.hidden=false;document.documentElement.style.overflow='hidden';pause();
@@ -841,15 +864,41 @@ const WORK=[
     document.getElementById('r-play').focus({preventScroll:true})}
   // One tap pauses or plays; a quick double tap likes, with a heart where the finger is.
   let tapT=null,tapAt=0;
-  track.addEventListener('click',e=>{if(e.target.closest('a,button'))return;const sl=e.target.closest('.feed-slide');if(!sl||+sl.dataset.i!==factive)return;
+  track.addEventListener('click',e=>{if(e.target.closest('a,button,.feed-sheet'))return;const sl=e.target.closest('.feed-slide');if(!sl||+sl.dataset.i!==factive)return;
     const now=Date.now();
     if(now-tapAt<300){clearTimeout(tapT);tapAt=0;burst(sl,e);if(!liked.has(list[factive].id))toggleLike(sl,list[factive]);return}
     tapAt=now;tapT=setTimeout(()=>{if(fv.paused){fv.play().catch(()=>{});sl.classList.remove('paused')}else{fv.pause();sl.classList.add('paused')}},300)});
   track.addEventListener('click',e=>{const b=e.target.closest('.feed-act');if(!b)return;const sl=b.closest('.feed-slide'),w=list[+sl.dataset.i];
-    if(b.dataset.act==='like')toggleLike(sl,w);else shareWork(sl,w)});
+    if(b.dataset.act==='like')toggleLike(sl,w);else if(b.dataset.act==='comment')openSheet(sl,w);else shareWork(sl,w)});
   function burst(sl,e){const r=sl.getBoundingClientRect(),h=document.createElementNS('http://www.w3.org/2000/svg','svg');h.setAttribute('viewBox','0 0 24 24');h.setAttribute('class','feed-burst');
     h.innerHTML='<path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 7.9 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.4 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/>';
     h.style.left=(e.clientX-r.left)+'px';h.style.top=(e.clientY-r.top)+'px';sl.appendChild(h);setTimeout(()=>h.remove(),850)}
+  // Comments: approved ones are shown; new ones go to Peter's "Website Comments" sheet for approval first.
+  const CMT_API='https://script.google.com/macros/s/AKfycbyk_JxWo6nYFIw7r-ZSscj059_dQyJ-UJMBYHVTG2p1eFVhZl4fQf4pcbjpXyuiFmhleg/exec';
+  let comments={},cmtAt=0;
+  const cmtCall=b=>fetch(CMT_API,{method:'POST',body:JSON.stringify(b)}).then(r=>r.json());
+  function loadComments(){if(Date.now()-cmtAt<60000)return Promise.resolve();cmtAt=Date.now();return cmtCall({action:'comments'}).then(r=>{if(r&&r.ok)comments=r.comments||{}}).catch(()=>{})}
+  function cmtUI(sl,id){const b=sl.querySelector('[data-act=comment] b');if(b){const n=(comments[id]||[]).length;b.textContent=n?n:CMT_TXT.comment}}
+  const escH=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  function renderList(box,id){const c=comments[id]||[];box.innerHTML=c.length?c.map(x=>'<li><b dir="auto">'+escH(x.n)+'</b><span>'+escH(new Date(x.d+'T12:00:00').toLocaleDateString(CMT_TXT.lang==='ar'?'ar-LB-u-nu-latn':'en-GB',{day:'numeric',month:'short'}))+'</span><p dir="auto">'+escH(x.t)+'</p></li>').join(''):'<li class="fs-empty">'+CMT_TXT.empty+'</li>'}
+  function openSheet(sl,w){closeSheet();const d=document.createElement('div');d.className='feed-sheet';d.setAttribute('role','dialog');d.setAttribute('aria-label',CMT_TXT.title);
+    let nm='';try{nm=localStorage.getItem('vyle_cname')||''}catch(e){}
+    d.innerHTML='<div class="fs-head"><b>'+CMT_TXT.title+'</b><button class="fs-x" type="button" aria-label="'+CMT_TXT.close+'">✕</button></div><ul class="fs-list"></ul>'
+      +'<form class="fs-form"><input name="n" maxlength="40" required autocomplete="name" placeholder="'+CMT_TXT.name+'" value="'+escH(nm)+'"><div class="fs-row"><textarea name="t" maxlength="400" rows="1" required placeholder="'+CMT_TXT.text+'"></textarea><button type="submit">'+CMT_TXT.send+'</button></div>'
+      +'<input class="fs-hp" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true"><p class="fs-note">'+CMT_TXT.note+'</p></form>';
+    sl.appendChild(d);renderList(d.querySelector('.fs-list'),w.id);requestAnimationFrame(()=>d.classList.add('open'));
+    loadComments().then(()=>{renderList(d.querySelector('.fs-list'),w.id);cmtUI(sl,w.id)});
+    d.querySelector('.fs-x').addEventListener('click',closeSheet);
+    const ta=d.querySelector('textarea');ta.addEventListener('input',()=>{ta.style.height='auto';ta.style.height=Math.min(ta.scrollHeight,110)+'px'});
+    d.querySelector('form').addEventListener('submit',async ev=>{ev.preventDefault();const f=ev.target,btn=f.querySelector('button[type=submit]');
+      const name=f.n.value.trim(),text=f.t.value.trim();if(!name||text.length<2)return;btn.disabled=true;
+      try{localStorage.setItem('vyle_cname',name)}catch(e){}
+      try{const r=await cmtCall({action:'comment',work:w.id,name,text,hp:f.hp.value,visitor,lang:CMT_TXT.lang});
+        if(r&&r.ok){f.t.value='';ta.style.height='';toast(sl,CMT_TXT.sent);if(typeof gtag==='function')gtag('event','portfolio_comment',{item:w.t});setTimeout(closeSheet,600)}
+        else toast(sl,r&&r.error==='too_many'?CMT_TXT.tooMany:CMT_TXT.fail)}
+      catch(err){toast(sl,CMT_TXT.fail)}
+      btn.disabled=false})}
+  function closeSheet(){document.querySelectorAll('.feed-sheet').forEach(d=>{d.classList.remove('open');setTimeout(()=>d.remove(),300)})}
   function toast(sl,t){const p=document.createElement('p');p.className='feed-toast';p.textContent=t;sl.appendChild(p);setTimeout(()=>p.remove(),1900)}
   function likeUI(sl,id){const b=sl.querySelector('[data-act=like]'),on=liked.has(id),n=likeCounts[id]||0;
     b.classList.toggle('liked',on);b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',FEED_TXT.like);
@@ -866,14 +915,14 @@ const WORK=[
   const fstep=d=>track.scrollBy({top:d*track.clientHeight,behavior:'smooth'});
   // Mouse wheel / trackpad: one flick = one piece (scroll snapping alone can bounce back on big screens).
   let wheelLock=0,wheelAcc=0;
-  track.addEventListener('wheel',e=>{if(phone.matches||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;e.preventDefault();
+  track.addEventListener('wheel',e=>{if(phone.matches||Math.abs(e.deltaX)>Math.abs(e.deltaY)||e.target.closest('.feed-sheet'))return;e.preventDefault();
     const now=Date.now();if(now<wheelLock)return;wheelAcc+=e.deltaY;
     if(Math.abs(wheelAcc)>=30){const d=wheelAcc>0?1:-1;wheelAcc=0;const t=factive+d;if(t>=0&&t<fslides.length){wheelLock=now+650;fslides[t].scrollIntoView({behavior:'smooth'})}}},{passive:false});
   document.getElementById('feed-up').addEventListener('click',()=>fstep(-1));document.getElementById('feed-down').addEventListener('click',()=>fstep(1));
   fsound.addEventListener('click',()=>{fmuted=!fmuted;fsetSound();if(fv.paused)fv.play().catch(()=>{})});
   document.getElementById('feed-close').addEventListener('click',()=>closeFeed(false));
   addEventListener('popstate',()=>closeFeed(true));
-  addEventListener('keydown',e=>{if(!fopen)return;if(e.key==='Escape')closeFeed(false);else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();track.scrollBy({top:(e.key==='ArrowDown'?1:-1)*track.clientHeight,behavior:'smooth'})}});
+  addEventListener('keydown',e=>{if(!fopen)return;const sh=document.querySelector('.feed-sheet.open');if(sh&&e.key==='Escape'){closeSheet();return}if(e.target.closest&&e.target.closest('input,textarea'))return;if(e.key==='Escape')closeFeed(false);else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();track.scrollBy({top:(e.key==='ArrowDown'?1:-1)*track.clientHeight,behavior:'smooth'})}});
   function watch(){openFeed();return;const w=list[cur];pause();
     show(`<p class="label" style="color:var(--mist)">${w.client?'أعمال العملاء · ':''}${w.m}</p><h2 id="viewer-title" style="margin-top:6px">${w.t}</h2><video src="assets/work/${w.id}.mp4" poster="assets/work/${w.id}.webp" controls autoplay playsinline></video><div class="watch-acts"><button class="feed-act" type="button" data-act="like" aria-pressed="false"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 7.9 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.4 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg></span><b></b></button><button class="feed-act" type="button" data-act="share"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l7 7-7 7M21 12H10c-3.9 0-7 3.1-7 7"/></svg></span><b></b></button></div><a class="btn" data-where="portfolio viewer" href="https://wa.me/96170508546?text=${encodeURIComponent("مرحباً VYLE، شاهدت "+w.t+" على موقعكم وأريد شيئاً مشابهاً لعلامتي التجارية.")}" target="_blank" rel="noopener">تريد مثله لعلامتك؟</a>`);
     dlg.classList.add('watch');likeUI(dlg,w.id);dlg.querySelector('[data-act=share] b').textContent=FEED_TXT.share;loadLikes().then(()=>{if(dlg.open)likeUI(dlg,w.id)});if(typeof gtag==='function')gtag('event','portfolio_play',{item:w.t})}
