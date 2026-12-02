@@ -992,28 +992,23 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.conta
 <div id="ptr" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg></div>
 <style>#ptr{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:200;width:40px;height:40px;margin-left:-20px;border-radius:50%;display:grid;place-items:center;background:#0c2952;box-shadow:0 4px 18px #0006,inset 0 0 0 1px #faf4eb33;opacity:0;transform:translateY(-60px);pointer-events:none}
 #ptr svg{width:20px;height:20px;fill:none;stroke:#faf4eb;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-#ptr.go svg{animation:ptrspin .8s linear infinite}
-.app-reload{flex:none;width:44px;height:44px;border-radius:50%;border:0;padding:0;display:inline-grid;place-items:center;background:#0c2952b3;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#faf4eb;cursor:pointer;transition:background .2s}
-.app-reload:hover{background:#0c2952}
-.app-reload svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.app-reload.go svg{animation:ptrspin .8s linear infinite}
-.nav-top .app-reload{display:none;margin-inline:auto 10px;background:#faf4eb1a}
-@media(min-width:761px){.bar-right .app-reload{width:52px;height:52px}}
-@media(max-width:760px){.bar-right .app-reload{display:none}.nav-top .app-reload{display:inline-grid}}@keyframes ptrspin{to{transform:rotate(360deg)}}</style>
+#ptr.go svg{animation:ptrspin .8s linear infinite}@keyframes ptrspin{to{transform:rotate(360deg)}}</style>
 <script>
 (function(){var app=matchMedia('(display-mode: standalone), (display-mode: fullscreen), (display-mode: minimal-ui), (display-mode: window-controls-overlay)').matches||navigator.standalone||/[?&]app=1/.test(location.search);if(!app)return;
-// A refresh button in the top bar, for phone and desktop apps alike.
-var lang=document.querySelector('[data-lang-switch]')||document.querySelector('header.bar .back');
-function mk(){var rb=document.createElement('button');rb.type='button';rb.className='app-reload';rb.setAttribute('aria-label',document.documentElement.lang==='ar'?'تحديث':'Refresh');
-rb.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg>';
-rb.addEventListener('click',function(){rb.classList.add('go');setTimeout(function(){location.reload()},200)});return rb}
-if(lang)lang.parentNode.insertBefore(mk(),lang);
-// The main site's top bar is full on phones, so there the button sits in the menu, next to Close.
-var mc=document.getElementById('menu-close');if(mc)mc.parentNode.insertBefore(mk(),mc);
 var el=document.getElementById('ptr'),y0=null,d=0,T=80;
 addEventListener('touchstart',function(e){if(scrollY>0||document.documentElement.style.overflow==='hidden'||e.target.closest('.feed,dialog,[role=dialog]')){y0=null;return}y0=e.touches[0].clientY;d=0},{passive:true});
 addEventListener('touchmove',function(e){if(y0===null)return;d=scrollY>0?0:Math.max(0,e.touches[0].clientY-y0);var p=Math.min(1,d/T);el.style.opacity=p;el.style.transform='translateY('+(-60+Math.min(d,T)*.9)+'px) rotate('+(p*270)+'deg)'},{passive:true});
-addEventListener('touchend',function(){if(y0===null)return;y0=null;if(d>=T){el.classList.add('go');el.style.transform='translateY(12px)';setTimeout(function(){location.reload()},250)}else{el.style.opacity=0;el.style.transform='translateY(-60px)'}},{passive:true});
+function go(){el.style.opacity=1;el.classList.add('go');el.style.transform='translateY(12px)';setTimeout(function(){location.reload()},250)}
+function reset(){el.style.opacity=0;el.style.transform='translateY(-60px)'}
+addEventListener('touchend',function(){if(y0===null)return;y0=null;if(d>=T)go();else reset()},{passive:true});
+// Desktop app: at the very top, keep scrolling up (trackpad or mouse wheel) to refresh.
+// A new scroll gesture must start while already at the top, so scrolling back up to the top never refreshes by accident.
+var acc=0,last=0,armed=false,rt=null;
+addEventListener('wheel',function(e){var now=Date.now(),fresh=now-last>250;last=now;
+  if(scrollY>0||document.documentElement.style.overflow==='hidden'||e.target.closest('.feed,dialog,[role=dialog]')){armed=false;acc=0;reset();return}
+  if(fresh){armed=true;acc=0}if(!armed||e.deltaY>=0){if(e.deltaY>0){armed=false;acc=0;reset()}return}
+  acc+=-e.deltaY*(e.deltaMode===1?40:1);var p=Math.min(1,acc/400);el.style.opacity=p;el.style.transform='translateY('+(-60+p*72)+'px) rotate('+(p*270)+'deg)';
+  clearTimeout(rt);if(acc>=400){armed=false;go();return}rt=setTimeout(function(){acc=0;reset()},500)},{passive:true});
 })();
 </script>
 </body>
