@@ -111,6 +111,28 @@ ul{padding:0;list-style:none}
 .stat-pill{display:flex;align-items:center;gap:10px;height:52px;padding:0 18px;border-radius:30px;background:#0c2952b3;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--cream);font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
 .stat-pill b{font-size:18px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;min-width:1ch;text-align:right}
 .stat-pill i{width:7px;height:7px;border-radius:50%;background:#7fe0a8;box-shadow:0 0 0 0 #7fe0a880;animation:live 2.2s ease-out infinite}
+.stat-wrap{position:relative}
+button.stat-pill{border:0;cursor:pointer;font-family:inherit;transition:background .2s}
+button.stat-pill:hover,button.stat-pill[aria-expanded=true]{background:#0c2952e6}
+.stat-roll{display:grid;overflow:hidden;height:22px;align-items:center}
+.stat-roll>span{grid-area:1/1;display:flex;align-items:center;gap:inherit;column-gap:8px;transition:transform .6s cubic-bezier(.7,0,.2,1),opacity .6s}
+.stat-b{transform:translateY(110%);opacity:0}
+.stat-roll.flip .stat-a{transform:translateY(-110%);opacity:0}.stat-roll.flip .stat-b{transform:none;opacity:1}
+.stat-b em{font-style:normal;color:var(--mist)}
+.stat-card{position:absolute;top:calc(100% + 10px);inset-inline-end:0;z-index:30;width:280px;padding:16px;border-radius:18px;background:#0c2952d9;-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);box-shadow:inset 0 0 0 1px #faf4eb24,0 24px 50px -20px #000c;color:var(--cream);animation:cardin .25s ease both}
+.stat-card[hidden]{display:none}
+@keyframes cardin{from{opacity:0;transform:translateY(-6px)}}
+.stat-row{display:flex;align-items:center;gap:10px;padding:8px 2px;font-size:13px;font-weight:600;color:#faf4ebe6}
+.stat-row+.stat-row{border-top:1px solid #faf4eb1a}
+.stat-row b{font-size:20px;font-weight:800;letter-spacing:-.02em;min-width:1.2ch}
+.stat-row i{width:7px;height:7px;border-radius:50%;flex:none}
+.stat-row i.g{background:#7fe0a8}.stat-row i.o{background:var(--cream);box-shadow:0 0 0 0 #faf4eb99;animation:live2 2.2s ease-out infinite}
+@keyframes live2{0%{box-shadow:0 0 0 0 #faf4eb88}70%,100%{box-shadow:0 0 0 8px #faf4eb00}}
+.stat-note{margin:4px 2px 12px;font-size:11px;color:var(--mist)}
+.stat-cta{display:flex;justify-content:center;align-items:center;gap:8px;height:44px;border-radius:30px;background:var(--cream);color:var(--navy);font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.stat-cta:hover{filter:brightness(.95)}
+@media(max-width:760px){.stat-roll{height:18px}.stat-card{position:fixed;top:76px;inset-inline:16px;width:auto}}
+@media(prefers-reduced-motion:reduce){.stat-roll>span{transition:none}}
 @keyframes live{0%{box-shadow:0 0 0 0 #7fe0a899}70%,100%{box-shadow:0 0 0 9px #7fe0a800}}
 .menu-btn i,.close i{display:grid;place-items:center;width:44px;height:44px;border:1px solid currentColor;border-radius:50%;font-style:normal;font-size:15px}
 .menu-btn i::before{content:"";width:16px;height:6px;border-block:1.5px solid currentColor}
@@ -168,11 +190,8 @@ h1{font-size:clamp(40px,6.2vw,92px);line-height:.95;letter-spacing:-.045em;font-
 .spots b{display:grid;place-items:center;min-width:28px;height:28px;padding:0 6px;border-radius:20px;background:#faf4eb1f;color:var(--cream);font-size:14px;font-weight:800;letter-spacing:0;box-shadow:inset 0 0 0 1px #faf4eb26}
 .spots em{font-style:normal;color:var(--mist)}
 .spots.full b{display:none}.spots.full{padding-inline-start:20px}.spots.full::before{animation:none;background:#faf4eb33}
-.hero-in [data-from]:has(.hero-spots){position:relative}
-.hero-spots{position:absolute;bottom:calc(100% + 22px);inset-inline-start:0;margin:0;font-size:12px}
-.hero-spots[hidden]{display:none}
 @media(prefers-reduced-motion:reduce){.spots::before{animation:none;background:#faf4eb40}}
-@media(max-width:760px){.head-spots{grid-template-columns:1fr!important}.spots{justify-self:start;font-size:10px;padding:9px 16px 9px 10px;gap:9px}.spots b{min-width:24px;height:24px;font-size:12px}.hero-spots{font-size:11px;padding:10px 18px 10px 11px}}
+@media(max-width:760px){.head-spots{grid-template-columns:1fr!important}.spots{justify-self:start;font-size:10px;padding:9px 16px 9px 10px;gap:9px}.spots b{min-width:24px;height:24px;font-size:12px}}
 .num{color:var(--soft)}
 .navy .num{color:var(--mist)}
 h2{font-size:clamp(28px,3.6vw,50px);line-height:1.05;letter-spacing:-.035em;font-weight:800}
@@ -440,7 +459,13 @@ video:not([controls]){pointer-events:none}
   <div class="bar-right">
     <a class="bar-lang" href="/ar" lang="ar" hreflang="ar" aria-label="النسخة العربية" data-lang-switch>عربي</a>
     <a class="bar-login label" href="/portal/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2h1v7h-9V7zm1.5 0h4V5a2 2 0 0 0-4 0z"/></svg>Client login</a>
-    <p class="stat-pill" role="img" aria-label="5 brands growing with us"><i aria-hidden="true"></i><b class="num-to" id="helped" data-to="5" aria-hidden="true">5</b><span aria-hidden="true">Brands <span class="opt">growing </span>with us</span></p>
+    <div class="stat-wrap"><button class="stat-pill" type="button" id="stat-btn" aria-expanded="false" aria-controls="stat-card" aria-label="5 brands growing with us"><i aria-hidden="true"></i><span class="stat-roll" aria-hidden="true"><span class="stat-a"><b class="num-to" id="helped" data-to="5">5</b><span>Brands <span class="opt">growing </span>with us</span></span><span class="stat-b"><b id="stat-n"></b><span id="stat-w"></span><em class="opt" id="stat-m"></em></span></span></button>
+      <div class="stat-card" id="stat-card" hidden>
+        <p class="stat-row"><i class="g" aria-hidden="true"></i><b>5</b><span>Brands growing with us</span></p>
+        <p class="stat-row"><i class="o" aria-hidden="true"></i><b id="card-n"></b><span id="card-t"></span></p>
+        <p class="stat-note">Monthly packages. Single videos anytime.</p>
+        <a class="stat-cta" id="card-cta" data-where="stats card" target="_blank" rel="noopener"></a>
+      </div></div>
     <button class="menu-btn label" type="button" aria-controls="nav" aria-expanded="false" aria-label="Open menu" id="menu-open"><b>Menu</b><i aria-hidden="true"></i></button>
   </div>
 </div></header>
@@ -490,7 +515,6 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden)kick
     <div data-from="left">
       <h1>Ideas into<br>impact.</h1>
       <p class="sub label">Branding · Video editing · AI creative</p>
-      <a class="spots hero-spots" data-spots data-where="hero spots" target="_blank" rel="noopener" hidden><b></b><span></span><em></em></a>
     </div>
   </div></div>
 </section>
@@ -643,12 +667,27 @@ function showLegal(k){const [h,t]=legal[k];show(`<h2 id="viewer-title">${h}</h2>
 // Spots: how many more monthly-package clients VYLE can take right now (single videos don't count). Shown in the hero and in Packages.
 // Change SPOTS when a package client signs. After the CUTOFF day the label talks about next month.
 const SPOTS=2,CUTOFF=20;
-const SPOT_TXT={lang:'en-GB',parts:(n,m)=>n>0?[n,`Spot${n>1?'s':''} open`,`· ${m}`]:['','Fully booked',`· Join the ${m} list`],open:(n,m)=>`${n} spot${n>1?'s':''} open for ${m}`,full:m=>`Fully booked · Join the ${m} list`,note:(n,m)=>` Only ${n} spot${n>1?'s':''} left for ${m}.`,wa:m=>`Hi VYLE, I'd like to book one of the spots for ${m}.`};
+const SPOT_TXT={lang:'en-GB',parts:(n,m)=>n>0?[n,`Spot${n>1?'s':''} open`,`· ${m}`]:['','Fully booked',`· Join the ${m} list`],open:(n,m)=>`${n} spot${n>1?'s':''} open for ${m}`,full:m=>`Fully booked · Join the ${m} list`,note:(n,m)=>` Only ${n} spot${n>1?'s':''} left for ${m}.`,wa:m=>`Hi VYLE, I'd like to book one of the spots for ${m}.`,card:(n,m)=>`Spot${n>1?'s':''} open for ${m}`,cta:'Book a spot →',ctaFull:'Join the list →',pill:(n,m)=>n>0?`5 brands growing with us. ${n} spot${n>1?'s':''} open for ${m}`:'5 brands growing with us. Fully booked',};
 const SPOT_MONTH=(()=>{const now=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Beirut'}));const d=new Date(now.getFullYear(),now.getMonth()+(now.getDate()>CUTOFF?1:0),1);return d.toLocaleString(SPOT_TXT.lang,{month:'long'})})();
 document.querySelectorAll('[data-spots]').forEach(a=>{
   const [n,w,m]=SPOT_TXT.parts(SPOTS,SPOT_MONTH);a.querySelector('b').textContent=n;a.querySelector('span').textContent=w;a.querySelector('em').textContent=m;
   a.setAttribute('aria-label',SPOTS>0?SPOT_TXT.open(SPOTS,SPOT_MONTH):SPOT_TXT.full(SPOT_MONTH));
   a.classList.toggle('full',SPOTS<=0);a.href='https://wa.me/96170508546?text='+encodeURIComponent(SPOT_TXT.wa(SPOT_MONTH));a.hidden=false});
+// Top pill: flips between "5 brands" and the open spots; tap opens a small card with a WhatsApp button.
+(function(){const btn=document.getElementById('stat-btn'),card=document.getElementById('stat-card'),roll=btn.querySelector('.stat-roll');
+  const [n,w,m]=SPOT_TXT.parts(SPOTS,SPOT_MONTH);
+  document.getElementById('stat-n').textContent=n;document.getElementById('stat-w').textContent=w;document.getElementById('stat-m').textContent=m;
+  document.getElementById('card-n').textContent=SPOTS>0?SPOTS:'0';
+  document.getElementById('card-t').textContent=SPOTS>0?SPOT_TXT.card(SPOTS,SPOT_MONTH):SPOT_TXT.full(SPOT_MONTH);
+  const cta=document.getElementById('card-cta');cta.textContent=SPOTS>0?SPOT_TXT.cta:SPOT_TXT.ctaFull;cta.href='https://wa.me/96170508546?text='+encodeURIComponent(SPOT_TXT.wa(SPOT_MONTH));
+  btn.setAttribute('aria-label',SPOT_TXT.pill(SPOTS,SPOT_MONTH));
+  if(!reduce)setInterval(()=>{if(!document.hidden&&card.hidden)roll.classList.toggle('flip')},3800);
+  const set=o=>{card.hidden=!o;btn.setAttribute('aria-expanded',String(o))};
+  btn.addEventListener('click',e=>{e.stopPropagation();set(card.hidden);if(!card.hidden&&typeof gtag==='function')gtag('event','spots_card_open')});
+  document.addEventListener('click',e=>{if(!card.hidden&&!card.contains(e.target))set(false)});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&!card.hidden){set(false);btn.focus()}});
+  addEventListener('scroll',()=>{if(!card.hidden)set(false)},{passive:true});
+})();
 // New client offer: the sticker opens the details. vylelb.com/offer opens it directly.
 function showOffer(){show(`<div class="offer-pop"><p class="label">New client offer</p>
 <h2 id="viewer-title">Start with VYLE. <span>Your first video is on us.</span></h2>
