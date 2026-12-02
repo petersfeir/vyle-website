@@ -281,13 +281,20 @@ function sendWelcomeEmails() {
     MailApp.sendEmail({
       to: email, subject: subject, name: 'VYLE',
       htmlBody: vyleEmail_('WELCOME TO VYLE', 'Welcome, ' + first + '.', [
-        'We are excited to start working with you. Everything about your project lives in your client portal: your videos, progress and files.',
-        '<b>How to log in:</b> go to vylelb.com/portal, enter ' + email + ', and type the 6-digit code we email you. No password needed.',
-        '<b>What happens next:</b> we plan your first content with you, you send us any raw footage you have (just reply here or send it on WhatsApp), and we deliver your videos straight to your portal.',
-        'Any question, any time: reply here or message us on WhatsApp at +961 70 508 546.'
+        'We are excited to start working with you. Everything about your project lives in one place: your <b>VYLE client portal</b>. Here is how it works.',
+        '<b>1. Log in (no password)</b><br>Go to <a href="https://vylelb.com/portal/" style="color:#faf4eb">vylelb.com/portal</a>, enter <b>' + email + '</b> and tap "Send my login code". We email you a 6-digit code: type it in and you are in. You can switch to Arabic with the عربي button.',
+        '<b>2. Your work</b><br>Every video and photo we finish appears in <b>"Your work"</b>. Tap one to watch it full screen and swipe to the next. Under each piece you can <b>Save</b> it to your phone, <b>Share</b> it, or tap <b>"Ask for a change"</b> to send us your notes on WhatsApp.',
+        '<b>3. Your package</b><br>At the top you can see your package, how many pieces we delivered this month, and your payments.',
+        '<b>4. You will always know</b><br>Every time we deliver something new, you get an email from us, so you never have to check.',
+        '<b>Tip:</b> on your phone, open the portal and choose "Add to Home Screen" to keep VYLE one tap away like an app.',
+        'What happens next: we plan your first content with you. Send us any raw footage you have by replying here or on WhatsApp at +961 70 508 546.'
       ], 'OPEN MY PORTAL', 'https://vylelb.com/portal/'),
-      body: 'Welcome, ' + first + '. We are excited to start working with you. Your client portal: vylelb.com/portal. Log in with ' + email +
-        ' and the 6-digit code we email you. Next: we plan your first content together, you send any raw footage (reply here or WhatsApp), and we deliver your videos to your portal. Questions: +961 70 508 546. Peter, VYLE'
+      body: 'Welcome, ' + first + '. Everything about your project lives in your VYLE client portal.\n\n' +
+        '1. Log in (no password): go to vylelb.com/portal, enter ' + email + ' and tap "Send my login code", then type the 6-digit code we email you.\n' +
+        '2. Your work: every finished video and photo appears in "Your work". Tap to watch, then Save, Share or "Ask for a change".\n' +
+        '3. Your package: see your package, what we delivered this month and your payments.\n' +
+        '4. Every time we deliver something new, you get an email.\n\n' +
+        'Tip: add the portal to your phone\'s home screen. Raw footage or questions: reply here or WhatsApp +961 70 508 546. Peter, VYLE'
     });
     t.sh.getRange(r + 1, iW + 1).setValue('Sent ' + Utilities.formatDate(new Date(), 'Asia/Beirut', 'yyyy-MM-dd'));
     logEmail_('Welcome', String(row[iName]), email, subject);
