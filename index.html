@@ -710,7 +710,7 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden)kick
 <script>
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const legal={
-  privacy:['Privacy','This site has no forms. We use Google Analytics to count visits and see which pages people view; it uses cookies and does not tell us who you are. We also use the Meta Pixel to measure our Facebook and Instagram ads, for example how many people tap WhatsApp after seeing an ad. Meta may use cookies for this; you can manage it in your Facebook or Instagram ad settings. The WhatsApp, email, Calendly, Instagram and TikTok links open those services, and what you share there is handled by them and by VYLE when we reply. Fonts load from Google Fonts.'],
+  privacy:['Privacy','This site has no forms. We use Google Analytics to count visits and see which pages people view; it uses cookies and does not tell us who you are. We also use the Meta Pixel to measure our Facebook and Instagram ads, for example how many people tap WhatsApp after seeing an ad. Meta may use cookies for this; you can manage it in your Facebook or Instagram ad settings. The WhatsApp, email, Instagram and TikTok links open those services, and what you share there is handled by them and by VYLE when we reply. Fonts load from Google Fonts.'],
   terms:['Terms','Brands listed under "Noticed by" interacted with VYLE posts; these are not paid partnerships or endorsements. Pieces marked Concept in the portfolio were made by VYLE to show our style with well-known products; they were not commissioned by, or affiliated with, those brands. Scope, timing, fees, revisions and usage rights are agreed before work begins.']
 };
 
@@ -1018,7 +1018,6 @@ document.addEventListener('click',e=>{
   let name=null;
   if(h.includes('wa.me'))name='whatsapp_click';
   else if(h.startsWith('mailto:'))name='email_click';
-  else if(h.includes('calendly.com'))name='book_call_click';
   else if(h.includes('instagram.com'))name='instagram_click';
   else if(h.includes('tiktok.com'))name='tiktok_click';
   else if(h.includes('g.page/'))name='review_click';
