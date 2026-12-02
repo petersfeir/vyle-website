@@ -58,7 +58,7 @@ function requestCode_(rawEmail) {
     name: 'VYLE',
     htmlBody:
       '<div style="font-family:Arial,Helvetica,sans-serif;background:#081d3c;color:#faf4eb;padding:36px 32px;max-width:560px">' +
-      '<img src="https://vylelb.com/assets/email-logo.png" width="72" height="35" alt="VYLE" style="display:block;border:0;margin:0 0 22px">' +
+      '<img src="https://vylelb.com/assets/email-logo-v2.png" width="77" height="40" alt="VYLE" style="display:block;border:0;margin:0 0 22px">' +
       '<p style="font-size:12px;letter-spacing:3px;color:#a9bcd8;margin:0">VYLE CLIENT PORTAL</p>' +
       '<p style="font-size:16px;margin:18px 0 8px">Your login code is</p>' +
       '<p style="font-size:36px;font-weight:bold;letter-spacing:8px;margin:0">' + code + '</p>' +
@@ -214,7 +214,7 @@ function sendThankYouEmails_() {
       name: 'VYLE',
       htmlBody:
         '<div style="font-family:Arial,Helvetica,sans-serif;background:#081d3c;color:#faf4eb;padding:36px 32px;max-width:560px">' +
-        '<img src="https://vylelb.com/assets/email-logo.png" width="72" height="35" alt="VYLE" style="display:block;border:0;margin:0">' +
+        '<img src="https://vylelb.com/assets/email-logo-v2.png" width="77" height="40" alt="VYLE" style="display:block;border:0;margin:0">' +
         '<p style="font-size:26px;font-weight:bold;margin:18px 0 6px">Thank you, ' + first + '.</p>' +
         '<p style="font-size:15px;line-height:1.6;margin:14px 0 0">It was a pleasure working with you. Your final files stay in your client portal at vylelb.com/portal whenever you need them.</p>' +
         '<p style="font-size:15px;line-height:1.6;margin:14px 0 0">If you were happy with our work, a short Google review would mean a lot to us. It takes less than a minute and helps other brands find us.</p>' +
@@ -244,7 +244,7 @@ function setupReviewEmails() {
 /* ---------- Shared email design (same as every VYLE email) ---------- */
 function vyleEmail_(label, headline, paras, btnText, btnLink) {
   let h = '<div style="font-family:Arial,Helvetica,sans-serif;background:#081d3c;color:#faf4eb;padding:36px 32px;max-width:560px">' +
-    '<img src="https://vylelb.com/assets/email-logo.png" width="72" height="35" alt="VYLE" style="display:block;border:0;margin:0 0 22px">' +
+    '<img src="https://vylelb.com/assets/email-logo-v2.png" width="77" height="40" alt="VYLE" style="display:block;border:0;margin:0 0 22px">' +
     '<p style="font-size:12px;letter-spacing:3px;color:#a9bcd8;margin:0">' + label + '</p>' +
     '<p style="font-size:26px;font-weight:bold;margin:18px 0 6px">' + headline + '</p>';
   paras.forEach(function (p) { h += '<p style="font-size:15px;line-height:1.6;margin:14px 0 0">' + p + '</p>'; });
@@ -274,7 +274,7 @@ function welcomeEmail_(first, email) {
       '<p style="margin:6px 0 0;font-size:14px;line-height:1.55;color:#d1e6ff">' + text + '</p></td></tr></table></td></tr>';
   };
   return '<div style="font-family:Arial,Helvetica,sans-serif;background:#081d3c;color:#faf4eb;padding:36px 28px;max-width:560px">' +
-    '<img src="https://vylelb.com/assets/email-logo.png" width="72" height="35" alt="VYLE" style="display:block;border:0;margin:0 0 26px">' +
+    '<img src="https://vylelb.com/assets/email-logo-v2.png" width="77" height="40" alt="VYLE" style="display:block;border:0;margin:0 0 26px">' +
     '<p style="font-size:28px;font-weight:bold;line-height:1.2;margin:0">Welcome, ' + first + '.<br><span style="color:#a9bcd8">Let\'s make something great.</span></p>' +
     '<p style="font-size:15px;line-height:1.6;margin:16px 0 22px;color:#d1e6ff">Your <b style="color:#faf4eb">client portal</b> is where all your work lives. Three steps, thirty seconds:</p>' +
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0">' +
