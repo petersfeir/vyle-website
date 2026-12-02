@@ -73,8 +73,6 @@ h1{margin-top:12px;font-size:clamp(40px,6.2vw,80px);font-weight:800;line-height:
 .vids-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px 16px;flex-wrap:wrap}
 .vids-head h2{font-size:clamp(22px,2.4vw,30px);font-weight:800;letter-spacing:-.03em}
 .vids-meta{display:flex;align-items:baseline;gap:16px;font-size:12px;color:var(--mist)}
-.vids-meta a{color:var(--cream);font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding-bottom:2px;border-bottom:1px solid #faf4eb55}
-.vids-meta a:hover{border-color:var(--cream)}
 .v-month{margin:22px 0 12px;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--mist)}
 .vids-head + #v-list > .v-grid:first-child{margin-top:18px}
 .v-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
@@ -216,7 +214,7 @@ h1{line-height:1.25}
       </div>
     </div>
     <section class="vids" id="d-vids" hidden>
-      <div class="vids-head"><h2 id="v-h">فيديوهاتك</h2><span class="vids-meta"><span id="v-count"></span><a id="v-files" href="#" target="_blank" rel="noopener" hidden>كل الملفات ↗</a></span></div>
+      <div class="vids-head"><h2 id="v-h">فيديوهاتك</h2><span class="vids-meta"><span id="v-count"></span></span></div>
       <div id="v-list"></div>
       <p class="v-empty" id="v-empty" hidden>ستظهر فيديوهاتك هنا عندما تصبح جاهزة.</p>
     </section>
@@ -291,8 +289,8 @@ async function loadVideos(oneOff,drive){const t=store.get(),box=$('d-vids');if(!
   let r;try{r=await call({action:'videos',token:t})}catch(e){box.hidden=true;return}
   if(!r||!r.ok){box.hidden=true;return}            // older portal script: just hide this section
   vlist=r.videos||[];box.hidden=false;$('v-count').textContent=vlist.length?V_TXT.count(vlist.length):'';
-  // With videos here, the big "Open my files" button becomes a small link (logos, photos and other files still live in Drive).
-  if(vlist.length&&drive){$('d-files').hidden=true;$('v-files').href=drive;$('v-files').hidden=false}else $('v-files').hidden=true;
+  // Videos are watched and saved right here, so the "Open my files" button only shows while there are none.
+  if(vlist.length)$('d-files').hidden=true;
   $('v-empty').hidden=vlist.length>0;const list=$('v-list');list.innerHTML='';
   const week=Date.now()-7*864e5,groups=[];
   vlist.forEach((v,i)=>{const d=new Date(v.date),k=oneOff?'all':d.getFullYear()+'-'+d.getMonth();let g=groups.find(x=>x.k===k);if(!g){g={k,d,items:[]};groups.push(g)}g.items.push(i)});
