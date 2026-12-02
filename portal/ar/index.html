@@ -69,6 +69,43 @@ h1{margin-top:12px;font-size:clamp(40px,6.2vw,80px);font-weight:800;line-height:
 .signout:hover{color:var(--cream)}
 .msg{margin-top:12px;font-size:13px;color:#ffd2c2;min-height:1em}
 .btn[disabled]{opacity:.6;cursor:wait}
+.vids{margin-top:34px}
+.vids-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.vids-head h2{font-size:clamp(22px,2.4vw,30px);font-weight:800;letter-spacing:-.03em}
+.vids-head span{font-size:12px;color:var(--mist)}
+.v-month{margin:22px 0 12px;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--mist)}
+.v-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.v-card{min-width:0;border:1px solid var(--dline);background:#081d3cb3;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);overflow:hidden}
+.v-thumb{position:relative;display:block;width:100%;aspect-ratio:16/10;border:0;padding:0;background:#000 center/cover no-repeat;cursor:pointer}
+.v-thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000a,#0000 60%)}
+.v-thumb .play{position:absolute;inset:0;margin:auto;z-index:1;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:#faf4ebe6;color:var(--navy);transition:transform .2s}
+.v-thumb:hover .play{transform:scale(1.08)}
+.v-thumb .play svg{width:18px;height:18px;fill:currentColor;margin-inline-start:3px}
+.v-new{position:absolute;top:10px;inset-inline-start:10px;z-index:1;padding:4px 9px;border-radius:10px;background:var(--ok);color:var(--navy);font-size:9px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.v-body{padding:14px 16px 16px}
+.v-title{font-size:15px;font-weight:700;line-height:1.3;overflow-wrap:anywhere}
+.v-date{margin-top:4px;font-size:12px;color:var(--mist)}
+.v-btns{display:flex;gap:8px;margin-top:12px}
+.v-btns a,.v-btns button{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:38px;border:1px solid var(--dline);background:none;color:var(--cream);font:700 10px/1 inherit;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:background .2s}
+.v-btns a:hover,.v-btns button:hover{background:#faf4eb14}
+.v-btns .pri{background:var(--cream);color:var(--navy);border-color:var(--cream)}
+.v-btns .pri:hover{background:#fff}
+.v-empty{margin-top:14px;padding:26px;border:1px dashed var(--dline);font-size:14px;color:var(--mist);text-align:center}
+.viewer{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;background:#05101ff2;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.viewer[hidden]{display:none!important}
+.vw-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(14px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 12px max(16px,env(safe-area-inset-left,0px))}
+.vw-title{min-width:0;font-size:14px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vw-count{font-size:11px;font-weight:700;letter-spacing:.16em;color:var(--mist);direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.vw-x{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:#faf4eb1a;color:var(--cream);font-size:16px;cursor:pointer}
+.vw-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:16px;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
+.vw-frame{height:100%;max-height:100%;aspect-ratio:9/16;max-width:100%;background:#000;border:0}
+.vw-nav{display:flex;flex-direction:column;gap:12px}
+.vw-nav button{width:48px;height:48px;border-radius:50%;border:0;background:#faf4eb1a;box-shadow:inset 0 0 0 1px #faf4eb2e;color:var(--cream);font-size:18px;cursor:pointer}
+.vw-nav button:disabled{opacity:.3;cursor:default}
+.vw-bottom{display:flex;gap:10px;justify-content:center;padding:14px max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.vw-bottom a{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 24px;background:var(--cream);color:var(--navy);font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+@media(max-width:900px){.v-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.v-grid{grid-template-columns:1fr}.vw-stage{flex-direction:column;gap:10px}.vw-frame{width:100%;height:auto;flex:1;aspect-ratio:auto}.vw-nav{flex-direction:row}}
 [hidden]{display:none!important}
 @media(max-width:900px){.grid{grid-template-columns:1fr 1fr}.grid .tile:first-child{grid-column:1/-1}}
 @media(max-width:560px){.grid{grid-template-columns:1fr}.actions .btn{width:100%}.back span{display:none}.back{padding:0 14px}}
@@ -145,12 +182,22 @@ h1{line-height:1.25}
         <p class="sub" id="d-pricerow">سعر الباقة: <b id="d-price" style="color:var(--cream)"></b></p>
       </div>
     </div>
+    <section class="vids" id="d-vids" hidden>
+      <div class="vids-head"><h2 id="v-h">فيديوهاتك</h2><span id="v-count"></span></div>
+      <div id="v-list"></div>
+      <p class="v-empty" id="v-empty" hidden>ستظهر فيديوهاتك هنا عندما تصبح جاهزة.</p>
+    </section>
     <div class="actions">
       <a class="btn" id="d-files" href="#" target="_blank" rel="noopener">افتح ملفاتي</a>
       <a class="btn ghost" href="https://wa.me/96170508546?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20VYLE%D8%8C%20%D8%A3%D8%B1%D8%A7%D8%B3%D9%84%D9%83%D9%85%20%D9%85%D9%86%20%D8%A8%D9%88%D8%A7%D8%A8%D8%A9%20%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%A1." target="_blank" rel="noopener">راسل VYLE</a>
     </div>
     <button class="signout" type="button" id="signout">تسجيل الخروج</button>
   </section>
+<div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-labelledby="vw-title">
+  <div class="vw-top"><p class="vw-title" id="vw-title"></p><span class="vw-count" id="vw-count"></span><button class="vw-x" type="button" id="vw-x" aria-label="إغلاق">✕</button></div>
+  <div class="vw-stage"><iframe class="vw-frame" id="vw-frame" title="فيديو" allow="autoplay; fullscreen"></iframe><div class="vw-nav"><button type="button" id="vw-prev" aria-label="الفيديو السابق">&uarr;</button><button type="button" id="vw-next" aria-label="الفيديو التالي">&darr;</button></div></div>
+  <div class="vw-bottom"><a id="vw-dl" target="_blank" rel="noopener">⬇ تحميل</a></div>
+</div>
 </main>
 
 <script>
@@ -188,9 +235,42 @@ function showDash(c){
   const pill=(el,yes)=>{el.textContent=yes?'مدفوع':'قيد الانتظار';el.className='pill '+(yes?'ok':'wait')};
   pill($('d-dep'),/^y/i.test(c.deposit));pill($('d-bal'),/^y/i.test(c.balance));$('d-price').textContent=c.price||'—';
   const f=$('d-files');if(c.drive){f.href=c.drive;f.hidden=false}else f.hidden=true;
-  $('d-bar').style.width='0';step('s-dash');
+  $('d-bar').style.width='0';step('s-dash');loadVideos(oneOff);
   requestAnimationFrame(()=>requestAnimationFrame(()=>$('d-bar').style.width=(c.included?Math.min(100,c.delivered/c.included*100):0)+'%'));
 }
+
+// Finished videos: read live from the client's Final Delivery folder in Google Drive (by the portal's Apps Script).
+const V_TXT={lang:'ar-LB-u-nu-latn',title:'فيديوهاتك',count:n=>n===1?'فيديو واحد':n===2?'فيديوهان':n<=10?n+' فيديوهات':n+' فيديو',watch:'شاهد',download:'تحميل',isNew:'جديد',delivered:'تم التسليم في'};
+let vlist=[],vi=0;
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function loadVideos(oneOff){const t=store.get(),box=$('d-vids');if(!t){box.hidden=true;return}
+  let r;try{r=await call({action:'videos',token:t})}catch(e){box.hidden=true;return}
+  if(!r||!r.ok){box.hidden=true;return}            // older portal script: just hide this section
+  vlist=r.videos||[];box.hidden=false;$('v-count').textContent=vlist.length?V_TXT.count(vlist.length):'';
+  $('v-empty').hidden=vlist.length>0;const list=$('v-list');list.innerHTML='';
+  const week=Date.now()-7*864e5,groups=[];
+  vlist.forEach((v,i)=>{const d=new Date(v.date),k=oneOff?'all':d.getFullYear()+'-'+d.getMonth();let g=groups.find(x=>x.k===k);if(!g){g={k,d,items:[]};groups.push(g)}g.items.push(i)});
+  groups.forEach(g=>{if(!oneOff){const h=document.createElement('p');h.className='v-month';h.textContent=g.d.toLocaleDateString(V_TXT.lang,{month:'long',year:'numeric'});list.appendChild(h)}
+    const grid=document.createElement('div');grid.className='v-grid';
+    g.items.forEach(i=>{const v=vlist[i],c=document.createElement('article');c.className='v-card';
+      c.innerHTML=`<button class="v-thumb" type="button" data-i="${i}" style="background-image:url('https://drive.google.com/thumbnail?id=${encodeURIComponent(v.id)}&sz=w800')" aria-label="${V_TXT.watch}: ${esc(v.name)}">${new Date(v.date)>week?`<span class="v-new">${V_TXT.isNew}</span>`:''}<span class="play"><svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0l10 6-10 6z"/></svg></span></button>
+        <div class="v-body"><p class="v-title">${esc(v.name)}</p><p class="v-date">${V_TXT.delivered} ${new Date(v.date).toLocaleDateString(V_TXT.lang,{day:'numeric',month:'long',year:'numeric'})}</p>
+        <div class="v-btns"><button class="pri" type="button" data-i="${i}">▶ ${V_TXT.watch}</button><a href="https://drive.google.com/file/d/${encodeURIComponent(v.id)}/view" target="_blank" rel="noopener">⬇ ${V_TXT.download}</a></div></div>`;
+      grid.appendChild(c)});list.appendChild(grid)});
+}
+$('v-list').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)openViewer(+b.dataset.i)});
+function showVid(i){vi=i;const v=vlist[i];$('vw-frame').src='https://drive.google.com/file/d/'+encodeURIComponent(v.id)+'/preview';
+  $('vw-title').textContent=v.name;$('vw-count').textContent=String(i+1).padStart(2,'0')+' / '+String(vlist.length).padStart(2,'0');
+  $('vw-dl').href='https://drive.google.com/file/d/'+encodeURIComponent(v.id)+'/view';$('vw-dl').textContent='⬇ '+V_TXT.download;
+  $('vw-prev').disabled=i===0;$('vw-next').disabled=i===vlist.length-1}
+function openViewer(i){showVid(i);$('viewer').hidden=false;document.documentElement.style.overflow='hidden';try{history.pushState({vw:1},'')}catch(e){}$('vw-x').focus()}
+function closeViewer(fromHistory){if($('viewer').hidden)return;$('viewer').hidden=true;$('vw-frame').src='about:blank';document.documentElement.style.overflow='';
+  if(!fromHistory){try{if(history.state&&history.state.vw)history.back()}catch(e){}}}
+$('vw-x').addEventListener('click',()=>closeViewer(false));
+$('vw-prev').addEventListener('click',()=>vi>0&&showVid(vi-1));
+$('vw-next').addEventListener('click',()=>vi<vlist.length-1&&showVid(vi+1));
+addEventListener('popstate',()=>closeViewer(true));
+addEventListener('keydown',e=>{if($('viewer').hidden)return;if(e.key==='Escape')closeViewer(false);else if(e.key==='ArrowDown'||e.key==='ArrowRight'){e.preventDefault();$('vw-next').click()}else if(e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();$('vw-prev').click()}});
 let email='';
 $('f-email').addEventListener('submit',async e=>{e.preventDefault();const b=e.submitter||$('f-email').querySelector('.btn');
   email=$('email').value.trim();$('m-email').textContent='';busy(b,true,'جارٍ الإرسال…');
@@ -209,7 +289,7 @@ $('f-code').addEventListener('submit',async e=>{e.preventDefault();const b=e.sub
   busy(b,false,'افتح بوابتي')});
 $('resend').addEventListener('click',async()=>{$('m-code').textContent='جارٍ إرسال رمز جديد…';
   try{const r=await call({action:'requestCode',email});$('m-code').textContent=r.ok?'رمز جديد في الطريق إليك.':'طلبت رموزاً كثيرة. حاول مجدداً بعد ساعة.'}catch(err){$('m-code').textContent='تعذّر الاتصال.'}});
-$('signout').addEventListener('click',()=>{store.set(null);email='';$('email').value='';$('code').value='';step('s-email')});
+$('signout').addEventListener('click',()=>{store.set(null);closeViewer(false);$('d-vids').hidden=true;email='';$('email').value='';$('code').value='';step('s-email')});
 // Still signed in from earlier in this visit?
 (async()=>{const t=store.get();if(!t)return;try{const r=await call({action:'data',token:t});if(r.ok)showDash(r.client);else store.set(null)}catch(err){}})();
 </script>
