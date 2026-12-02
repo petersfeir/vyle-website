@@ -22,6 +22,8 @@ function doPost(e) {
     else if (body.action === 'verify') out = verify_(body.email, body.code);
     else if (body.action === 'data') out = data_(body.token);
     else if (body.action === 'videos') out = videos_(body.token);
+    else if (body.action === 'comment') out = commentAdd_(body);
+    else if (body.action === 'comments') out = comments_();
     else out = { ok: false, error: 'unknown' };
   } catch (err) {
     out = { ok: false, error: 'server' };
@@ -452,3 +454,61 @@ function setupNewWorkEmails() {
   ScriptApp.newTrigger('sendNewWorkEmails').timeBased().everyMinutes(5).create();
   Logger.log('New work emails are on: checked every 5 minutes.');
 }
+
+/* ---------- Portfolio comments on vylelb.com (approved by Peter) ---------- */
+/* Every new comment lands in the "Website Comments" tab and Peter gets an email.
+   It shows on the website only after Peter types Yes in its "Approved" cell. */
+const COMMENTS_SHEET = 'Website Comments';
+function commentsSheet_() {
+  const ss = SpreadsheetApp.getActive();
+  let sh = ss.getSheetByName(COMMENTS_SHEET);
+  if (!sh) {
+    sh = ss.insertSheet(COMMENTS_SHEET);
+    sh.appendRow(['Date', 'Piece', 'Name', 'Comment', 'Approved', 'Language', 'Visitor']);
+    sh.setFrozenRows(1);
+    sh.getRange('E2:E').setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(['Yes', 'No'], true).setAllowInvalid(false).build());
+  }
+  return sh;
+}
+function safeCell_(t) { t = String(t || '').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').trim(); return /^[=+\-@]/.test(t) ? "'" + t : t; }
+function commentAdd_(b) {
+  if (String(b.hp || '') !== '') return { ok: true };                       // bot trap filled: pretend it worked
+  const work = String(b.work || ''), name = safeCell_(b.name).slice(0, 40), text = safeCell_(b.text).slice(0, 400);
+  const visitor = String(b.visitor || '').slice(0, 40);
+  if (!/^p\d{2,3}$/.test(work) || name.length < 1 || text.length < 2) return { ok: false, error: 'invalid' };
+  const cache = CacheService.getScriptCache();
+  const vk = 'cv:' + visitor, vn = Number(cache.get(vk) || 0), gn = Number(cache.get('cg') || 0);
+  if (vn >= 3 || gn >= 40) return { ok: false, error: 'too_many' };          // 3 per visitor / 40 overall per hour
+  cache.put(vk, String(vn + 1), 3600); cache.put('cg', String(gn + 1), 3600);
+  const lang = b.lang === 'ar' ? 'Arabic' : 'English';
+  commentsSheet_().appendRow([Utilities.formatDate(new Date(), 'Asia/Beirut', 'yyyy-MM-dd HH:mm'), work, name, text, 'No', lang, visitor]);
+  try {
+    MailApp.sendEmail({
+      to: Session.getEffectiveUser().getEmail(), subject: 'New website comment from ' + name, name: 'VYLE website',
+      htmlBody: vyleEmail_('NEW COMMENT · ' + work.toUpperCase(), name + ' commented.', [
+        '"' + text.replace(/[<>&]/g, function (c) { return { '<': '&lt;', '>': '&gt;', '&': '&amp;' }[c]; }) + '"',
+        'To show it on vylelb.com, open the client tracker, go to the "Website Comments" tab and set <b>Approved</b> to <b>Yes</b>.'
+      ], 'OPEN THE TRACKER', SpreadsheetApp.getActive().getUrl()),
+      body: name + ' commented on ' + work + ': "' + text + '". To publish it, set Approved to Yes in the Website Comments tab of the client tracker.'
+    });
+  } catch (e) {}
+  cache.remove('comments');
+  return { ok: true };
+}
+function comments_() {
+  const cache = CacheService.getScriptCache(), hit = cache.get('comments');
+  if (hit) return JSON.parse(hit);
+  const sh = SpreadsheetApp.getActive().getSheetByName(COMMENTS_SHEET), list = {};
+  if (sh) {
+    const rows = sh.getDataRange().getValues();
+    for (let r = 1; r < rows.length; r++) {
+      if (!/^y/i.test(String(rows[r][4]).trim())) continue;
+      const w = String(rows[r][1]); if (!/^p\d{2,3}$/.test(w)) continue;
+      (list[w] = list[w] || []).push({ n: String(rows[r][2]).replace(/^'/, ''), t: String(rows[r][3]).replace(/^'/, ''), d: rows[r][0] instanceof Date ? Utilities.formatDate(rows[r][0], 'Asia/Beirut', 'yyyy-MM-dd') : String(rows[r][0]).slice(0, 10) });
+    }
+  }
+  const out = { ok: true, comments: list };
+  cache.put('comments', JSON.stringify(out), 60);                            // approvals show within a minute
+  return out;
+}
+
