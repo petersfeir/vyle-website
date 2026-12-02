@@ -193,7 +193,7 @@ h1{margin-top:12px;font-size:clamp(40px,6.2vw,80px);font-weight:800;line-height:
     </div>
     <div class="grid">
       <div class="tile">
-        <p class="label" id="d-vlabel">Videos this month</p>
+        <p class="label" id="d-vlabel">Delivered this month</p>
         <p class="big"><span id="d-used"></span><small> / <span id="d-incl"></span> <span id="d-word">used</span></small></p>
         <div class="meter" aria-hidden="true"><b id="d-bar"></b></div>
         <p class="sub" id="d-left"></p>
@@ -251,7 +251,7 @@ function showDash(c){
   $('d-used').textContent=c.delivered;$('d-incl').textContent=c.included||'—';
   // One-off jobs (Single Video) are not monthly, so they get one-off wording.
   const oneOff=/single/i.test(c.package||''),left=Math.max(0,(c.included||0)-c.delivered),many=(c.included||0)>1;
-  $('d-vlabel').textContent=oneOff?(many?'Your videos':'Your video'):'Videos this month';
+  $('d-vlabel').textContent=oneOff?(many?'Your videos':'Your video'):'Delivered this month';
   $('d-word').textContent=oneOff?'delivered':'used';
   $('d-left').textContent=!c.included?'':oneOff?(left?left+' video'+(left>1?'s':'')+' in progress':(many?'Your videos are ready':'Your video is ready')):(left?left+' video'+(left>1?'s':'')+' left this month':'All videos used this month');
   $('d-pack').textContent=c.package||'—';$('d-renew').textContent=fmtDate(c.renewal);$('d-rev').textContent=c.revisions;
