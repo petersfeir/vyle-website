@@ -70,42 +70,75 @@ h1{margin-top:12px;font-size:clamp(40px,6.2vw,80px);font-weight:800;line-height:
 .msg{margin-top:12px;font-size:13px;color:#ffd2c2;min-height:1em}
 .btn[disabled]{opacity:.6;cursor:wait}
 .vids{margin-top:34px}
-.vids-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.vids-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px 16px;flex-wrap:wrap}
 .vids-head h2{font-size:clamp(22px,2.4vw,30px);font-weight:800;letter-spacing:-.03em}
-.vids-head span{font-size:12px;color:var(--mist)}
+.vids-meta{display:flex;align-items:baseline;gap:16px;font-size:12px;color:var(--mist)}
+.vids-meta a{color:var(--cream);font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding-bottom:2px;border-bottom:1px solid #faf4eb55}
+.vids-meta a:hover{border-color:var(--cream)}
 .v-month{margin:22px 0 12px;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--mist)}
-.v-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.v-card{min-width:0;border:1px solid var(--dline);background:#081d3cb3;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);overflow:hidden}
-.v-thumb{position:relative;display:block;width:100%;aspect-ratio:16/10;border:0;padding:0;background:#000 center/cover no-repeat;cursor:pointer}
-.v-thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000a,#0000 60%)}
-.v-thumb .play{position:absolute;inset:0;margin:auto;z-index:1;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:#faf4ebe6;color:var(--navy);transition:transform .2s}
-.v-thumb:hover .play{transform:scale(1.08)}
-.v-thumb .play svg{width:18px;height:18px;fill:currentColor;margin-inline-start:3px}
+.vids-head + #v-list > .v-grid:first-child{margin-top:18px}
+.v-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.v-tile{position:relative;display:block;width:100%;aspect-ratio:9/16;border:0;padding:0;overflow:hidden;background:#081d3c center/cover no-repeat;color:var(--cream);font:inherit;text-align:start;cursor:pointer;box-shadow:inset 0 0 0 1px var(--dline);transition:transform .25s}
+.v-tile:hover{transform:translateY(-3px)}
+.v-tile::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000c 0%,#0006 30%,#0000 55%)}
+.v-tile .play{position:absolute;inset:0;margin:auto;z-index:1;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:#faf4eb26;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px #faf4eb40;transition:transform .2s,background .2s}
+.v-tile:hover .play{transform:scale(1.08);background:#faf4eb40}
+.v-tile .play svg{width:16px;height:16px;fill:var(--cream);margin-inline-start:3px}
+.v-cap{position:absolute;inset:auto 0 0 0;z-index:1;padding:14px}
+.v-title{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;font-weight:700;line-height:1.25;overflow-wrap:anywhere}
+.v-date{margin-top:4px;font-size:11px;color:var(--mist)}
 .v-new{position:absolute;top:10px;inset-inline-start:10px;z-index:1;padding:4px 9px;border-radius:10px;background:var(--ok);color:var(--navy);font-size:9px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
-.v-body{padding:14px 16px 16px}
-.v-title{font-size:15px;font-weight:700;line-height:1.3;overflow-wrap:anywhere}
-.v-date{margin-top:4px;font-size:12px;color:var(--mist)}
-.v-btns{display:flex;gap:8px;margin-top:12px}
-.v-btns a,.v-btns button{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:38px;border:1px solid var(--dline);background:none;color:var(--cream);font:700 10px/1 inherit;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:background .2s}
-.v-btns a:hover,.v-btns button:hover{background:#faf4eb14}
-.v-btns .pri{background:var(--cream);color:var(--navy);border-color:var(--cream)}
-.v-btns .pri:hover{background:#fff}
 .v-empty{margin-top:14px;padding:26px;border:1px dashed var(--dline);font-size:14px;color:var(--mist);text-align:center}
-.viewer{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;background:#05101ff2;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-.viewer[hidden]{display:none!important}
-.vw-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(14px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 12px max(16px,env(safe-area-inset-left,0px))}
-.vw-title{min-width:0;font-size:14px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.vw-count{font-size:11px;font-weight:700;letter-spacing:.16em;color:var(--mist);direction:ltr;unicode-bidi:isolate;white-space:nowrap}
-.vw-x{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:#faf4eb1a;color:var(--cream);font-size:16px;cursor:pointer}
-.vw-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:16px;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
-.vw-frame{height:100%;max-height:100%;aspect-ratio:9/16;max-width:100%;background:#000;border:0}
-.vw-nav{display:flex;flex-direction:column;gap:12px}
-.vw-nav button{width:48px;height:48px;border-radius:50%;border:0;background:#faf4eb1a;box-shadow:inset 0 0 0 1px #faf4eb2e;color:var(--cream);font-size:18px;cursor:pointer}
-.vw-nav button:disabled{opacity:.3;cursor:default}
-.vw-bottom{display:flex;gap:10px;justify-content:center;padding:14px max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
-.vw-bottom a{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 24px;background:var(--cream);color:var(--navy);font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
-@media(max-width:900px){.v-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.v-grid{grid-template-columns:1fr}.vw-stage{flex-direction:column;gap:10px}.vw-frame{width:100%;height:auto;flex:1;aspect-ratio:auto}.vw-nav{flex-direction:row}}
+@media(max-width:900px){.v-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.v-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.v-cap{padding:10px}.v-title{font-size:13px}.v-tile .play{width:42px;height:42px}}
+/* Full-screen reel, same as the portfolio on vylelb.com */
+.feed{position:fixed;inset:0;z-index:60;background:#000;color:var(--cream)}
+.feed[hidden]{display:none!important}
+.feed-track{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none}
+.feed-track::-webkit-scrollbar{display:none}
+.feed-slide{position:relative;height:100svh;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;background:#000 center/contain no-repeat}
+.feed-slide video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.feed-slide iframe{position:absolute;left:0;top:calc(64px + env(safe-area-inset-top,0px));width:100%;height:calc(100% - 214px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));border:0;background:#000}
+.feed-info{position:absolute;inset:auto 0 0 0;z-index:2;padding:80px 18px calc(18px + env(safe-area-inset-bottom,0px));background:linear-gradient(0deg,#000000d9 0%,#00000080 55%,#0000 100%);pointer-events:none}
+.feed-info .label{font-size:10px}
+.feed-info .label,.feed-info h3{padding-inline-end:68px}
+.feed-info h3{margin-top:6px;font-size:22px;line-height:1.15;letter-spacing:-.02em;text-wrap:balance;overflow-wrap:anywhere}
+.feed-info .btn{pointer-events:auto;margin-top:14px;min-height:48px}
+.feed-top{position:absolute;inset:0 0 auto 0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(12px + env(safe-area-inset-top,0px)) 14px 12px;pointer-events:none}
+.feed-top > *{pointer-events:auto}
+.feed-btn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#0c2952cc;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--cream);font-size:16px;border:0;cursor:pointer}
+.feed-btn svg{width:18px;height:18px;fill:currentColor}
+.feed-count{font-size:11px;font-weight:700;letter-spacing:.16em;padding:0 14px;height:32px;display:inline-flex;align-items:center;border-radius:20px;background:#0c2952cc;direction:ltr;unicode-bidi:isolate}
+.feed-tools{display:flex;gap:8px}
+.feed-play{position:absolute;inset:0;margin:auto;z-index:2;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:#0009;pointer-events:none;opacity:0;transition:opacity .2s}
+.feed-play svg{width:24px;height:24px;fill:#fff;margin-inline-start:4px}
+.feed-slide.paused .feed-play{opacity:1}
+.feed-acts{position:absolute;inset-inline-end:10px;bottom:calc(98px + env(safe-area-inset-bottom,0px));z-index:4;display:flex;flex-direction:column;align-items:center;gap:16px}
+.feed-act{display:flex;flex-direction:column;align-items:center;gap:5px;background:none;border:0;padding:0;color:var(--cream);font:700 11px/1 Montserrat,Tajawal,sans-serif;letter-spacing:.02em;text-shadow:0 1px 4px #0009;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.feed-act span{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#0c295299;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px #faf4eb26;transition:transform .15s}
+.feed-act:active span{transform:scale(.9)}
+:root[dir=rtl] .feed-act[data-act=share] svg{transform:scaleX(-1)}
+.feed-act svg{width:24px;height:24px;fill:none;stroke:var(--cream);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.feed-act.liked svg{fill:#ff4d6d;stroke:#ff4d6d;animation:likepop .35s ease}
+@keyframes likepop{50%{transform:scale(1.3)}}
+.feed-burst{position:absolute;z-index:5;width:96px;height:96px;margin:-48px 0 0 -48px;pointer-events:none;fill:#ff4d6d;filter:drop-shadow(0 6px 18px #0008);animation:burst .8s ease forwards}
+@keyframes burst{0%{opacity:0;transform:scale(.3)}25%{opacity:1;transform:scale(1.1)}60%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.15) translateY(-30px)}}
+.feed-toast{position:absolute;left:50%;top:calc(70px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:6;padding:9px 16px;border-radius:20px;background:#0c2952e6;color:var(--cream);font-size:12px;font-weight:700;white-space:nowrap;pointer-events:none;animation:feedhint 1.8s ease both}
+.feed-hint{position:absolute;left:50%;bottom:calc(170px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:3;padding:8px 14px;border-radius:20px;background:#0c2952e6;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;pointer-events:none;animation:feedhint 2.6s ease 1s both}
+@keyframes feedhint{0%{opacity:0;transform:translate(-50%,10px)}15%,75%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-6px)}}
+.feed-bar{position:absolute;inset:auto 0 0 0;z-index:3;height:3px;background:#ffffff26}
+.feed-bar b{display:block;height:100%;width:0;background:var(--cream)}
+.feed-nav{display:none}
+@media(min-width:761px){
+  .feed{background:#05101f}
+  .feed::before{content:"";position:absolute;inset:-40px;background:var(--feed-bg,none) center/cover;filter:blur(40px) brightness(.35);transition:background-image .4s}
+  .feed-track{position:relative;width:calc(100dvh * 9 / 16);max-width:100vw;margin:0 auto;box-shadow:0 0 80px #0008}
+  .feed-top{padding:20px 24px}
+  .feed-nav{position:absolute;inset-inline-end:28px;top:50%;transform:translateY(-50%);z-index:5;display:flex;flex-direction:column;gap:12px}
+  .feed-nav button{width:52px;height:52px;border-radius:50%;border:0;display:grid;place-items:center;background:#faf4eb1a;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px #faf4eb2e;color:var(--cream);font-size:20px;cursor:pointer;transition:background .2s}
+  .feed-nav button:hover{background:#faf4eb33}
+  .feed-nav button:disabled{opacity:.3;cursor:default}
+}
 [hidden]{display:none!important}
 @media(max-width:900px){.grid{grid-template-columns:1fr 1fr}.grid .tile:first-child{grid-column:1/-1}}
 @media(max-width:560px){.grid{grid-template-columns:1fr}.actions .btn{width:100%}.back span{display:none}.back{padding:0 14px}}
@@ -178,7 +211,7 @@ h1{margin-top:12px;font-size:clamp(40px,6.2vw,80px);font-weight:800;line-height:
       </div>
     </div>
     <section class="vids" id="d-vids" hidden>
-      <div class="vids-head"><h2 id="v-h">Your videos</h2><span id="v-count"></span></div>
+      <div class="vids-head"><h2 id="v-h">Your videos</h2><span class="vids-meta"><span id="v-count"></span><a id="v-files" href="#" target="_blank" rel="noopener" hidden>All files ↗</a></span></div>
       <div id="v-list"></div>
       <p class="v-empty" id="v-empty" hidden>Your videos will appear here when they're ready.</p>
     </section>
@@ -188,10 +221,10 @@ h1{margin-top:12px;font-size:clamp(40px,6.2vw,80px);font-weight:800;line-height:
     </div>
     <button class="signout" type="button" id="signout">Sign out</button>
   </section>
-<div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-labelledby="vw-title">
-  <div class="vw-top"><p class="vw-title" id="vw-title"></p><span class="vw-count" id="vw-count"></span><button class="vw-x" type="button" id="vw-x" aria-label="Close">✕</button></div>
-  <div class="vw-stage"><iframe class="vw-frame" id="vw-frame" title="Video" allow="autoplay; fullscreen"></iframe><div class="vw-nav"><button type="button" id="vw-prev" aria-label="Previous video">&uarr;</button><button type="button" id="vw-next" aria-label="Next video">&darr;</button></div></div>
-  <div class="vw-bottom"><a id="vw-dl" target="_blank" rel="noopener">⬇ Download</a></div>
+<div class="feed" id="feed" hidden role="dialog" aria-modal="true" aria-label="Your videos">
+  <div class="feed-top"><span class="feed-count" id="feed-count"></span><div class="feed-tools"><button class="feed-btn" type="button" id="feed-sound" aria-label="Sound off"></button><button class="feed-btn" type="button" id="feed-close" aria-label="Close">✕</button></div></div>
+  <div class="feed-track" id="feed-track"></div>
+  <div class="feed-nav"><button type="button" id="feed-up" aria-label="Previous video">&uarr;</button><button type="button" id="feed-down" aria-label="Next video">&darr;</button></div>
 </div>
 </main>
 
@@ -225,42 +258,115 @@ function showDash(c){
   const pill=(el,yes)=>{el.textContent=yes?'Paid':'Pending';el.className='pill '+(yes?'ok':'wait')};
   pill($('d-dep'),/^y/i.test(c.deposit));pill($('d-bal'),/^y/i.test(c.balance));$('d-price').textContent=c.price||'—';
   const f=$('d-files');if(c.drive){f.href=c.drive;f.hidden=false}else f.hidden=true;
-  $('d-bar').style.width='0';step('s-dash');loadVideos(oneOff);
+  $('d-bar').style.width='0';step('s-dash');loadVideos(oneOff,c.drive);
   requestAnimationFrame(()=>requestAnimationFrame(()=>$('d-bar').style.width=(c.included?Math.min(100,c.delivered/c.included*100):0)+'%'));
 }
 
-// Finished videos: read live from the client's Final Delivery folder in Google Drive (by the portal's Apps Script).
-const V_TXT={lang:'en-GB',title:'Your videos',count:n=>n+' video'+(n===1?'':'s'),watch:'Watch',download:'Download',isNew:'New',delivered:'Delivered'};
+// Finished videos: read live from the client's Final Delivery folder in Google Drive (by the portal's Apps Script),
+// shown as a reel like the portfolio: swipe, love, share, download.
+const V_TXT={lang:'en-GB',count:n=>n+' video'+(n===1?'':'s'),isNew:'New',delivered:'Delivered',love:'Love',share:'Share',download:'Save',
+  copied:'Link copied',change:'Ask for a change',changeMsg:n=>'Hi VYLE, about my video "'+n+'": ',hintPhone:'Swipe up for the next video',hintDesk:'Scroll or use the arrows',
+  play:'Play',close:'Close',soundOn:'Sound on',soundOff:'Sound off'};
 let vlist=[],vi=0;
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-async function loadVideos(oneOff){const t=store.get(),box=$('d-vids');if(!t){box.hidden=true;return}
+const enc=encodeURIComponent,pad=n=>String(n).padStart(2,'0');
+const V_SRC=id=>'https://drive.usercontent.google.com/download?id='+enc(id)+'&export=download';
+const V_THUMB=id=>'https://drive.google.com/thumbnail?id='+enc(id)+'&sz=w1000';
+const V_VIEW=id=>'https://drive.google.com/file/d/'+enc(id)+'/view';
+const V_DATE=v=>new Date(v.date).toLocaleDateString(V_TXT.lang,{day:'numeric',month:'long',year:'numeric'});
+const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
+let visitor=ls('vyle_vid');if(!visitor){visitor=(crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16)));ls('vyle_vid',visitor)}
+const loved=new Set(JSON.parse(ls('vyle_loved')||'[]'));
+async function loadVideos(oneOff,drive){const t=store.get(),box=$('d-vids');if(!t){box.hidden=true;return}
   let r;try{r=await call({action:'videos',token:t})}catch(e){box.hidden=true;return}
   if(!r||!r.ok){box.hidden=true;return}            // older portal script: just hide this section
   vlist=r.videos||[];box.hidden=false;$('v-count').textContent=vlist.length?V_TXT.count(vlist.length):'';
+  // With videos here, the big "Open my files" button becomes a small link (logos, photos and other files still live in Drive).
+  if(vlist.length&&drive){$('d-files').hidden=true;$('v-files').href=drive;$('v-files').hidden=false}else $('v-files').hidden=true;
   $('v-empty').hidden=vlist.length>0;const list=$('v-list');list.innerHTML='';
   const week=Date.now()-7*864e5,groups=[];
   vlist.forEach((v,i)=>{const d=new Date(v.date),k=oneOff?'all':d.getFullYear()+'-'+d.getMonth();let g=groups.find(x=>x.k===k);if(!g){g={k,d,items:[]};groups.push(g)}g.items.push(i)});
-  groups.forEach(g=>{if(!oneOff){const h=document.createElement('p');h.className='v-month';h.textContent=g.d.toLocaleDateString(V_TXT.lang,{month:'long',year:'numeric'});list.appendChild(h)}
+  groups.forEach(g=>{if(!oneOff||groups.length>1){const h=document.createElement('p');h.className='v-month';h.textContent=g.d.toLocaleDateString(V_TXT.lang,{month:'long',year:'numeric'});if(!oneOff)list.appendChild(h)}
     const grid=document.createElement('div');grid.className='v-grid';
-    g.items.forEach(i=>{const v=vlist[i],c=document.createElement('article');c.className='v-card';
-      c.innerHTML=`<button class="v-thumb" type="button" data-i="${i}" style="background-image:url('https://drive.google.com/thumbnail?id=${encodeURIComponent(v.id)}&sz=w800')" aria-label="${V_TXT.watch}: ${esc(v.name)}">${new Date(v.date)>week?`<span class="v-new">${V_TXT.isNew}</span>`:''}<span class="play"><svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0l10 6-10 6z"/></svg></span></button>
-        <div class="v-body"><p class="v-title">${esc(v.name)}</p><p class="v-date">${V_TXT.delivered} ${new Date(v.date).toLocaleDateString(V_TXT.lang,{day:'numeric',month:'long',year:'numeric'})}</p>
-        <div class="v-btns"><button class="pri" type="button" data-i="${i}">▶ ${V_TXT.watch}</button><a href="https://drive.google.com/file/d/${encodeURIComponent(v.id)}/view" target="_blank" rel="noopener">⬇ ${V_TXT.download}</a></div></div>`;
-      grid.appendChild(c)});list.appendChild(grid)});
+    g.items.forEach(i=>{const v=vlist[i],b=document.createElement('button');b.className='v-tile';b.type='button';b.dataset.i=i;
+      b.style.backgroundImage="url('"+V_THUMB(v.id)+"')";b.setAttribute('aria-label',V_TXT.play+': '+v.name);
+      b.innerHTML=(new Date(v.date)>week?'<span class="v-new">'+V_TXT.isNew+'</span>':'')+'<span class="play" aria-hidden="true"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span><span class="v-cap"><span class="v-title">'+esc(v.name)+'</span><span class="v-date" style="display:block">'+V_DATE(v)+'</span></span>';
+      grid.appendChild(b)});list.appendChild(grid)});
 }
-$('v-list').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)openViewer(+b.dataset.i)});
-function showVid(i){vi=i;const v=vlist[i];$('vw-frame').src='https://drive.google.com/file/d/'+encodeURIComponent(v.id)+'/preview';
-  $('vw-title').textContent=v.name;$('vw-count').textContent=String(i+1).padStart(2,'0')+' / '+String(vlist.length).padStart(2,'0');
-  $('vw-dl').href='https://drive.google.com/file/d/'+encodeURIComponent(v.id)+'/view';$('vw-dl').textContent='⬇ '+V_TXT.download;
-  $('vw-prev').disabled=i===0;$('vw-next').disabled=i===vlist.length-1}
-function openViewer(i){showVid(i);$('viewer').hidden=false;document.documentElement.style.overflow='hidden';try{history.pushState({vw:1},'')}catch(e){}$('vw-x').focus()}
-function closeViewer(fromHistory){if($('viewer').hidden)return;$('viewer').hidden=true;$('vw-frame').src='about:blank';document.documentElement.style.overflow='';
-  if(!fromHistory){try{if(history.state&&history.state.vw)history.back()}catch(e){}}}
-$('vw-x').addEventListener('click',()=>closeViewer(false));
-$('vw-prev').addEventListener('click',()=>vi>0&&showVid(vi-1));
-$('vw-next').addEventListener('click',()=>vi<vlist.length-1&&showVid(vi+1));
-addEventListener('popstate',()=>closeViewer(true));
-addEventListener('keydown',e=>{if($('viewer').hidden)return;if(e.key==='Escape')closeViewer(false);else if(e.key==='ArrowDown'||e.key==='ArrowRight'){e.preventDefault();$('vw-next').click()}else if(e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();$('vw-prev').click()}});
+$('v-list').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)openFeed(+b.dataset.i)});
+
+// The reel
+const feed=$('feed'),track=$('feed-track'),fcount=$('feed-count'),fsound=$('feed-sound'),phone=matchMedia('(max-width:760px)');
+const ICON_ON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+const ICON_OFF='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.6 3 2.7-2.7-1.4-1.4-2.7 2.7-2.7-2.7-1.4 1.4 2.7 2.7-2.7 2.7 1.4 1.4 2.7-2.7 2.7 2.7 1.4-1.4z"/></svg>';
+const HEART='<path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 7.9 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.4 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/>';
+const fv=document.createElement('video');fv.playsInline=true;fv.setAttribute('playsinline','');fv.loop=true;fv.preload='auto';
+let fslides=[],factive=-1,fio=null,fmuted=false,fopen=false;
+function fsetSound(){fv.muted=fmuted;fsound.innerHTML=fmuted?ICON_OFF:ICON_ON;fsound.setAttribute('aria-label',fmuted?V_TXT.soundOff:V_TXT.soundOn)}
+// Some files can't stream straight from Drive (very big files, some iPhone formats): use Drive's own player for those.
+function fallback(sl){if(sl.dataset.fb)return;sl.dataset.fb='1';if(fv.parentNode===sl){fv.pause();fv.remove()}
+  const f=document.createElement('iframe');f.src='https://drive.google.com/file/d/'+enc(vlist[+sl.dataset.i].id)+'/preview';f.allow='autoplay; fullscreen';f.title=vlist[+sl.dataset.i].name;sl.insertBefore(f,sl.firstChild);sl.classList.remove('paused')}
+fv.addEventListener('error',()=>{const sl=fv.parentNode;if(sl&&sl.classList&&sl.classList.contains('feed-slide'))fallback(sl)});
+function factivate(i){if(i===factive||!fslides[i])return;factive=i;vi=i;const v=vlist[i],sl=fslides[i];
+  fcount.textContent=pad(i+1)+' / '+pad(vlist.length);feed.style.setProperty('--feed-bg',"url('"+V_THUMB(v.id)+"')");
+  $('feed-up').disabled=i===0;$('feed-down').disabled=i===vlist.length-1;
+  fslides.forEach(x=>x.classList.remove('paused'));
+  fslides.forEach((x,j)=>{if(j!==i){const f=x.querySelector('iframe');if(f){f.remove();delete x.dataset.fb}}});
+  if(sl.dataset.fb){fv.pause();if(fv.parentNode)fv.remove();return}
+  fv.poster=V_THUMB(v.id);fv.src=V_SRC(v.id);sl.insertBefore(fv,sl.firstChild);fsetSound();
+  const p=fv.play();if(p)p.catch(err=>{if(err&&err.name==='NotSupportedError')return;fmuted=true;fsetSound();fv.play().catch(()=>sl.classList.add('paused'))})}
+fv.addEventListener('timeupdate',()=>{const sl=fslides[factive];if(!sl||!fv.duration)return;sl.querySelector('.feed-bar b').style.width=(fv.currentTime/fv.duration*100)+'%'});
+function openFeed(start){fopen=true;track.innerHTML='';factive=-1;
+  fslides=vlist.map((v,i)=>{const sl=document.createElement('section');sl.className='feed-slide';sl.dataset.i=i;sl.style.backgroundImage="url('"+V_THUMB(v.id)+"')";
+    sl.innerHTML='<span class="feed-play" aria-hidden="true"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span>'
+      +'<div class="feed-info"><p class="label">'+V_TXT.delivered+' '+V_DATE(v)+'</p><h3>'+esc(v.name)+'</h3><a class="btn" href="https://wa.me/96170508546?text='+enc(V_TXT.changeMsg(v.name))+'" target="_blank" rel="noopener">'+V_TXT.change+'</a></div>'
+      +'<div class="feed-acts"><button class="feed-act" type="button" data-act="like" aria-pressed="false" aria-label="'+V_TXT.love+'"><span><svg viewBox="0 0 24 24" aria-hidden="true">'+HEART+'</svg></span><b>'+V_TXT.love+'</b></button>'
+      +'<button class="feed-act" type="button" data-act="share" aria-label="'+V_TXT.share+'"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l7 7-7 7M21 12H10c-3.9 0-7 3.1-7 7"/></svg></span><b>'+V_TXT.share+'</b></button>'
+      +'<a class="feed-act" data-act="download" href="'+V_SRC(v.id)+'" target="_blank" rel="noopener" aria-label="'+V_TXT.download+'"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></span><b>'+V_TXT.download+'</b></a></div>'
+      +'<div class="feed-bar"><b></b></div>';
+    track.appendChild(sl);loveUI(sl,v.id);return sl});
+  let hinted=false;try{hinted=!!sessionStorage.getItem('vyle_preel_hint')}catch(e){}
+  if(!hinted&&vlist.length>1){const h=document.createElement('p');h.className='feed-hint';h.textContent=phone.matches?V_TXT.hintPhone:V_TXT.hintDesk;fslides[start].appendChild(h);try{sessionStorage.setItem('vyle_preel_hint','1')}catch(e){}}
+  feed.hidden=false;document.documentElement.style.overflow='hidden';
+  track.scrollTop=start*track.clientHeight;
+  fio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)factivate(+e.target.dataset.i)}),{root:track,threshold:.6});
+  fslides.forEach(x=>fio.observe(x));
+  factivate(start);
+  try{history.pushState({preel:1},'')}catch(e){}
+  $('feed-close').focus({preventScroll:true})}
+function closeFeed(fromHistory){if(!fopen)return;fopen=false;fv.pause();fv.removeAttribute('src');fv.load();if(fio)fio.disconnect();
+  feed.hidden=true;track.innerHTML='';fslides=[];document.documentElement.style.overflow='';
+  if(!fromHistory){try{if(history.state&&history.state.preel)history.back()}catch(e){}}
+  const t=document.querySelector('.v-tile[data-i="'+vi+'"]');if(t)t.focus({preventScroll:true})}
+// One tap pauses or plays; a quick double tap loves it, with a heart where the finger is.
+let tapT=null,tapAt=0;
+track.addEventListener('click',e=>{if(e.target.closest('a,button'))return;const sl=e.target.closest('.feed-slide');if(!sl||+sl.dataset.i!==factive||sl.dataset.fb)return;
+  const now=Date.now();
+  if(now-tapAt<300){clearTimeout(tapT);tapAt=0;burst(sl,e);if(!loved.has(vlist[factive].id))toggleLove(sl,vlist[factive]);return}
+  tapAt=now;tapT=setTimeout(()=>{if(fv.paused){fv.play().catch(()=>{});sl.classList.remove('paused')}else{fv.pause();sl.classList.add('paused')}},300)});
+track.addEventListener('click',e=>{const b=e.target.closest('.feed-act');if(!b||b.dataset.act==='download')return;const sl=b.closest('.feed-slide'),v=vlist[+sl.dataset.i];
+  if(b.dataset.act==='like')toggleLove(sl,v);else shareVid(sl,v)});
+function burst(sl,e){const r=sl.getBoundingClientRect(),h=document.createElementNS('http://www.w3.org/2000/svg','svg');h.setAttribute('viewBox','0 0 24 24');h.setAttribute('class','feed-burst');
+  h.innerHTML=HEART;h.style.left=(e.clientX-r.left)+'px';h.style.top=(e.clientY-r.top)+'px';sl.appendChild(h);setTimeout(()=>h.remove(),850)}
+function toast(sl,t){const p=document.createElement('p');p.className='feed-toast';p.textContent=t;sl.appendChild(p);setTimeout(()=>p.remove(),1900)}
+function loveUI(sl,id){const b=sl.querySelector('[data-act=like]'),on=loved.has(id);b.classList.toggle('liked',on);b.setAttribute('aria-pressed',String(on))}
+// Loves are saved in this browser and sent to VYLE, so we know which videos you liked most.
+function toggleLove(sl,v){const on=!loved.has(v.id);on?loved.add(v.id):loved.delete(v.id);ls('vyle_loved',JSON.stringify([...loved]));loveUI(sl,v.id);
+  fetch('https://arpyhgotvqttskwcbhyc.supabase.co/rest/v1/rpc/set_portal_love',{method:'POST',headers:{apikey:'sb_publishable_Ff4syZRJmorqopUt4oiE5w_ZDk88_d0','Content-Type':'application/json'},body:JSON.stringify({p_file:v.id,p_visitor:visitor,p_liked:on})}).catch(()=>{})}
+async function shareVid(sl,v){const url=V_VIEW(v.id),data={title:v.name,url};
+  if(navigator.share){try{await navigator.share(data)}catch(e){}return}
+  try{await navigator.clipboard.writeText(url);toast(sl,V_TXT.copied)}catch(e){toast(sl,url)}}
+const fstep=d=>track.scrollBy({top:d*track.clientHeight,behavior:'smooth'});
+// Mouse wheel / trackpad: one flick = one video.
+let wheelLock=0,wheelAcc=0;
+track.addEventListener('wheel',e=>{if(phone.matches||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;e.preventDefault();
+  const now=Date.now();if(now<wheelLock)return;wheelAcc+=e.deltaY;
+  if(Math.abs(wheelAcc)>=30){const d=wheelAcc>0?1:-1;wheelAcc=0;const t=factive+d;if(t>=0&&t<fslides.length){wheelLock=now+650;fslides[t].scrollIntoView({behavior:'smooth'})}}},{passive:false});
+$('feed-up').addEventListener('click',()=>fstep(-1));$('feed-down').addEventListener('click',()=>fstep(1));
+fsound.addEventListener('click',()=>{fmuted=!fmuted;fsetSound();if(fv.paused&&fv.src)fv.play().catch(()=>{})});
+$('feed-close').addEventListener('click',()=>closeFeed(false));
+addEventListener('popstate',()=>closeFeed(true));
+addEventListener('keydown',e=>{if(!fopen)return;if(e.key==='Escape')closeFeed(false);else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();fstep(e.key==='ArrowDown'?1:-1)}});
 let email='';
 $('f-email').addEventListener('submit',async e=>{e.preventDefault();const b=e.submitter||$('f-email').querySelector('.btn');
   email=$('email').value.trim();$('m-email').textContent='';busy(b,true,'Sending…');
@@ -279,7 +385,7 @@ $('f-code').addEventListener('submit',async e=>{e.preventDefault();const b=e.sub
   busy(b,false,'Open my portal')});
 $('resend').addEventListener('click',async()=>{$('m-code').textContent='Sending a new code…';
   try{const r=await call({action:'requestCode',email});$('m-code').textContent=r.ok?'A new code is on its way.':'Too many codes requested. Try again in an hour.'}catch(err){$('m-code').textContent='Could not connect.'}});
-$('signout').addEventListener('click',()=>{store.set(null);closeViewer(false);$('d-vids').hidden=true;email='';$('email').value='';$('code').value='';step('s-email')});
+$('signout').addEventListener('click',()=>{store.set(null);closeFeed(false);$('d-vids').hidden=true;email='';$('email').value='';$('code').value='';step('s-email')});
 // Still signed in from earlier in this visit?
 (async()=>{const t=store.get();if(!t)return;try{const r=await call({action:'data',token:t});if(r.ok)showDash(r.client);else store.set(null)}catch(err){}})();
 </script>
