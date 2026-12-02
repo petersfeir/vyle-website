@@ -263,6 +263,14 @@ h2{font-size:clamp(28px,3.6vw,50px);line-height:1.05;letter-spacing:-.035em;font
 .feed-bar{position:absolute;inset:auto 0 0 0;z-index:3;height:3px;background:#ffffff26}
 .feed-bar b{display:block;height:100%;width:0;background:var(--cream)}
 dialog.watch{width:min(440px,94vw);padding:18px}
+dialog.watch{position:fixed}
+.watch-acts{display:flex;gap:10px;margin-top:12px}
+.watch-acts .feed-act{flex-direction:row;gap:9px;height:44px;padding:0 16px 0 6px;border-radius:30px;background:#faf4eb0f;box-shadow:inset 0 0 0 1px var(--dline);text-shadow:none;font-size:12px;transition:background .2s}
+.watch-acts .feed-act:hover{background:#faf4eb1f}
+.watch-acts .feed-act span{width:32px;height:32px;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.watch-acts .feed-act svg{width:20px;height:20px}
+dialog .feed-toast{top:auto;bottom:90px}
+
 dialog.watch video{max-height:72svh;aspect-ratio:9/16;border-radius:12px;margin:12px 0 0}
 dialog.watch .btn{width:100%}
 
@@ -833,9 +841,10 @@ const WORK=[
   addEventListener('popstate',()=>closeFeed(true));
   addEventListener('keydown',e=>{if(!fopen)return;if(e.key==='Escape')closeFeed(false);else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();track.scrollBy({top:(e.key==='ArrowDown'?1:-1)*track.clientHeight,behavior:'smooth'})}});
   function watch(){if(phone.matches){openFeed();return}const w=list[cur];pause();
-    show(`<p class="label" style="color:var(--mist)">${w.client?'Client work · ':''}${w.m}</p><h2 id="viewer-title" style="margin-top:6px">${w.t}</h2><video src="assets/work/${w.id}.mp4" poster="assets/work/${w.id}.webp" controls autoplay playsinline></video><a class="btn" data-where="portfolio viewer" href="https://wa.me/96170508546?text=${encodeURIComponent("Hi VYLE, I saw "+w.t+" on your website and I'd like something like it for my brand.")}" target="_blank" rel="noopener">Want this for your brand?</a>`);
-    dlg.classList.add('watch');if(typeof gtag==='function')gtag('event','portfolio_play',{item:w.t})}
+    show(`<p class="label" style="color:var(--mist)">${w.client?'Client work · ':''}${w.m}</p><h2 id="viewer-title" style="margin-top:6px">${w.t}</h2><video src="assets/work/${w.id}.mp4" poster="assets/work/${w.id}.webp" controls autoplay playsinline></video><div class="watch-acts"><button class="feed-act" type="button" data-act="like" aria-pressed="false"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 7.9 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.4 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg></span><b></b></button><button class="feed-act" type="button" data-act="share"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l7 7-7 7M21 12H10c-3.9 0-7 3.1-7 7"/></svg></span><b></b></button></div><a class="btn" data-where="portfolio viewer" href="https://wa.me/96170508546?text=${encodeURIComponent("Hi VYLE, I saw "+w.t+" on your website and I'd like something like it for my brand.")}" target="_blank" rel="noopener">Want this for your brand?</a>`);
+    dlg.classList.add('watch');likeUI(dlg,w.id);dlg.querySelector('[data-act=share] b').textContent=FEED_TXT.share;loadLikes().then(()=>{if(dlg.open)likeUI(dlg,w.id)});if(typeof gtag==='function')gtag('event','portfolio_play',{item:w.t})}
   function pause(){const v=cards[cur]&&cards[cur].querySelector('video');if(v)v.pause()}
+  dlg.addEventListener('click',e=>{const b=e.target.closest('.watch-acts .feed-act');if(!b)return;const w=list[cur];b.dataset.act==='like'?toggleLike(dlg,w):shareWork(dlg,w)});
   dlg.addEventListener('close',()=>{dlg.classList.remove('watch');if(seen){const v=cards[cur]&&cards[cur].querySelector('video');if(v)v.play().catch(()=>{})}});
   document.getElementById('r-prev').addEventListener('click',()=>go(-1));
   document.getElementById('r-next').addEventListener('click',()=>go(1));
