@@ -149,7 +149,7 @@ const REVIEW_LINK = 'https://g.page/r/CadWk-wgDjI5EBI/review';
 function sendReviewEmails() {
   // The hourly check runs all automatic client emails, in this order.
   try { sendWelcomeEmails(); } catch (e) { Logger.log('welcome: ' + e); }
-  try { sendVideoReadyEmails(); } catch (e) { Logger.log('ready: ' + e); }
+  // "Video ready" emails now come from sendNewWorkEmails (when a file lands in Final Delivery), not from the counter.
   sendThankYouEmails_();
 }
 
@@ -341,4 +341,69 @@ function testVideos() {
   const token = Utilities.getUuid();
   CacheService.getScriptCache().put('t:' + token, 'info.eventiperfectti@gmail.com', 600);
   Logger.log(JSON.stringify(videos_(token), null, 2));
+}
+
+
+/* ---------- "New work in your portal": whenever a photo or video lands in Final Delivery ---------- */
+/* Every 10 minutes this looks at each client's Final Delivery folder. Photos and videos added since the last look
+   (and at least 3 minutes old, so uploading several at once sends ONE email) trigger one email to the client.
+   Old files are never emailed: the first look only remembers what is already there.
+   Put "Skip" in the "Work Emails" column for anyone who should never get these emails.
+   Run setupNewWorkEmails() ONCE from the editor to switch this on. */
+function sendNewWorkEmails() {
+  const t = clientRows_(), c = t.c;
+  const iName = c('Client Name'), iEmail = c('Client Email'), iDrive = c('Drive Folder Link'), iW = c('Work Emails');
+  const props = PropertiesService.getScriptProperties();
+  const settle = Date.now() - 3 * 60 * 1000;
+  for (let r = 1; r < t.rows.length; r++) {
+    const row = t.rows[r];
+    const m = String(row[iDrive] || '').match(/folders\/([A-Za-z0-9_-]+)/);
+    if (!m) continue;
+    const key = 'seen:' + m[1], raw = props.getProperty(key), seen = raw ? JSON.parse(raw) : null;
+    let files;
+    try { files = DriveApp.getFolderById(m[1]).getFiles(); } catch (e) { continue; }
+    const ids = [], fresh = [];
+    while (files.hasNext()) {
+      const f = files.next(), mime = String(f.getMimeType());
+      const type = mime.indexOf('video/') === 0 ? 'video' : mime.indexOf('image/') === 0 ? 'photo' : '';
+      if (!type) continue;
+      const id = f.getId();
+      if (seen && seen.indexOf(id) < 0) {
+        if (f.getDateCreated().getTime() > settle) continue;   // still uploading: look again next time
+        fresh.push(type);
+        try { if (f.getSharingAccess() !== DriveApp.Access.ANYONE_WITH_LINK) f.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW); } catch (e) {}
+      }
+      ids.push(id);
+    }
+    props.setProperty(key, JSON.stringify(ids.slice(-250)));
+    if (!seen || !fresh.length) continue;
+    if (iW >= 0 && /^skip/i.test(String(row[iW]).trim())) continue;
+    const email = clean_(row[iEmail]);
+    if (!validEmail_(email)) continue;
+    const nv = fresh.filter(function (x) { return x === 'video'; }).length, np = fresh.length - nv;
+    const what = [nv ? (nv === 1 ? '1 new video' : nv + ' new videos') : '', np ? (np === 1 ? '1 new photo' : np + ' new photos') : ''].filter(String).join(' and ');
+    const first = String(row[iName]).trim().split(' ')[0] || 'there';
+    const subject = fresh.length === 1 ? (nv ? 'Your new video is ready' : 'Your new photo is ready') : 'New work is ready in your portal';
+    MailApp.sendEmail({
+      to: email, subject: subject, name: 'VYLE',
+      htmlBody: vyleEmail_('VYLE CLIENT PORTAL', 'Fresh work just landed.', [
+        'Hi ' + first + ', we just delivered <b>' + what + '</b> to your client portal.',
+        'Watch, save or share ' + (fresh.length === 1 ? 'it' : 'them') + ' right there. Log in with ' + email + ' and the 6-digit code we email you.',
+        'Want any changes? Tap "Ask for a change" on the piece, or just reply to this email.'
+      ], 'SEE MY WORK', 'https://vylelb.com/portal/'),
+      body: 'Hi ' + first + ', we just delivered ' + what + ' to your client portal: vylelb.com/portal (log in with ' + email +
+        '). Want any changes? Tap "Ask for a change" on the piece or reply here. Peter, VYLE'
+    });
+    logEmail_('New work', String(row[iName]), email, subject);
+  }
+}
+
+/* Run ONCE: remembers what is already in every Final Delivery folder (no emails), then checks every 10 minutes. */
+function setupNewWorkEmails() {
+  ScriptApp.getProjectTriggers().forEach(function (t) {
+    if (t.getHandlerFunction() === 'sendNewWorkEmails') ScriptApp.deleteTrigger(t);
+  });
+  sendNewWorkEmails();
+  ScriptApp.newTrigger('sendNewWorkEmails').timeBased().everyMinutes(10).create();
+  Logger.log('New work emails are on: checked every 10 minutes.');
 }
