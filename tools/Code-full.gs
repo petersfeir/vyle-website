@@ -83,7 +83,7 @@ function verify_(rawEmail, rawCode) {
   cache.remove('c:' + email);
   const token = Utilities.getUuid() + Utilities.getUuid().replace(/-/g, '');
   cache.put('t:' + token, email, SESSION_HOURS * 3600);
-  const client = findClient_(email);
+  const client = withLiveCount_(findClient_(email));
   return client ? { ok: true, token: token, client: client } : { ok: false, error: 'expired' };
 }
 
@@ -91,7 +91,7 @@ function data_(token) {
   if (!token) return { ok: false, error: 'signed_out' };
   const email = CacheService.getScriptCache().get('t:' + token);
   if (!email) return { ok: false, error: 'signed_out' };
-  const client = findClient_(email);
+  const client = withLiveCount_(findClient_(email));
   return client ? { ok: true, client: client } : { ok: false, error: 'signed_out' };
 }
 
@@ -125,6 +125,41 @@ function findClient_(email) {
     };
   }
   return null;
+}
+
+/* ---------- Delivered count, straight from the Final Delivery folder ---------- */
+/* Monthly packages count the photos and videos added since the current cycle started
+   (the cycle restarts on the Renewal Date's day of the month, or the 1st if there is none).
+   Single Video (one-off) clients count everything in the folder. */
+function cycleStart_(pkg, renew) {
+  if (/single/i.test(String(pkg || ''))) return null;
+  let day = 1;
+  const r = renew instanceof Date ? renew : (/^\d{4}-\d{2}-\d{2}/.test(String(renew)) ? new Date(String(renew).slice(0, 10) + 'T00:00:00') : null);
+  if (r && !isNaN(r)) day = r.getDate();
+  const now = new Date();
+  const dim = function (y, m) { return new Date(y, m + 1, 0).getDate(); };
+  let y = now.getFullYear(), m = now.getMonth();
+  let start = new Date(y, m, Math.min(day, dim(y, m)));
+  if (start > now) { m -= 1; if (m < 0) { m = 11; y -= 1; } start = new Date(y, m, Math.min(day, dim(y, m))); }
+  return start;
+}
+function countDelivered_(dates, start) {
+  return dates.filter(function (d) { return !start || d >= start; }).length;
+}
+function mediaDates_(folderUrl) {
+  const m = String(folderUrl || '').match(/folders\/([A-Za-z0-9_-]+)/);
+  if (!m) return null;
+  try {
+    const out = [], files = DriveApp.getFolderById(m[1]).getFiles();
+    while (files.hasNext()) { const f = files.next(), t = String(f.getMimeType()); if (t.indexOf('video/') === 0 || t.indexOf('image/') === 0) out.push(f.getDateCreated()); }
+    return out;
+  } catch (e) { return null; }
+}
+function withLiveCount_(client) {
+  if (!client) return client;
+  const dates = mediaDates_(client.drive);
+  if (dates) client.delivered = countDelivered_(dates, cycleStart_(client.package, client.renewal));
+  return client;
 }
 
 function clean_(e) { return String(e || '').trim().toLowerCase(); }
@@ -353,6 +388,7 @@ function testVideos() {
 function sendNewWorkEmails() {
   const t = clientRows_(), c = t.c;
   const iName = c('Client Name'), iEmail = c('Client Email'), iDrive = c('Drive Folder Link'), iW = c('Work Emails');
+  const iDel = c('Videos Delivered (this month)'), iPkg = c('Package'), iRen = c('Renewal Date');
   const props = PropertiesService.getScriptProperties();
   const settle = Date.now() - 2 * 60 * 1000;
   let sent = 0;
@@ -363,12 +399,13 @@ function sendNewWorkEmails() {
     const key = 'seen:' + m[1], raw = props.getProperty(key), seen = raw ? JSON.parse(raw) : null;
     let files;
     try { files = DriveApp.getFolderById(m[1]).getFiles(); } catch (e) { continue; }
-    const ids = [], fresh = [];
+    const ids = [], fresh = [], dates = [];
     while (files.hasNext()) {
       const f = files.next(), mime = String(f.getMimeType());
       const type = mime.indexOf('video/') === 0 ? 'video' : mime.indexOf('image/') === 0 ? 'photo' : '';
       if (!type) continue;
       const id = f.getId();
+      dates.push(f.getDateCreated());
       if (seen && seen.indexOf(id) < 0) {
         if (f.getDateCreated().getTime() > settle) continue;   // still uploading: look again next time
         fresh.push(type);
@@ -377,6 +414,11 @@ function sendNewWorkEmails() {
       ids.push(id);
     }
     props.setProperty(key, JSON.stringify(ids.slice(-250)));
+    // Keep "Videos Delivered (this month)" in the sheet in step with the folder.
+    if (iDel >= 0) {
+      const n = countDelivered_(dates, cycleStart_(iPkg >= 0 ? row[iPkg] : '', iRen >= 0 ? row[iRen] : ''));
+      if (Number(row[iDel]) !== n) t.sh.getRange(r + 1, iDel + 1).setValue(n);
+    }
     if (!seen || !fresh.length) continue;
     if (iW >= 0 && /^skip/i.test(String(row[iW]).trim())) continue;
     const email = clean_(row[iEmail]);
