@@ -82,7 +82,7 @@ SEC=[("const start=(path.match(/^\\/([a-z]+)$/)||[])[1]||location.hash.slice(1);
  ("history.replaceState(null,'',p+location.search)","history.replaceState(null,'',p.replace('#',location.search+'#'))")]
 for a,b in SEC:
     assert a in body, a; body=body.replace(a,b)
-AR_SPOT="const SPOT_TXT={lang:'ar-LB-u-nu-latn',open:(n,m)=>(n===1?'مكان واحد متاح':n===2?'مكانان متاحان':n+' أماكن متاحة')+' للباقات في '+m,full:m=>'محجوز بالكامل · انضم لقائمة '+m,note:(n,m)=>' '+(n===1?'تبقّى مكان واحد':n===2?'تبقّى مكانان':'تبقّت '+n+' أماكن')+' فقط للباقات في '+m+'.',wa:m=>'مرحباً VYLE، أريد حجز أحد أماكن الباقات لشهر '+m+'.'};"
+AR_SPOT="const SPOT_TXT={lang:'ar-LB-u-nu-latn',open:(n,m)=>(n===1?'مكان واحد متاح':n===2?'مكانان متاحان':n+' أماكن متاحة')+' في '+m,full:m=>'محجوز بالكامل · انضم لقائمة '+m,note:(n,m)=>' '+(n===1?'تبقّى مكان واحد':n===2?'تبقّى مكانان':'تبقّت '+n+' أماكن')+' فقط في '+m+'.',wa:m=>'مرحباً VYLE، أريد حجز أحد الأماكن المتاحة لشهر '+m+'.'};"
 _i=body.index("const SPOT_TXT={lang:'en-GB'");_j=body.index('\n',_i);body=body[:_i]+AR_SPOT+body[_j:]
 body=body.replace('<p class="fine">For new clients, once per brand.${','<p class="fine">للعملاء الجدد، مرة واحدة لكل علامة تجارية.${')
 # aria labels
@@ -132,6 +132,7 @@ body,button,input,select,textarea{font-family:'Montserrat','Tajawal',system-ui,s
 h1,h2,h3{line-height:1.25}
 .card-tag{left:auto;right:12px}
 #r-count{direction:ltr;unicode-bidi:isolate}
+@media(min-width:761px){.hero-in{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 104px)}}
 </style>
 </head>''',1)
 open('ar.html','w',encoding='utf-8').write(head+'<body'+body)
