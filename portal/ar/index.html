@@ -198,7 +198,7 @@ h1{line-height:1.25}
     </div>
     <div class="grid">
       <div class="tile">
-        <p class="label" id="d-vlabel">فيديوهات هذا الشهر</p>
+        <p class="label" id="d-vlabel">تم التسليم هذا الشهر</p>
         <p class="big"><span id="d-used"></span><small> / <span id="d-incl"></span> <span id="d-word">مستخدمة</span></small></p>
         <div class="meter" aria-hidden="true"><b id="d-bar"></b></div>
         <p class="sub" id="d-left"></p>
@@ -261,7 +261,7 @@ function showDash(c){
   $('d-used').textContent=c.delivered;$('d-incl').textContent=c.included||'—';
   // One-off jobs (Single Video) are not monthly, so they get one-off wording.
   const oneOff=/single/i.test(c.package||''),left=Math.max(0,(c.included||0)-c.delivered),many=(c.included||0)>1;
-  $('d-vlabel').textContent=oneOff?(many?'فيديوهاتك':'الفيديو الخاص بك'):'فيديوهات هذا الشهر';
+  $('d-vlabel').textContent=oneOff?(many?'فيديوهاتك':'الفيديو الخاص بك'):'تم التسليم هذا الشهر';
   $('d-word').textContent=oneOff?'تم تسليمها':'مستخدمة';
   $('d-left').textContent=!c.included?'':oneOff?(left?vids(left)+' قيد التنفيذ':(many?'فيديوهاتك جاهزة':'الفيديو الخاص بك جاهز')):(left?'تبقّى '+vids(left)+' هذا الشهر':'استخدمت كل فيديوهات هذا الشهر');
   $('d-pack').textContent=tr(PK,c.package)||'—';$('d-renew').textContent=fmtDate(c.renewal);$('d-rev').textContent=c.revisions;
