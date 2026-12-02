@@ -287,7 +287,8 @@ const V_DATE=v=>new Date(v.date).toLocaleDateString(V_TXT.lang,{day:'numeric',mo
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
 let visitor=ls('vyle_vid');if(!visitor){visitor=(crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16)));ls('vyle_vid',visitor)}
 const loved=new Set(JSON.parse(ls('vyle_loved')||'[]'));
-async function loadVideos(oneOff,drive){const t=store.get(),box=$('d-vids');if(!t){box.hidden=true;return}
+let lastLoad=null;
+async function loadVideos(oneOff,drive){lastLoad={oneOff,drive,at:Date.now()};const t=store.get(),box=$('d-vids');if(!t){box.hidden=true;return}
   let r;try{r=await call({action:'videos',token:t})}catch(e){box.hidden=true;return}
   if(!r||!r.ok){box.hidden=true;return}            // older portal script: just hide this section
   vlist=r.videos||[];box.hidden=false;
@@ -326,6 +327,8 @@ function shape(b,url){b.dataset.src=url;const im=new Image();im.onload=()=>{if(!
 function sizeTile(b){const g=parseFloat(getComputedStyle(b.parentNode).getPropertyValue('--g'))||12,h=b.getBoundingClientRect().height;if(h)b.style.gridRowEnd='span '+Math.ceil((h+g)/2)}
 function sizeTiles(){document.querySelectorAll('.v-tile').forEach(sizeTile)}
 if('ResizeObserver' in window)new ResizeObserver(()=>sizeTiles()).observe($('v-list'));else addEventListener('resize',sizeTiles);
+// Coming back to the portal (switching apps, unlocking the phone): fetch new work so nothing needs a manual refresh.
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible'||!lastLoad||fopen||$('s-dash').hidden)return;if(Date.now()-lastLoad.at>20000)loadVideos(lastLoad.oneOff,lastLoad.drive)});
 $('v-list').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)openFeed(+b.dataset.i)});
 
 // The reel
@@ -429,6 +432,19 @@ $('resend').addEventListener('click',async()=>{$('m-code').textContent='Sending 
 $('signout').addEventListener('click',()=>{store.set(null);closeFeed(false);$('d-vids').hidden=true;email='';$('email').value='';$('code').value='';step('s-email')});
 // Still signed in from earlier in this visit?
 (async()=>{const t=store.get();if(!t)return;try{const r=await call({action:'data',token:t});if(r.ok)showDash(r.client);else store.set(null)}catch(err){}})();
+</script>
+<!-- Pull down to refresh, for VYLE saved to the home screen (an app window has no refresh button) -->
+<div id="ptr" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg></div>
+<style>#ptr{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:200;width:40px;height:40px;margin-left:-20px;border-radius:50%;display:grid;place-items:center;background:#0c2952;box-shadow:0 4px 18px #0006,inset 0 0 0 1px #faf4eb33;opacity:0;transform:translateY(-60px);pointer-events:none}
+#ptr svg{width:20px;height:20px;fill:none;stroke:#faf4eb;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#ptr.go svg{animation:ptrspin .8s linear infinite}@keyframes ptrspin{to{transform:rotate(360deg)}}</style>
+<script>
+(function(){var app=matchMedia('(display-mode: standalone)').matches||navigator.standalone||/[?&]app=1/.test(location.search);if(!app)return;
+var el=document.getElementById('ptr'),y0=null,d=0,T=80;
+addEventListener('touchstart',function(e){if(scrollY>0||document.documentElement.style.overflow==='hidden'||e.target.closest('.feed,dialog,[role=dialog]')){y0=null;return}y0=e.touches[0].clientY;d=0},{passive:true});
+addEventListener('touchmove',function(e){if(y0===null)return;d=scrollY>0?0:Math.max(0,e.touches[0].clientY-y0);var p=Math.min(1,d/T);el.style.opacity=p;el.style.transform='translateY('+(-60+Math.min(d,T)*.9)+'px) rotate('+(p*270)+'deg)'},{passive:true});
+addEventListener('touchend',function(){if(y0===null)return;y0=null;if(d>=T){el.classList.add('go');el.style.transform='translateY(12px)';setTimeout(function(){location.reload()},250)}else{el.style.opacity=0;el.style.transform='translateY(-60px)'}},{passive:true});
+})();
 </script>
 </body>
 </html>
