@@ -87,6 +87,8 @@ _i=body.index("const SPOT_TXT={lang:'en-GB'");_j=body.index('\n',_i);body=body[:
 body=body.replace('<p class="fine">For new clients, once per brand.${','<p class="fine">للعملاء الجدد، مرة واحدة لكل علامة تجارية.${')
 for a,b in [('aria-label="5 brands growing with us"','aria-label="5 علامات تجارية تنمو معنا"'),('<span>Brands growing with us</span>','<span>علامات تجارية تنمو معنا</span>'),('Monthly packages. Single videos anytime.','الباقات الشهرية. الفيديوهات المنفردة في أي وقت.')]:
     assert a in body, a; body=body.replace(a,b)
+_a="const FEED_TXT={like:'Like',share:'Share',copied:'Link copied',shareText:t=>`${t}, made by VYLE`};"
+assert _a in body;body=body.replace(_a,"const FEED_TXT={like:'إعجاب',share:'مشاركة',copied:'تم نسخ الرابط',shareText:t=>t+'، من صنع VYLE'};")
 # aria labels
 for a,b in [('aria-label="Previous piece">&larr;','aria-label="القطعة السابقة">&rarr;'),('aria-label="Next piece">&rarr;','aria-label="القطعة التالية">&larr;'),
             ('aria-label="Filter work"','aria-label="تصفية الأعمال"'),('aria-label="Portfolio work, use arrow keys to browse"','aria-label="أعمالنا، استخدم الأسهم للتصفّح"')]:
