@@ -70,7 +70,7 @@ body=body.replace('data-legal="terms">الشروط</button>','data-legal="terms"
 body=body.replace('<a class="bar-lang" href="/ar" lang="ar" hreflang="ar" aria-label="النسخة العربية" data-lang-switch>عربي</a>','<a class="bar-lang" href="/" lang="en" hreflang="en" aria-label="English version" data-lang-switch style="font-family:Montserrat,sans-serif;font-size:12px;letter-spacing:.12em">EN</a>')
 body=body.replace('href="/portal/"','href="/portal/ar/"')
 for a,b in [('aria-label="Portfolio reel"','aria-label="أعمالنا بوضع الريلز"'),('aria-label="Close reel"','aria-label="إغلاق"'),
- ("'Sound off':'Sound on'","'الصوت مغلق':'الصوت مفتوح'"),('aria-label="Sound off"','aria-label="الصوت مغلق"'),("'Swipe up for more ↑'","'اسحب للأعلى للمزيد ↑'")]:
+ ("'Sound off':'Sound on'","'الصوت مغلق':'الصوت مفتوح'"),('aria-label="Sound off"','aria-label="الصوت مغلق"')]:
     assert a in body, a; body=body.replace(a,b)
 # Section addresses: keep Arabic readers on /ar (/ar#portfolio) instead of the English /portfolio
 SEC=[("const start=(path.match(/^\\/([a-z]+)$/)||[])[1]||location.hash.slice(1);","const start=location.hash.slice(1);"),
@@ -87,8 +87,10 @@ _i=body.index("const SPOT_TXT={lang:'en-GB'");_j=body.index('\n',_i);body=body[:
 body=body.replace('<p class="fine">For new clients, once per brand.${','<p class="fine">للعملاء الجدد، مرة واحدة لكل علامة تجارية.${')
 for a,b in [('aria-label="5 brands growing with us"','aria-label="5 علامات تجارية تنمو معنا"'),('<span>Brands growing with us</span>','<span>علامات تجارية تنمو معنا</span>'),('Monthly packages. Single videos anytime.','الباقات الشهرية. الفيديوهات المنفردة في أي وقت.')]:
     assert a in body, a; body=body.replace(a,b)
-_a="const FEED_TXT={like:'Like',share:'Share',copied:'Link copied',shareText:t=>`${t}, made by VYLE`};"
-assert _a in body;body=body.replace(_a,"const FEED_TXT={like:'إعجاب',share:'مشاركة',copied:'تم نسخ الرابط',shareText:t=>t+'، من صنع VYLE'};")
+_a="const FEED_TXT={hintPhone:'Swipe up for more ↑',hintDesk:'Scroll for more ↓',like:'Like',share:'Share',copied:'Link copied',shareText:t=>`${t}, made by VYLE`};"
+assert _a in body;body=body.replace(_a,"const FEED_TXT={hintPhone:'اسحب للأعلى للمزيد ↑',hintDesk:'مرّر للمزيد ↓',like:'إعجاب',share:'مشاركة',copied:'تم نسخ الرابط',shareText:t=>t+'، من صنع VYLE'};")
+for a,b in [('aria-label="Previous piece">&uarr;','aria-label="القطعة السابقة">&uarr;'),('aria-label="Next piece">&darr;','aria-label="القطعة التالية">&darr;')]:
+    assert a in body,a; body=body.replace(a,b)
 # aria labels
 for a,b in [('aria-label="Previous piece">&larr;','aria-label="القطعة السابقة">&rarr;'),('aria-label="Next piece">&rarr;','aria-label="القطعة التالية">&larr;'),
             ('aria-label="Filter work"','aria-label="تصفية الأعمال"'),('aria-label="Portfolio work, use arrow keys to browse"','aria-label="أعمالنا، استخدم الأسهم للتصفّح"')]:
