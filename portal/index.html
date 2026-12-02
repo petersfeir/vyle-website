@@ -147,15 +147,54 @@ h1{margin-top:12px;font-size:clamp(40px,6.2vw,80px);font-weight:800;line-height:
 @media(max-width:900px){.grid{grid-template-columns:1fr 1fr}.grid .tile:first-child{grid-column:1/-1}}
 @media(max-width:560px){.grid{grid-template-columns:1fr}.actions .btn{width:100%}.back span{display:none}.back{padding:0 14px}}
 @media(max-width:400px){.logo{width:58px}}
+/* Menu: only on the dashboard (not on the login steps), same as the main site's */
+.menu-btn{display:inline-flex;align-items:center;gap:12px;height:44px;padding:0 0 0 16px;border:0;border-radius:30px;background:#0c2952b3;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--cream);font:700 11px/1 Montserrat,Tajawal,sans-serif;letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
+.menu-btn i,.close i{display:grid;place-items:center;width:44px;height:44px;border:1px solid #faf4eb80;border-radius:50%;font-style:normal;font-size:15px}
+.menu-btn i::before{content:"";width:16px;height:6px;border-block:1.5px solid currentColor}
+.menu-btn:hover{background:var(--navy)}
+@media(max-width:560px){.menu-btn{padding:0;gap:0}.menu-btn b{display:none}}
+.nav{position:fixed;inset:0;z-index:40;color:var(--cream);isolation:isolate;overflow:auto;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 14px) var(--gr) calc(env(safe-area-inset-bottom,0px) + 28px) var(--gl);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.nav.open{opacity:1;visibility:visible}
+.nav::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(90deg,#081d3ce0 0%,#081d3c80 55%,#081d3c40 100%)}
+@media(max-aspect-ratio:4/5){.nav::before{background:linear-gradient(180deg,#081d3cb3 0%,#081d3c73 45%,#081d3c66 70%,#081d3cd9 100%)}}
+body.menu-on>:not(.film):not(.tint):not(.nav):not(script):not(#ptr){visibility:hidden}
+.nav-top{display:flex;justify-content:space-between;align-items:center;height:72px;margin-top:-14px}
+.nav-top .logo{width:78px}
+.close{display:flex;align-items:center;gap:14px;border:0;background:none;color:var(--cream);font:700 11px/1 Montserrat,Tajawal,sans-serif;letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
+.nav ol{list-style:none;margin:auto 0;padding:24px 0;display:grid;gap:4px}
+.nav ol a{display:block;padding-block:5px;font-size:clamp(28px,3.6vw,42px);font-weight:800;letter-spacing:-.04em;line-height:1.1}
+.nav ol a:hover{color:var(--mist)}
+.nav-foot{display:flex;flex-wrap:wrap;gap:10px 28px;font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--mist)}
+.nav-foot a:hover{color:var(--cream)}
 </style>
 </head>
 <body>
 <video class="film" id="film" autoplay muted loop playsinline aria-hidden="true"></video>
 <div class="tint"></div>
 
+<nav class="nav" id="nav" aria-label="Menu">
+  <div class="nav-top">
+    <a class="logo" href="/" aria-label="VYLE home"><svg viewBox="249 445 758 364" aria-hidden="true"><path d="M253 527H291L371 670L452 527H490L381 722H362Z"/><path d="M497 527H535L614 668L683 527H719L576 805H537L595 702Z"/><path d="M738 449H771V722H738Z"/><path fill-rule="evenodd" d="M1003 636H836C842 669 868 693 902 693C927 693 945 684 964 666L991 680C968 709 940 724 902 724C844 724 802 683 802 626C802 570 844 527 901 527C959 527 1003 568 1003 625ZM836 610H970C963 578 938 557 902 557C869 557 844 576 836 610Z"/></svg></a>
+    <button class="close" type="button" id="menu-close"><span>Close</span> <i aria-hidden="true">✕</i></button>
+  </div>
+  <ol>
+    <li><a href="/#services">Services</a></li>
+    <li><a href="/#portfolio">Portfolio</a></li>
+    <li><a href="/#packages">Packages</a></li>
+    <li><a href="/#shop">Shop</a></li>
+    <li><a href="/#about">About</a></li>
+    <li><a href="/#contact">Contact</a></li>
+  </ol>
+  <div class="nav-foot">
+    <a href="https://wa.me/96170508546?text=Hi%20VYLE%2C%20I%27m%20writing%20from%20my%20client%20portal." target="_blank" rel="noopener">WhatsApp</a>
+    <a href="https://www.instagram.com/vyle.lb/" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://www.tiktok.com/@vyle.lb" target="_blank" rel="noopener">TikTok</a>
+    <a href="mailto:info.vyle.lb@gmail.com">Email</a>
+  </div>
+</nav>
 <header class="bar">
   <a class="logo" href="/" aria-label="VYLE home"><svg viewBox="249 445 758 364" aria-hidden="true"><path d="M253 527H291L371 670L452 527H490L381 722H362Z"/><path d="M497 527H535L614 668L683 527H719L576 805H537L595 702Z"/><path d="M738 449H771V722H738Z"/><path fill-rule="evenodd" d="M1003 636H836C842 669 868 693 902 693C927 693 945 684 964 666L991 680C968 709 940 724 902 724C844 724 802 683 802 626C802 570 844 527 901 527C959 527 1003 568 1003 625ZM836 610H970C963 578 938 557 902 557C869 557 844 576 836 610Z"/></svg></a>
-  <span style="display:flex;gap:10px"><a class="back" href="/portal/ar/" lang="ar" style="font-family:Tajawal,Montserrat,sans-serif;font-size:14px;letter-spacing:0">عربي</a></span>
+  <span style="display:flex;gap:10px"><a class="back" href="/portal/ar/" lang="ar" style="font-family:Tajawal,Montserrat,sans-serif;font-size:14px;letter-spacing:0">عربي</a><button class="menu-btn" type="button" id="menu-open" aria-controls="nav" aria-expanded="false" aria-label="Open menu" hidden><b>Menu</b><i aria-hidden="true"></i></button></span>
 </header>
 
 <main>
@@ -243,7 +282,11 @@ const API='https://script.google.com/macros/s/AKfycbyk_JxWo6nYFIw7r-ZSscj059_dQy
 const $=id=>document.getElementById(id);
 const store={get(){try{return sessionStorage.getItem('vyle_t')}catch(e){return null}},set(t){try{t?sessionStorage.setItem('vyle_t',t):sessionStorage.removeItem('vyle_t')}catch(e){}}};
 async function call(body){const r=await fetch(API,{method:'POST',body:JSON.stringify(body)});return r.json()}
-function step(s){['s-email','s-code','s-dash'].forEach(x=>$(x).hidden=x!==s);window.scrollTo(0,0)}
+function step(s){['s-email','s-code','s-dash'].forEach(x=>$(x).hidden=x!==s);$('menu-open').hidden=s!=='s-dash';if(s!=='s-dash')setMenu(false);window.scrollTo(0,0)}
+const nav=$('nav');
+function setMenu(on){if(nav.classList.contains('open')===on)return;document.body.classList.toggle('menu-on',on);nav.classList.toggle('open',on);$('menu-open').setAttribute('aria-expanded',String(on));document.body.style.overflow=on?'hidden':'';(on?$('menu-close'):$('menu-open')).focus({preventScroll:true})}
+$('menu-open').addEventListener('click',()=>setMenu(true));$('menu-close').addEventListener('click',()=>setMenu(false));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open'))setMenu(false)});
 function busy(btn,on,label){btn.disabled=on;if(label)btn.textContent=label}
 function fmtDate(d){if(!d)return '—';const t=new Date(d+'T00:00:00');return isNaN(t)?d:t.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}
 function showDash(c){
