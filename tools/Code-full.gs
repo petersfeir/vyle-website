@@ -456,9 +456,12 @@ function setupNewWorkEmails() {
 }
 
 /* ---------- Portfolio comments on vylelb.com (approved by Peter) ---------- */
-/* Comments go live straight away (no name needed). Each one is saved in the "Website Comments" tab and Peter gets an email.
-   To hide a comment, set its "Approved" cell to No. Comments with links or bad words are held back (Approved = No) until Peter sets Yes. */
+/* Comments go live straight away (no name needed, no emails). Each one is saved in the "Website Comments" tab.
+   Promotion (links, @handles, phone numbers, "follow me", "DM me", discounts...) and bad words are never shown (Approved = No).
+   To hide any comment, set its "Approved" cell to No; to show a held one, set Yes. */
 const COMMENTS_SHEET = 'Website Comments';
+// Promotion is never shown: links, @handles, phone numbers and the usual "follow me / DM / discount" lines.
+const PROMO_ = /(https?:|www\.|\.(com|net|org|io|me|ly|shop|store|co|lb|ae)\b|@\w{3,}|follow\s*(me|us|back|my)|check\s*(out\s*)?my|my\s*(page|channel|profile|account|store|shop)|dm\s*(me|us|for)|inbox\s*me|message\s*me|promo|discount|giveaway|subscribe|telegram|whats\s*app|forex|bitcoin|crypto|invest|earn\s*money|make\s*money|free\s*followers|buy\s*followers|تابعني|تابعونا|تابعوا|صفحتي|حسابي|قناتي|راسلني|واتساب|واتس|خصم|تخفيض|عرض\s*خاص|اربح|استثمار|رابط|اشترك)/i;
 const BAD_WORDS_ = /\b(fuck|shit|bitch|asshole|cunt|dick|porn|sex|nude|casino|crypto|kos|ayre|ayr|sharmouta|charmouta|manyak|metnek|5ara)\b|كس|شرموط|منيك|عير|خرا/i;
 function commentsSheet_() {
   const ss = SpreadsheetApp.getActive();
@@ -475,7 +478,7 @@ function safeCell_(t) { t = String(t || '').replace(/[\u0000-\u0008\u000b\u000c\
 function commentAdd_(b) {
   if (String(b.hp || '') !== '') return { ok: true };                       // bot trap filled: pretend it worked
   const work = String(b.work || ''), name = safeCell_(b.name).slice(0, 40), text = safeCell_(b.text).slice(0, 400);
-  const held = /(https?:|www\.|\.(com|net|org|io|me|ly)\b|@\w{3,})/i.test(text) || BAD_WORDS_.test(text);
+  const held = PROMO_.test(text) || /\d[\d\s().+-]{6,}\d/.test(text) || BAD_WORDS_.test(text);
   const visitor = String(b.visitor || '').slice(0, 40);
   if (!/^p\d{2,3}$/.test(work) || text.length < 2) return { ok: false, error: 'invalid' };
   const cache = CacheService.getScriptCache();
@@ -484,16 +487,6 @@ function commentAdd_(b) {
   cache.put(vk, String(vn + 1), 3600); cache.put('cg', String(gn + 1), 3600);
   const lang = b.lang === 'ar' ? 'Arabic' : 'English';
   commentsSheet_().appendRow([Utilities.formatDate(new Date(), 'Asia/Beirut', 'yyyy-MM-dd HH:mm'), work, name, text, held ? 'No' : 'Yes', lang, visitor]);
-  try {
-    MailApp.sendEmail({
-      to: Session.getEffectiveUser().getEmail(), subject: held ? 'Website comment held for review' : 'New comment on vylelb.com', name: 'VYLE website',
-      htmlBody: vyleEmail_('NEW COMMENT · ' + work.toUpperCase(), held ? 'A comment is waiting for you.' : 'Someone commented.', [
-        '"' + text.replace(/[<>&]/g, function (c) { return { '<': '&lt;', '>': '&gt;', '&': '&amp;' }[c]; }) + '"',
-        held ? 'It has a link or a bad word, so it is hidden. To show it, set <b>Approved</b> to <b>Yes</b> in the "Website Comments" tab.' : 'It is live on vylelb.com. To hide it, set <b>Approved</b> to <b>No</b> in the "Website Comments" tab.'
-      ], 'OPEN THE TRACKER', SpreadsheetApp.getActive().getUrl()),
-      body: 'New comment on ' + work + ': "' + text + '". ' + (held ? 'Held back (link or bad word): set Approved to Yes to show it.' : 'It is live. Set Approved to No in the Website Comments tab to hide it.')
-    });
-  } catch (e) {}
   cache.remove('comments');
   return { ok: true, live: !held };
 }
