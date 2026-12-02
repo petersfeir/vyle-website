@@ -160,21 +160,18 @@ h1{font-size:clamp(40px,6.2vw,92px);line-height:.95;letter-spacing:-.045em;font-
 .sec{padding-block:clamp(64px,8vw,112px)}
 .navy{background:transparent}
 .head{display:grid;grid-template-columns:1fr auto;align-items:end;gap:20px;margin-bottom:clamp(32px,5vw,60px)}
-.spots{display:inline-flex;align-items:center;gap:10px;padding:10px 14px 10px 12px;border-radius:6px;background:var(--cream);color:var(--navy);font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;box-shadow:0 10px 30px -12px #000a;transition:transform .2s,box-shadow .2s}
-.spots:hover{transform:translateY(-2px);box-shadow:0 14px 34px -12px #000c}
-.spots i{position:relative;width:8px;height:8px;border-radius:50%;background:#e4572e;flex:none}
-.spots i::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #e4572e;animation:spotring 1.8s ease-out infinite}
-.spots::after{content:"→";font-size:13px;font-weight:700;letter-spacing:0;margin-inline-start:2px;transition:transform .2s}
-:root[dir=rtl] .spots::after{content:"←"}
-.spots:hover::after{transform:translateX(3px)}
-:root[dir=rtl] .spots:hover::after{transform:translateX(-3px)}
-.spots.full{background:transparent;color:var(--cream);box-shadow:inset 0 0 0 1px var(--dline)}
-.spots.full i{background:#f5b041}.spots.full i::after{display:none}
-@keyframes spotring{0%{opacity:.9;transform:scale(.6)}100%{opacity:0;transform:scale(1.8)}}
-.hero-spots{margin-top:22px;font-size:12px;padding:12px 16px 12px 14px}
+.spots{position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:11px;padding:11px 20px 11px 12px;border-radius:40px;background:#faf4eb12;-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);color:#faf4ebeb;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;transition:background .3s}
+.spots::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;padding:1px;background:conic-gradient(from var(--spot-a),#faf4eb14 0deg,#faf4eb14 230deg,#a9bcd8b3 290deg,#faf4ebf2 325deg,#a9bcd8b3 345deg,#faf4eb14 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spotspin 5s linear infinite}
+@property --spot-a{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes spotspin{to{--spot-a:360deg}}
+.spots:hover{background:#faf4eb1f}
+.spots b{display:grid;place-items:center;min-width:28px;height:28px;padding:0 6px;border-radius:20px;background:#faf4eb1f;color:var(--cream);font-size:14px;font-weight:800;letter-spacing:0;box-shadow:inset 0 0 0 1px #faf4eb26}
+.spots em{font-style:normal;color:var(--mist)}
+.spots.full b{display:none}.spots.full{padding-inline-start:20px}.spots.full::before{animation:none;background:#faf4eb33}
+.hero-spots{margin-top:24px;font-size:12px}
 .hero-spots[hidden]{display:none}
-@media(prefers-reduced-motion:reduce){.spots i::after{animation:none;display:none}}
-@media(max-width:760px){.head-spots{grid-template-columns:1fr!important}.spots{justify-self:start;font-size:10px;padding:9px 12px 9px 11px}.hero-spots{font-size:11px;padding:11px 14px 11px 12px}}
+@media(prefers-reduced-motion:reduce){.spots::before{animation:none;background:#faf4eb40}}
+@media(max-width:760px){.head-spots{grid-template-columns:1fr!important}.spots{justify-self:start;font-size:10px;padding:9px 16px 9px 10px;gap:9px}.spots b{min-width:24px;height:24px;font-size:12px}.hero-spots{font-size:11px;padding:10px 18px 10px 11px}}
 .num{color:var(--soft)}
 .navy .num{color:var(--mist)}
 h2{font-size:clamp(28px,3.6vw,50px);line-height:1.05;letter-spacing:-.035em;font-weight:800}
@@ -492,7 +489,7 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden)kick
     <div data-from="left">
       <h1>Ideas into<br>impact.</h1>
       <p class="sub label">Branding · Video editing · AI creative</p>
-      <a class="spots hero-spots" data-spots data-where="hero spots" target="_blank" rel="noopener" hidden><i aria-hidden="true"></i><span></span></a>
+      <a class="spots hero-spots" data-spots data-where="hero spots" target="_blank" rel="noopener" hidden><b></b><span></span><em></em></a>
     </div>
   </div></div>
 </section>
@@ -540,7 +537,7 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden)kick
 
 <section class="sec navy" id="packages">
   <div class="wrap">
-    <div class="head head-spots"><h2 data-from="left" style="--d:.08s">Packages</h2><a class="spots" data-spots data-where="package spots" target="_blank" rel="noopener" hidden><i aria-hidden="true"></i><span></span></a></div>
+    <div class="head head-spots"><h2 data-from="left" style="--d:.08s">Packages</h2><a class="spots" data-spots data-where="package spots" target="_blank" rel="noopener" hidden><b></b><span></span><em></em></a></div>
     <div class="plans" id="plans">
       <div class="plan" style="--fx:calc(100% + 16px);--ry:38deg;--dd:.18s">
         <div class="plan-top"><p class="label">Starter</p></div>
@@ -645,10 +642,11 @@ function showLegal(k){const [h,t]=legal[k];show(`<h2 id="viewer-title">${h}</h2>
 // Spots: how many more monthly-package clients VYLE can take right now (single videos don't count). Shown in the hero and in Packages.
 // Change SPOTS when a package client signs. After the CUTOFF day the label talks about next month.
 const SPOTS=2,CUTOFF=20;
-const SPOT_TXT={lang:'en-GB',open:(n,m)=>`${n} spot${n>1?'s':''} open for ${m}`,full:m=>`Fully booked · Join the ${m} list`,note:(n,m)=>` Only ${n} spot${n>1?'s':''} left for ${m}.`,wa:m=>`Hi VYLE, I'd like to book one of the spots for ${m}.`};
+const SPOT_TXT={lang:'en-GB',parts:(n,m)=>n>0?[n,`Spot${n>1?'s':''} open`,`· ${m}`]:['','Fully booked',`· Join the ${m} list`],open:(n,m)=>`${n} spot${n>1?'s':''} open for ${m}`,full:m=>`Fully booked · Join the ${m} list`,note:(n,m)=>` Only ${n} spot${n>1?'s':''} left for ${m}.`,wa:m=>`Hi VYLE, I'd like to book one of the spots for ${m}.`};
 const SPOT_MONTH=(()=>{const now=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Beirut'}));const d=new Date(now.getFullYear(),now.getMonth()+(now.getDate()>CUTOFF?1:0),1);return d.toLocaleString(SPOT_TXT.lang,{month:'long'})})();
 document.querySelectorAll('[data-spots]').forEach(a=>{
-  a.querySelector('span').textContent=SPOTS>0?SPOT_TXT.open(SPOTS,SPOT_MONTH):SPOT_TXT.full(SPOT_MONTH);
+  const [n,w,m]=SPOT_TXT.parts(SPOTS,SPOT_MONTH);a.querySelector('b').textContent=n;a.querySelector('span').textContent=w;a.querySelector('em').textContent=m;
+  a.setAttribute('aria-label',SPOTS>0?SPOT_TXT.open(SPOTS,SPOT_MONTH):SPOT_TXT.full(SPOT_MONTH));
   a.classList.toggle('full',SPOTS<=0);a.href='https://wa.me/96170508546?text='+encodeURIComponent(SPOT_TXT.wa(SPOT_MONTH));a.hidden=false});
 // New client offer: the sticker opens the details. vylelb.com/offer opens it directly.
 function showOffer(){show(`<div class="offer-pop"><p class="label">New client offer</p>

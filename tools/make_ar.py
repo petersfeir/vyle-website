@@ -82,7 +82,7 @@ SEC=[("const start=(path.match(/^\\/([a-z]+)$/)||[])[1]||location.hash.slice(1);
  ("history.replaceState(null,'',p+location.search)","history.replaceState(null,'',p.replace('#',location.search+'#'))")]
 for a,b in SEC:
     assert a in body, a; body=body.replace(a,b)
-AR_SPOT="const SPOT_TXT={lang:'ar-LB-u-nu-latn',open:(n,m)=>(n===1?'مكان واحد متاح':n===2?'مكانان متاحان':n+' أماكن متاحة')+' في '+m,full:m=>'محجوز بالكامل · انضم لقائمة '+m,note:(n,m)=>' '+(n===1?'تبقّى مكان واحد':n===2?'تبقّى مكانان':'تبقّت '+n+' أماكن')+' فقط في '+m+'.',wa:m=>'مرحباً VYLE، أريد حجز أحد الأماكن المتاحة لشهر '+m+'.'};"
+AR_SPOT="const SPOT_TXT={lang:'ar-LB-u-nu-latn',parts:(n,m)=>n>0?[n,n===1?'مكان متاح':'أماكن متاحة','· '+m]:['','محجوز بالكامل','· انضم لقائمة '+m],open:(n,m)=>(n===1?'مكان واحد متاح':n===2?'مكانان متاحان':n+' أماكن متاحة')+' في '+m,full:m=>'محجوز بالكامل · انضم لقائمة '+m,note:(n,m)=>' '+(n===1?'تبقّى مكان واحد':n===2?'تبقّى مكانان':'تبقّت '+n+' أماكن')+' فقط في '+m+'.',wa:m=>'مرحباً VYLE، أريد حجز أحد الأماكن المتاحة لشهر '+m+'.'};"
 _i=body.index("const SPOT_TXT={lang:'en-GB'");_j=body.index('\n',_i);body=body[:_i]+AR_SPOT+body[_j:]
 body=body.replace('<p class="fine">For new clients, once per brand.${','<p class="fine">للعملاء الجدد، مرة واحدة لكل علامة تجارية.${')
 # aria labels
