@@ -86,6 +86,7 @@ h1{margin-top:12px;font-size:clamp(40px,6.2vw,80px);font-weight:800;line-height:
 .v-title{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;font-weight:700;line-height:1.25;overflow-wrap:anywhere}
 .v-date{margin-top:4px;font-size:11px;color:var(--mist)}
 .v-new{position:absolute;top:10px;inset-inline-start:10px;z-index:1;padding:4px 9px;border-radius:10px;background:var(--ok);color:var(--navy);font-size:9px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.feed-slide.pic .feed-bar,.feed-slide.pic .feed-play{display:none}
 .v-empty{margin-top:14px;padding:26px;border:1px dashed var(--dline);font-size:14px;color:var(--mist);text-align:center}
 @media(max-width:900px){.v-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:560px){.v-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.v-cap{padding:10px}.v-title{font-size:13px}.v-tile .play{width:42px;height:42px}}
@@ -214,9 +215,9 @@ h1{line-height:1.25}
       </div>
     </div>
     <section class="vids" id="d-vids" hidden>
-      <div class="vids-head"><h2 id="v-h">فيديوهاتك</h2><span class="vids-meta"><span id="v-count"></span></span></div>
+      <div class="vids-head"><h2 id="v-h">أعمالك</h2><span class="vids-meta"><span id="v-count"></span></span></div>
       <div id="v-list"></div>
-      <p class="v-empty" id="v-empty" hidden>ستظهر فيديوهاتك هنا عندما تصبح جاهزة.</p>
+      <p class="v-empty" id="v-empty" hidden>ستظهر فيديوهاتك وصورك هنا عندما تصبح جاهزة.</p>
     </section>
     <div class="actions">
       <a class="btn" id="d-files" href="#" target="_blank" rel="noopener">افتح ملفاتي</a>
@@ -224,7 +225,7 @@ h1{line-height:1.25}
     </div>
     <button class="signout" type="button" id="signout">تسجيل الخروج</button>
   </section>
-<div class="feed" id="feed" hidden role="dialog" aria-modal="true" aria-label="فيديوهاتك">
+<div class="feed" id="feed" hidden role="dialog" aria-modal="true" aria-label="أعمالك">
   <div class="feed-top"><span class="feed-count" id="feed-count"></span><div class="feed-tools"><button class="feed-btn" type="button" id="feed-sound" aria-label="الصوت مكتوم"></button><button class="feed-btn" type="button" id="feed-close" aria-label="إغلاق">✕</button></div></div>
   <div class="feed-track" id="feed-track"></div>
   <div class="feed-nav"><button type="button" id="feed-up" aria-label="الفيديو السابق">&uarr;</button><button type="button" id="feed-down" aria-label="الفيديو التالي">&darr;</button></div>
@@ -272,9 +273,9 @@ function showDash(c){
 
 // Finished videos: read live from the client's Final Delivery folder in Google Drive (by the portal's Apps Script),
 // shown as a reel like the portfolio: swipe, love, share, download.
-const V_TXT={lang:'ar-LB-u-nu-latn',count:n=>n===1?'فيديو واحد':n===2?'فيديوهان':n<=10?n+' فيديوهات':n+' فيديو',isNew:'جديد',delivered:'تم التسليم في',love:'أعجبني',share:'مشاركة',download:'حفظ',
-  copied:'تم نسخ الرابط',change:'اطلب تعديلاً',changeMsg:n=>'مرحباً VYLE، بخصوص الفيديو «'+n+'»: ',hintPhone:'اسحب للأعلى للفيديو التالي',hintDesk:'مرّر أو استخدم الأسهم',
-  play:'تشغيل',close:'إغلاق',soundOn:'الصوت مفعّل',soundOff:'الصوت مكتوم'};
+const V_TXT={lang:'ar-LB-u-nu-latn',vids:n=>n===1?'فيديو واحد':n===2?'فيديوهان':n<=10?n+' فيديوهات':n+' فيديو',pics:n=>n===1?'صورة واحدة':n===2?'صورتان':n<=10?n+' صور':n+' صورة',isNew:'جديد',delivered:'تم التسليم في',love:'أعجبني',share:'مشاركة',download:'حفظ',
+  copied:'تم نسخ الرابط',change:'اطلب تعديلاً',changeMsg:n=>'مرحباً VYLE، بخصوص «'+n+'»: ',hintPhone:'اسحب للأعلى للعمل التالي',hintDesk:'مرّر أو استخدم الأسهم',
+  play:'تشغيل',view:'عرض',close:'إغلاق',soundOn:'الصوت مفعّل',soundOff:'الصوت مكتوم'};
 let vlist=[],vi=0;
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const enc=encodeURIComponent,pad=n=>String(n).padStart(2,'0');
@@ -284,6 +285,8 @@ const DRIVE_KEY='AIzaSyA67hkaaP402D26mJR4ENNcRCZ2PR0InHI';
 const V_SRC=id=>'https://www.googleapis.com/drive/v3/files/'+enc(id)+'?alt=media&key='+DRIVE_KEY;
 const V_DL=id=>'https://drive.usercontent.google.com/download?id='+enc(id)+'&export=download';
 const V_THUMB=id=>'https://drive.google.com/thumbnail?id='+enc(id)+'&sz=w1000';
+const V_BIG=id=>'https://drive.google.com/thumbnail?id='+enc(id)+'&sz=w2000';
+const isPic=v=>v.type==='photo';
 const V_VIEW=id=>'https://drive.google.com/file/d/'+enc(id)+'/view';
 const V_DATE=v=>new Date(v.date).toLocaleDateString(V_TXT.lang,{day:'numeric',month:'long',year:'numeric'});
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
@@ -292,7 +295,8 @@ const loved=new Set(JSON.parse(ls('vyle_loved')||'[]'));
 async function loadVideos(oneOff,drive){const t=store.get(),box=$('d-vids');if(!t){box.hidden=true;return}
   let r;try{r=await call({action:'videos',token:t})}catch(e){box.hidden=true;return}
   if(!r||!r.ok){box.hidden=true;return}            // older portal script: just hide this section
-  vlist=r.videos||[];box.hidden=false;$('v-count').textContent=vlist.length?V_TXT.count(vlist.length):'';
+  vlist=r.videos||[];box.hidden=false;
+  const nv=vlist.filter(v=>!isPic(v)).length,np=vlist.length-nv;$('v-count').textContent=[nv?V_TXT.vids(nv):'',np?V_TXT.pics(np):''].filter(Boolean).join(' · ');
   // Videos are watched and saved right here, so the "Open my files" button only shows while there are none.
   if(vlist.length)$('d-files').hidden=true;
   $('v-empty').hidden=vlist.length>0;const list=$('v-list');list.innerHTML='';
@@ -301,8 +305,8 @@ async function loadVideos(oneOff,drive){const t=store.get(),box=$('d-vids');if(!
   groups.forEach(g=>{if(!oneOff||groups.length>1){const h=document.createElement('p');h.className='v-month';h.textContent=g.d.toLocaleDateString(V_TXT.lang,{month:'long',year:'numeric'});if(!oneOff)list.appendChild(h)}
     const grid=document.createElement('div');grid.className='v-grid';
     g.items.forEach(i=>{const v=vlist[i],b=document.createElement('button');b.className='v-tile';b.type='button';b.dataset.i=i;
-      b.style.backgroundImage="url('"+V_THUMB(v.id)+"')";b.setAttribute('aria-label',V_TXT.play+': '+v.name);
-      b.innerHTML=(new Date(v.date)>week?'<span class="v-new">'+V_TXT.isNew+'</span>':'')+'<span class="play" aria-hidden="true"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span><span class="v-cap"><span class="v-title">'+esc(v.name)+'</span><span class="v-date" style="display:block">'+V_DATE(v)+'</span></span>';
+      b.style.backgroundImage="url('"+V_THUMB(v.id)+"')";b.setAttribute('aria-label',(isPic(v)?V_TXT.view:V_TXT.play)+': '+v.name);if(isPic(v))b.classList.add('pic');
+      b.innerHTML=(new Date(v.date)>week?'<span class="v-new">'+V_TXT.isNew+'</span>':'')+(isPic(v)?'':'<span class="play" aria-hidden="true"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span>')+'<span class="v-cap"><span class="v-title">'+esc(v.name)+'</span><span class="v-date" style="display:block">'+V_DATE(v)+'</span></span>';
       grid.appendChild(b)});list.appendChild(grid)});
 }
 $('v-list').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)openFeed(+b.dataset.i)});
@@ -324,13 +328,15 @@ function factivate(i){if(i===factive||!fslides[i])return;factive=i;vi=i;const v=
   $('feed-up').disabled=i===0;$('feed-down').disabled=i===vlist.length-1;
   fslides.forEach(x=>x.classList.remove('paused'));
   fslides.forEach((x,j)=>{if(j!==i){const f=x.querySelector('iframe');if(f){f.remove();delete x.dataset.fb}}});
+  fsound.hidden=isPic(v);
+  if(isPic(v)){fv.pause();if(fv.parentNode)fv.remove();return}
   if(!DRIVE_KEY)fallback(sl);
   if(sl.dataset.fb){fv.pause();if(fv.parentNode)fv.remove();return}
   fv.poster=V_THUMB(v.id);fv.src=V_SRC(v.id);sl.insertBefore(fv,sl.firstChild);fsetSound();
   const p=fv.play();if(p)p.catch(err=>{if(err&&err.name==='NotSupportedError')return;fmuted=true;fsetSound();fv.play().catch(()=>sl.classList.add('paused'))})}
 fv.addEventListener('timeupdate',()=>{const sl=fslides[factive];if(!sl||!fv.duration)return;sl.querySelector('.feed-bar b').style.width=(fv.currentTime/fv.duration*100)+'%'});
 function openFeed(start){fopen=true;track.innerHTML='';factive=-1;
-  fslides=vlist.map((v,i)=>{const sl=document.createElement('section');sl.className='feed-slide';sl.dataset.i=i;sl.style.backgroundImage="url('"+V_THUMB(v.id)+"')";
+  fslides=vlist.map((v,i)=>{const sl=document.createElement('section');sl.className='feed-slide';sl.dataset.i=i;sl.style.backgroundImage="url('"+(isPic(v)?V_BIG:V_THUMB)(v.id)+"')";if(isPic(v))sl.classList.add('pic');
     sl.innerHTML='<span class="feed-play" aria-hidden="true"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span>'
       +'<div class="feed-info"><p class="label">'+V_TXT.delivered+' '+V_DATE(v)+'</p><h3>'+esc(v.name)+'</h3><a class="btn" href="https://wa.me/96170508546?text='+enc(V_TXT.changeMsg(v.name))+'" target="_blank" rel="noopener">'+V_TXT.change+'</a></div>'
       +'<div class="feed-acts"><button class="feed-act" type="button" data-act="like" aria-pressed="false" aria-label="'+V_TXT.love+'"><span><svg viewBox="0 0 24 24" aria-hidden="true">'+HEART+'</svg></span><b>'+V_TXT.love+'</b></button>'
@@ -353,10 +359,10 @@ function closeFeed(fromHistory){if(!fopen)return;fopen=false;fv.pause();fv.remov
   const t=document.querySelector('.v-tile[data-i="'+vi+'"]');if(t)t.focus({preventScroll:true})}
 // One tap pauses or plays; a quick double tap loves it, with a heart where the finger is.
 let tapT=null,tapAt=0;
-track.addEventListener('click',e=>{if(e.target.closest('a,button'))return;const sl=e.target.closest('.feed-slide');if(!sl||+sl.dataset.i!==factive||sl.dataset.fb)return;
+track.addEventListener('click',e=>{if(e.target.closest('a,button'))return;const sl=e.target.closest('.feed-slide');if(!sl||+sl.dataset.i!==factive||sl.dataset.fb)return;const pic=sl.classList.contains('pic');
   const now=Date.now();
   if(now-tapAt<300){clearTimeout(tapT);tapAt=0;burst(sl,e);if(!loved.has(vlist[factive].id))toggleLove(sl,vlist[factive]);return}
-  tapAt=now;tapT=setTimeout(()=>{if(fv.paused){fv.play().catch(()=>{});sl.classList.remove('paused')}else{fv.pause();sl.classList.add('paused')}},300)});
+  tapAt=now;tapT=setTimeout(()=>{if(pic)return;if(fv.paused){fv.play().catch(()=>{});sl.classList.remove('paused')}else{fv.pause();sl.classList.add('paused')}},300)});
 track.addEventListener('click',e=>{const b=e.target.closest('.feed-act');if(!b||b.dataset.act==='download')return;const sl=b.closest('.feed-slide'),v=vlist[+sl.dataset.i];
   if(b.dataset.act==='like')toggleLove(sl,v);else shareVid(sl,v)});
 function burst(sl,e){const r=sl.getBoundingClientRect(),h=document.createElementNS('http://www.w3.org/2000/svg','svg');h.setAttribute('viewBox','0 0 24 24');h.setAttribute('class','feed-burst');
