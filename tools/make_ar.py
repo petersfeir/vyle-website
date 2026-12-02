@@ -132,7 +132,6 @@ body,button,input,select,textarea{font-family:'Montserrat','Tajawal',system-ui,s
 h1,h2,h3{line-height:1.25}
 .card-tag{left:auto;right:12px}
 #r-count{direction:ltr;unicode-bidi:isolate}
-@media(min-width:761px){.hero-in{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 104px)}}
 </style>
 </head>''',1)
 open('ar.html','w',encoding='utf-8').write(head+'<body'+body)
