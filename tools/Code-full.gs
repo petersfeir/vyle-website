@@ -456,9 +456,10 @@ function setupNewWorkEmails() {
 }
 
 /* ---------- Portfolio comments on vylelb.com (approved by Peter) ---------- */
-/* Every new comment lands in the "Website Comments" tab and Peter gets an email.
-   It shows on the website only after Peter types Yes in its "Approved" cell. */
+/* Comments go live straight away (no name needed). Each one is saved in the "Website Comments" tab and Peter gets an email.
+   To hide a comment, set its "Approved" cell to No. Comments with links or bad words are held back (Approved = No) until Peter sets Yes. */
 const COMMENTS_SHEET = 'Website Comments';
+const BAD_WORDS_ = /\b(fuck|shit|bitch|asshole|cunt|dick|porn|sex|nude|casino|crypto|kos|ayre|ayr|sharmouta|charmouta|manyak|metnek|5ara)\b|كس|شرموط|منيك|عير|خرا/i;
 function commentsSheet_() {
   const ss = SpreadsheetApp.getActive();
   let sh = ss.getSheetByName(COMMENTS_SHEET);
@@ -474,26 +475,27 @@ function safeCell_(t) { t = String(t || '').replace(/[\u0000-\u0008\u000b\u000c\
 function commentAdd_(b) {
   if (String(b.hp || '') !== '') return { ok: true };                       // bot trap filled: pretend it worked
   const work = String(b.work || ''), name = safeCell_(b.name).slice(0, 40), text = safeCell_(b.text).slice(0, 400);
+  const held = /(https?:|www\.|\.(com|net|org|io|me|ly)\b|@\w{3,})/i.test(text) || BAD_WORDS_.test(text);
   const visitor = String(b.visitor || '').slice(0, 40);
-  if (!/^p\d{2,3}$/.test(work) || name.length < 1 || text.length < 2) return { ok: false, error: 'invalid' };
+  if (!/^p\d{2,3}$/.test(work) || text.length < 2) return { ok: false, error: 'invalid' };
   const cache = CacheService.getScriptCache();
   const vk = 'cv:' + visitor, vn = Number(cache.get(vk) || 0), gn = Number(cache.get('cg') || 0);
   if (vn >= 3 || gn >= 40) return { ok: false, error: 'too_many' };          // 3 per visitor / 40 overall per hour
   cache.put(vk, String(vn + 1), 3600); cache.put('cg', String(gn + 1), 3600);
   const lang = b.lang === 'ar' ? 'Arabic' : 'English';
-  commentsSheet_().appendRow([Utilities.formatDate(new Date(), 'Asia/Beirut', 'yyyy-MM-dd HH:mm'), work, name, text, 'No', lang, visitor]);
+  commentsSheet_().appendRow([Utilities.formatDate(new Date(), 'Asia/Beirut', 'yyyy-MM-dd HH:mm'), work, name, text, held ? 'No' : 'Yes', lang, visitor]);
   try {
     MailApp.sendEmail({
-      to: Session.getEffectiveUser().getEmail(), subject: 'New website comment from ' + name, name: 'VYLE website',
-      htmlBody: vyleEmail_('NEW COMMENT · ' + work.toUpperCase(), name + ' commented.', [
+      to: Session.getEffectiveUser().getEmail(), subject: held ? 'Website comment held for review' : 'New comment on vylelb.com', name: 'VYLE website',
+      htmlBody: vyleEmail_('NEW COMMENT · ' + work.toUpperCase(), held ? 'A comment is waiting for you.' : 'Someone commented.', [
         '"' + text.replace(/[<>&]/g, function (c) { return { '<': '&lt;', '>': '&gt;', '&': '&amp;' }[c]; }) + '"',
-        'To show it on vylelb.com, open the client tracker, go to the "Website Comments" tab and set <b>Approved</b> to <b>Yes</b>.'
+        held ? 'It has a link or a bad word, so it is hidden. To show it, set <b>Approved</b> to <b>Yes</b> in the "Website Comments" tab.' : 'It is live on vylelb.com. To hide it, set <b>Approved</b> to <b>No</b> in the "Website Comments" tab.'
       ], 'OPEN THE TRACKER', SpreadsheetApp.getActive().getUrl()),
-      body: name + ' commented on ' + work + ': "' + text + '". To publish it, set Approved to Yes in the Website Comments tab of the client tracker.'
+      body: 'New comment on ' + work + ': "' + text + '". ' + (held ? 'Held back (link or bad word): set Approved to Yes to show it.' : 'It is live. Set Approved to No in the Website Comments tab to hide it.')
     });
   } catch (e) {}
   cache.remove('comments');
-  return { ok: true };
+  return { ok: true, live: !held };
 }
 function comments_() {
   const cache = CacheService.getScriptCache(), hit = cache.get('comments');
@@ -502,7 +504,7 @@ function comments_() {
   if (sh) {
     const rows = sh.getDataRange().getValues();
     for (let r = 1; r < rows.length; r++) {
-      if (!/^y/i.test(String(rows[r][4]).trim())) continue;
+      if (/^n/i.test(String(rows[r][4]).trim())) continue;
       const w = String(rows[r][1]); if (!/^p\d{2,3}$/.test(w)) continue;
       (list[w] = list[w] || []).push({ n: String(rows[r][2]).replace(/^'/, ''), t: String(rows[r][3]).replace(/^'/, ''), d: rows[r][0] instanceof Date ? Utilities.formatDate(rows[r][0], 'Asia/Beirut', 'yyyy-MM-dd') : String(rows[r][0]).slice(0, 10) });
     }

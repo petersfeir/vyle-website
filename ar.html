@@ -735,7 +735,7 @@ function showLegal(k){const [h,t]=legal[k];show(`<h2 id="viewer-title">${h}</h2>
 // Change SPOTS when a package client signs. After the CUTOFF day the label talks about next month.
 const SPOTS=2,CUTOFF=20;
 const FEED_TXT={hintPhone:'اسحب للأعلى للمزيد ↑',hintDesk:'مرّر للمزيد ↓',like:'إعجاب',share:'مشاركة',copied:'تم نسخ الرابط',shareText:t=>t+'، من صنع VYLE'};
-const CMT_TXT={lang:'ar',comment:'تعليق',title:'التعليقات',empty:'لا تعليقات بعد. كن أول من يعلّق.',name:'اسمك',text:'أضف تعليقاً…',send:'إرسال',note:'تظهر التعليقات بعد موافقة VYLE عليها.',sent:'شكراً! سيظهر تعليقك بعد الموافقة عليه.',tooMany:'تعليقات كثيرة حالياً. حاول لاحقاً.',fail:'تعذّر الإرسال. تحقق من الإنترنت وحاول مجدداً.',close:'إغلاق التعليقات'};
+const CMT_TXT={lang:'ar',comment:'تعليق',title:'التعليقات',empty:'لا تعليقات بعد. كن أول من يعلّق.',who:'زائر',you:'أنت',text:'أضف تعليقاً…',send:'إرسال',sent:'تم نشر تعليقك',held:'شكراً! سيظهر تعليقك بعد مراجعة سريعة.',tooMany:'تعليقات كثيرة حالياً. حاول لاحقاً.',fail:'تعذّر الإرسال. تحقق من الإنترنت وحاول مجدداً.',close:'إغلاق التعليقات'};
 const SPOT_TXT={lang:'ar-LB-u-nu-latn',short:m=>'',parts:(n,m)=>n>0?[n,n===1?'مكان متاح':'أماكن متاحة','· '+m]:['','محجوز بالكامل','· انضم لقائمة '+m],open:(n,m)=>(n===1?'مكان واحد متاح':n===2?'مكانان متاحان':n+' أماكن متاحة')+' في '+m,full:m=>'محجوز بالكامل · انضم لقائمة '+m,note:(n,m)=>' '+(n===1?'تبقّى مكان واحد':n===2?'تبقّى مكانان':'تبقّت '+n+' أماكن')+' فقط في '+m+'.',wa:m=>'مرحباً VYLE، أريد حجز أحد الأماكن المتاحة لشهر '+m+'.',card:(n,m)=>(n===1?'مكان متاح':'أماكن متاحة')+' في '+m,cta:'احجز مكانك ←',ctaFull:'انضم للقائمة ←',pill:(n,m)=>n>0?'5 علامات تجارية تنمو معنا. '+n+' أماكن متاحة في '+m:'5 علامات تجارية تنمو معنا. محجوز بالكامل'};
 const SPOT_MONTH=(()=>{const now=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Beirut'}));const d=new Date(now.getFullYear(),now.getMonth()+(now.getDate()>CUTOFF?1:0),1);return d.toLocaleString(SPOT_TXT.lang,{month:'long'})})();
 document.querySelectorAll('[data-spots]').forEach(a=>{
@@ -880,21 +880,20 @@ const WORK=[
   function loadComments(){if(Date.now()-cmtAt<60000)return Promise.resolve();cmtAt=Date.now();return cmtCall({action:'comments'}).then(r=>{if(r&&r.ok)comments=r.comments||{}}).catch(()=>{})}
   function cmtUI(sl,id){const b=sl.querySelector('[data-act=comment] b');if(b){const n=(comments[id]||[]).length;b.textContent=n?n:CMT_TXT.comment}}
   const escH=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  function renderList(box,id){const c=comments[id]||[];box.innerHTML=c.length?c.map(x=>'<li><b dir="auto">'+escH(x.n)+'</b><span>'+escH(new Date(x.d+'T12:00:00').toLocaleDateString(CMT_TXT.lang==='ar'?'ar-LB-u-nu-latn':'en-GB',{day:'numeric',month:'short'}))+'</span><p dir="auto">'+escH(x.t)+'</p></li>').join(''):'<li class="fs-empty">'+CMT_TXT.empty+'</li>'}
+  function renderList(box,id){const c=comments[id]||[];box.innerHTML=c.length?c.map(x=>'<li><b dir="auto">'+escH(x.n||(x.me?CMT_TXT.you:CMT_TXT.who))+'</b><span>'+escH(new Date(x.d+'T12:00:00').toLocaleDateString(CMT_TXT.lang==='ar'?'ar-LB-u-nu-latn':'en-GB',{day:'numeric',month:'short'}))+'</span><p dir="auto">'+escH(x.t)+'</p></li>').join(''):'<li class="fs-empty">'+CMT_TXT.empty+'</li>'}
   function openSheet(sl,w){closeSheet();const d=document.createElement('div');d.className='feed-sheet';d.setAttribute('role','dialog');d.setAttribute('aria-label',CMT_TXT.title);
-    let nm='';try{nm=localStorage.getItem('vyle_cname')||''}catch(e){}
     d.innerHTML='<div class="fs-head"><b>'+CMT_TXT.title+'</b><button class="fs-x" type="button" aria-label="'+CMT_TXT.close+'">✕</button></div><ul class="fs-list"></ul>'
-      +'<form class="fs-form"><input name="n" maxlength="40" required autocomplete="name" placeholder="'+CMT_TXT.name+'" value="'+escH(nm)+'"><div class="fs-row"><textarea name="t" maxlength="400" rows="1" required placeholder="'+CMT_TXT.text+'"></textarea><button type="submit">'+CMT_TXT.send+'</button></div>'
-      +'<input class="fs-hp" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true"><p class="fs-note">'+CMT_TXT.note+'</p></form>';
+      +'<form class="fs-form"><div class="fs-row"><textarea name="t" maxlength="400" rows="1" required placeholder="'+CMT_TXT.text+'"></textarea><button type="submit">'+CMT_TXT.send+'</button></div>'
+      +'<input class="fs-hp" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true"></form>';
     sl.appendChild(d);renderList(d.querySelector('.fs-list'),w.id);requestAnimationFrame(()=>d.classList.add('open'));
     loadComments().then(()=>{renderList(d.querySelector('.fs-list'),w.id);cmtUI(sl,w.id)});
     d.querySelector('.fs-x').addEventListener('click',closeSheet);
     const ta=d.querySelector('textarea');ta.addEventListener('input',()=>{ta.style.height='auto';ta.style.height=Math.min(ta.scrollHeight,110)+'px'});
     d.querySelector('form').addEventListener('submit',async ev=>{ev.preventDefault();const f=ev.target,btn=f.querySelector('button[type=submit]');
-      const name=f.n.value.trim(),text=f.t.value.trim();if(!name||text.length<2)return;btn.disabled=true;
-      try{localStorage.setItem('vyle_cname',name)}catch(e){}
-      try{const r=await cmtCall({action:'comment',work:w.id,name,text,hp:f.hp.value,visitor,lang:CMT_TXT.lang});
-        if(r&&r.ok){f.t.value='';ta.style.height='';toast(sl,CMT_TXT.sent);if(typeof gtag==='function')gtag('event','portfolio_comment',{item:w.t});setTimeout(closeSheet,600)}
+      const text=f.t.value.trim();if(text.length<2)return;btn.disabled=true;
+      try{const r=await cmtCall({action:'comment',work:w.id,name:'',text,hp:f.hp.value,visitor,lang:CMT_TXT.lang});
+        if(r&&r.ok){f.t.value='';ta.style.height='';if(typeof gtag==='function')gtag('event','portfolio_comment',{item:w.t});
+          if(r.live!==false){(comments[w.id]=comments[w.id]||[]).push({n:'',t:text,d:new Date().toISOString().slice(0,10),me:1});renderList(d.querySelector('.fs-list'),w.id);cmtUI(sl,w.id);const L=d.querySelector('.fs-list');L.scrollTop=L.scrollHeight;toast(sl,CMT_TXT.sent)}else toast(sl,CMT_TXT.held)}
         else toast(sl,r&&r.error==='too_many'?CMT_TXT.tooMany:CMT_TXT.fail)}
       catch(err){toast(sl,CMT_TXT.fail)}
       btn.disabled=false})}
