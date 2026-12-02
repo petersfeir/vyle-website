@@ -1,0 +1,341 @@
+/**
+ * VYLE client portal: login codes and client data from vyle_client_tracker.
+ * Paste into: vyle_client_tracker → Extensions → Apps Script → Code.gs
+ * Deploy → New deployment → Web app → Execute as: Me · Who has access: Anyone
+ *
+ * Clients never get access to the sheet. They only receive their own row's
+ * safe fields (no Notes, no Business Type, no Contact).
+ */
+
+const SHEET_NAME = 'Clients';
+const CODE_MINUTES = 10;        // a login code works for 10 minutes
+const SESSION_HOURS = 6;        // a client stays signed in for 6 hours
+const MAX_CODES_PER_HOUR = 5;   // per email, to stop abuse
+const MAX_TRIES = 5;            // wrong code attempts before a new code is needed
+
+function doPost(e) {
+  let body = {};
+  try { body = JSON.parse(e.postData.contents || '{}'); } catch (err) {}
+  let out;
+  try {
+    if (body.action === 'requestCode') out = requestCode_(body.email);
+    else if (body.action === 'verify') out = verify_(body.email, body.code);
+    else if (body.action === 'data') out = data_(body.token);
+    else if (body.action === 'videos') out = videos_(body.token);
+    else out = { ok: false, error: 'unknown' };
+  } catch (err) {
+    out = { ok: false, error: 'server' };
+  }
+  return ContentService.createTextOutput(JSON.stringify(out)).setMimeType(ContentService.MimeType.JSON);
+}
+
+function doGet() {
+  return ContentService.createTextOutput(JSON.stringify({ ok: true, service: 'VYLE portal' }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+/* ---------- steps ---------- */
+
+function requestCode_(rawEmail) {
+  const email = clean_(rawEmail);
+  // Emails that are not in the sheet get a clear "not a client" answer (no email is sent).
+  const reply = { ok: true };
+  if (!email) return reply;
+  const cache = CacheService.getScriptCache();
+  const countKey = 'n:' + email;
+  const sent = Number(cache.get(countKey) || 0);
+  if (sent >= MAX_CODES_PER_HOUR) return { ok: false, error: 'too_many' };
+  const client = findClient_(email);
+  if (!client) return { ok: false, error: 'not_client' };
+  const code = String(Math.floor(100000 + Math.random() * 900000));
+  cache.put('c:' + email, JSON.stringify({ code: code, tries: 0 }), CODE_MINUTES * 60);
+  cache.put(countKey, String(sent + 1), 3600);
+  MailApp.sendEmail({
+    to: email,
+    subject: 'Your VYLE login code: ' + code,
+    name: 'VYLE',
+    htmlBody:
+      '<div style="font-family:Arial,Helvetica,sans-serif;background:#081d3c;color:#faf4eb;padding:36px 32px;max-width:560px">' +
+      '<img src="https://vylelb.com/assets/email-logo.png" width="72" height="35" alt="VYLE" style="display:block;border:0;margin:0 0 22px">' +
+      '<p style="font-size:12px;letter-spacing:3px;color:#a9bcd8;margin:0">VYLE CLIENT PORTAL</p>' +
+      '<p style="font-size:16px;margin:18px 0 8px">Your login code is</p>' +
+      '<p style="font-size:36px;font-weight:bold;letter-spacing:8px;margin:0">' + code + '</p>' +
+      '<p style="font-size:13px;color:#a9bcd8;margin:18px 0 0">It works for ' + CODE_MINUTES + ' minutes. ' +
+      'If you did not ask for it, you can ignore this email.</p></div>',
+    body: 'Your VYLE login code is ' + code + '. It works for ' + CODE_MINUTES + ' minutes.'
+  });
+  return reply;
+}
+
+function verify_(rawEmail, rawCode) {
+  const email = clean_(rawEmail);
+  const code = String(rawCode || '').replace(/\D/g, '');
+  const cache = CacheService.getScriptCache();
+  const saved = cache.get('c:' + email);
+  if (!email || !saved) return { ok: false, error: 'expired' };
+  const s = JSON.parse(saved);
+  if (s.code !== code) {
+    s.tries++;
+    if (s.tries >= MAX_TRIES) cache.remove('c:' + email);
+    else cache.put('c:' + email, JSON.stringify(s), CODE_MINUTES * 60);
+    return { ok: false, error: s.tries >= MAX_TRIES ? 'expired' : 'wrong' };
+  }
+  cache.remove('c:' + email);
+  const token = Utilities.getUuid() + Utilities.getUuid().replace(/-/g, '');
+  cache.put('t:' + token, email, SESSION_HOURS * 3600);
+  const client = findClient_(email);
+  return client ? { ok: true, token: token, client: client } : { ok: false, error: 'expired' };
+}
+
+function data_(token) {
+  if (!token) return { ok: false, error: 'signed_out' };
+  const email = CacheService.getScriptCache().get('t:' + token);
+  if (!email) return { ok: false, error: 'signed_out' };
+  const client = findClient_(email);
+  return client ? { ok: true, client: client } : { ok: false, error: 'signed_out' };
+}
+
+/* ---------- sheet ---------- */
+
+function findClient_(email) {
+  const sh = SpreadsheetApp.getActive().getSheetByName(SHEET_NAME);
+  const rows = sh.getDataRange().getValues();
+  const head = rows[0].map(function (h) { return String(h).trim().toLowerCase(); });
+  const col = function (name) { return head.indexOf(name.toLowerCase()); };
+  const iEmail = col('Client Email');
+  if (iEmail < 0) return null;
+  for (let r = 1; r < rows.length; r++) {
+    const row = rows[r];
+    if (clean_(row[iEmail]) !== email) continue;
+    const v = function (name) { const i = col(name); return i < 0 ? '' : row[i]; };
+    const renew = v('Renewal Date');
+    return {
+      // Only these fields ever leave the sheet.
+      name: String(v('Client Name')),
+      package: String(v('Package')),
+      price: fmtPrice_(v('Price ($)')),
+      deposit: String(v('Deposit Paid?')),
+      balance: String(v('Balance Paid?')),
+      status: String(v('Status')),
+      drive: /^https:\/\//.test(String(v('Drive Folder Link'))) ? String(v('Drive Folder Link')) : '',
+      included: Number(v('Videos Included / Month')) || 0,
+      delivered: Number(v('Videos Delivered (this month)')) || 0,
+      renewal: renew instanceof Date ? Utilities.formatDate(renew, 'Asia/Beirut', 'yyyy-MM-dd') : String(renew),
+      revisions: Number(v('Revisions Used')) || 0
+    };
+  }
+  return null;
+}
+
+function clean_(e) { return String(e || '').trim().toLowerCase(); }
+function fmtPrice_(p) { if (p === '' || p === null) return ''; return typeof p === 'number' ? '$' + p : String(p); }
+
+/* Run this once from the editor to approve permissions and check the sheet is read correctly. */
+function testSetup() {
+  const c = findClient_('client@example.com');
+  Logger.log(c ? 'OK: found ' + c.name : 'Example row not found: check the Client Email column');
+}
+
+/* ---------- Thank-you + Google review email (automatic) ---------- */
+/*
+ * Every hour, any client whose Status is "Delivered" or "Complete" and whose
+ * "Review Email" cell is empty gets one thank-you email with the Google review link.
+ * The cell is then set to "Sent yyyy-mm-dd", so nobody gets it twice.
+ * Put "Skip" in "Review Email" for anyone who should never get it (family, test rows).
+ * Run setupReviewEmails() ONCE from the editor to switch this on.
+ */
+const REVIEW_LINK = 'https://g.page/r/CadWk-wgDjI5EBI/review';
+
+function sendReviewEmails() {
+  // The hourly check runs all automatic client emails, in this order.
+  try { sendWelcomeEmails(); } catch (e) { Logger.log('welcome: ' + e); }
+  try { sendVideoReadyEmails(); } catch (e) { Logger.log('ready: ' + e); }
+  sendThankYouEmails_();
+}
+
+function sendThankYouEmails_() {
+  const ss = SpreadsheetApp.getActive();
+  const sh = ss.getSheetByName(SHEET_NAME);
+  const rows = sh.getDataRange().getValues();
+  const head = rows[0].map(function (h) { return String(h).trim().toLowerCase(); });
+  const c = function (n) { return head.indexOf(n.toLowerCase()); };
+  const iName = c('Client Name'), iStatus = c('Status'), iEmail = c('Client Email'), iReview = c('Review Email');
+  if (iReview < 0 || iEmail < 0) return;
+  const log = ss.getSheetByName('Email Log');
+  for (let r = 1; r < rows.length; r++) {
+    const row = rows[r];
+    const status = String(row[iStatus]).trim().toLowerCase();
+    const email = clean_(row[iEmail]);
+    if (String(row[iReview]).trim() !== '') continue;
+    if (status !== 'delivered' && status !== 'complete') continue;
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) continue;
+    const first = String(row[iName]).trim().split(' ')[0] || 'there';
+    const subject = 'Thank you from VYLE';
+    MailApp.sendEmail({
+      to: email,
+      subject: subject,
+      name: 'VYLE',
+      htmlBody:
+        '<div style="font-family:Arial,Helvetica,sans-serif;background:#081d3c;color:#faf4eb;padding:36px 32px;max-width:560px">' +
+        '<img src="https://vylelb.com/assets/email-logo.png" width="72" height="35" alt="VYLE" style="display:block;border:0;margin:0">' +
+        '<p style="font-size:26px;font-weight:bold;margin:18px 0 6px">Thank you, ' + first + '.</p>' +
+        '<p style="font-size:15px;line-height:1.6;margin:14px 0 0">It was a pleasure working with you. Your final files stay in your client portal at vylelb.com/portal whenever you need them.</p>' +
+        '<p style="font-size:15px;line-height:1.6;margin:14px 0 0">If you were happy with our work, a short Google review would mean a lot to us. It takes less than a minute and helps other brands find us.</p>' +
+        '<p style="margin:26px 0 0"><a href="' + REVIEW_LINK + '" style="display:inline-block;background:#faf4eb;color:#081d3c;text-decoration:none;font-weight:bold;font-size:13px;letter-spacing:2px;padding:15px 26px">LEAVE A REVIEW</a></p>' +
+        '<p style="font-size:15px;line-height:1.6;margin:22px 0 0">Whenever you need your next video, just reply here or message us on WhatsApp: +961 70 508 546.</p>' +
+        '<p style="font-size:13px;color:#a9bcd8;margin:26px 0 0">Peter, VYLE · <a href="https://vylelb.com" style="color:#a9bcd8">vylelb.com</a></p></div>',
+      body: 'Thank you, ' + first + '. It was a pleasure working with you. Your final files stay in your client portal at vylelb.com/portal. ' +
+        'If you were happy with our work, a short Google review would mean a lot to us: ' + REVIEW_LINK +
+        ' Whenever you need your next video, reply here or message us on WhatsApp: +961 70 508 546. Peter, VYLE'
+    });
+    const today = Utilities.formatDate(new Date(), 'Asia/Beirut', 'yyyy-MM-dd');
+    sh.getRange(r + 1, iReview + 1).setValue('Sent ' + today);
+    if (log) log.appendRow([today, 'Thank you + review', String(row[iName]), email, subject, '']);
+  }
+}
+
+/* Run ONCE: turns on the hourly check (and removes any older copy of it). */
+function setupReviewEmails() {
+  ScriptApp.getProjectTriggers().forEach(function (t) {
+    if (t.getHandlerFunction() === 'sendReviewEmails') ScriptApp.deleteTrigger(t);
+  });
+  ScriptApp.newTrigger('sendReviewEmails').timeBased().everyHours(1).create();
+  Logger.log('Review emails are on: checked every hour.');
+}
+
+
+/* ---------- Shared email design (same as every VYLE email) ---------- */
+function vyleEmail_(label, headline, paras, btnText, btnLink) {
+  let h = '<div style="font-family:Arial,Helvetica,sans-serif;background:#081d3c;color:#faf4eb;padding:36px 32px;max-width:560px">' +
+    '<img src="https://vylelb.com/assets/email-logo.png" width="72" height="35" alt="VYLE" style="display:block;border:0;margin:0 0 22px">' +
+    '<p style="font-size:12px;letter-spacing:3px;color:#a9bcd8;margin:0">' + label + '</p>' +
+    '<p style="font-size:26px;font-weight:bold;margin:18px 0 6px">' + headline + '</p>';
+  paras.forEach(function (p) { h += '<p style="font-size:15px;line-height:1.6;margin:14px 0 0">' + p + '</p>'; });
+  if (btnText) h += '<p style="margin:26px 0 0"><a href="' + btnLink + '" style="display:inline-block;background:#faf4eb;color:#081d3c;text-decoration:none;font-weight:bold;font-size:13px;letter-spacing:2px;padding:15px 26px">' + btnText + '</a></p>';
+  h += '<p style="font-size:13px;color:#a9bcd8;margin:26px 0 0">Peter, VYLE · Ideas into impact · <a href="https://vylelb.com" style="color:#a9bcd8">vylelb.com</a></p></div>';
+  return h;
+}
+function clientRows_() {
+  const sh = SpreadsheetApp.getActive().getSheetByName(SHEET_NAME);
+  const rows = sh.getDataRange().getValues();
+  const head = rows[0].map(function (h) { return String(h).trim().toLowerCase(); });
+  return { sh: sh, rows: rows, c: function (n) { return head.indexOf(n.toLowerCase()); } };
+}
+function logEmail_(type, name, email, subject) {
+  const log = SpreadsheetApp.getActive().getSheetByName('Email Log');
+  if (log) log.appendRow([Utilities.formatDate(new Date(), 'Asia/Beirut', 'yyyy-MM-dd'), type, name, email, subject, '']);
+}
+function validEmail_(e) { return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e); }
+
+/* ---------- Welcome email: once, when a new client row is added ---------- */
+/* Sent when "Welcome Email" is empty and Status is Deposit Paid, In Progress, Delivered or Complete. Put "Skip" to never send. */
+function sendWelcomeEmails() {
+  const t = clientRows_(), c = t.c;
+  const iName = c('Client Name'), iStatus = c('Status'), iEmail = c('Client Email'), iW = c('Welcome Email');
+  if (iW < 0 || iEmail < 0) return;
+  for (let r = 1; r < t.rows.length; r++) {
+    const row = t.rows[r];
+    if (String(row[iW]).trim() !== '') continue;
+    const status = String(row[iStatus]).trim().toLowerCase();
+    if (['deposit paid', 'in progress', 'delivered', 'complete'].indexOf(status) < 0) continue;
+    const email = clean_(row[iEmail]); if (!validEmail_(email)) continue;
+    const first = String(row[iName]).trim().split(' ')[0] || 'there';
+    const subject = 'Welcome to VYLE';
+    MailApp.sendEmail({
+      to: email, subject: subject, name: 'VYLE',
+      htmlBody: vyleEmail_('WELCOME TO VYLE', 'Welcome, ' + first + '.', [
+        'We are excited to start working with you. Everything about your project lives in your client portal: your videos, progress and files.',
+        '<b>How to log in:</b> go to vylelb.com/portal, enter ' + email + ', and type the 6-digit code we email you. No password needed.',
+        '<b>What happens next:</b> we plan your first content with you, you send us any raw footage you have (just reply here or send it on WhatsApp), and we deliver your videos straight to your portal.',
+        'Any question, any time: reply here or message us on WhatsApp at +961 70 508 546.'
+      ], 'OPEN MY PORTAL', 'https://vylelb.com/portal/'),
+      body: 'Welcome, ' + first + '. We are excited to start working with you. Your client portal: vylelb.com/portal. Log in with ' + email +
+        ' and the 6-digit code we email you. Next: we plan your first content together, you send any raw footage (reply here or WhatsApp), and we deliver your videos to your portal. Questions: +961 70 508 546. Peter, VYLE'
+    });
+    t.sh.getRange(r + 1, iW + 1).setValue('Sent ' + Utilities.formatDate(new Date(), 'Asia/Beirut', 'yyyy-MM-dd'));
+    logEmail_('Welcome', String(row[iName]), email, subject);
+  }
+}
+
+/* ---------- "Your video is ready": whenever Videos Delivered goes up ---------- */
+/* Compares "Videos Delivered (this month)" with "Videos Notified". If it went up, emails the client and updates
+   "Videos Notified". If it went down (new month reset), just updates it without emailing. */
+function sendVideoReadyEmails() {
+  const t = clientRows_(), c = t.c;
+  const iName = c('Client Name'), iEmail = c('Client Email'), iDel = c('Videos Delivered (this month)'), iN = c('Videos Notified'), iInc = c('Videos Included / Month');
+  if (iN < 0 || iDel < 0) return;
+  for (let r = 1; r < t.rows.length; r++) {
+    const row = t.rows[r];
+    const delivered = Number(row[iDel]) || 0;
+    const notifiedRaw = String(row[iN]).trim();
+    if (notifiedRaw === '') { t.sh.getRange(r + 1, iN + 1).setValue(delivered); continue; } // new row: start counting from now
+    const notified = Number(notifiedRaw) || 0;
+    if (delivered === notified) continue;
+    if (delivered < notified) { t.sh.getRange(r + 1, iN + 1).setValue(delivered); continue; }
+    const email = clean_(row[iEmail]);
+    if (validEmail_(email)) {
+      const n = delivered - notified, first = String(row[iName]).trim().split(' ')[0] || 'there';
+      const inc = Number(row[iInc]) || 0;
+      const subject = n > 1 ? n + ' new videos are ready' : 'Your new video is ready';
+      MailApp.sendEmail({
+        to: email, subject: subject, name: 'VYLE',
+        htmlBody: vyleEmail_('VYLE CLIENT PORTAL', (n > 1 ? n + ' new videos are' : 'Your new video is') + ' ready.', [
+          'Hi ' + first + ', ' + (n > 1 ? 'your new videos are' : 'your new video is') + ' now in your files.' + (inc > 1 ? ' That makes ' + delivered + ' of ' + inc + ' this month.' : ''),
+          'Log in with ' + email + ' and the 6-digit code we email you, then tap "Open my files".',
+          'Want any changes? Just reply here or message us on WhatsApp.'
+        ], 'OPEN MY PORTAL', 'https://vylelb.com/portal/'),
+        body: 'Hi ' + first + ', ' + (n > 1 ? 'your new videos are' : 'your new video is') + ' ready in your portal: vylelb.com/portal (log in with ' + email + '). Want changes? Reply here or WhatsApp +961 70 508 546. Peter, VYLE'
+      });
+      logEmail_('Video ready', String(row[iName]), email, subject);
+    }
+    t.sh.getRange(r + 1, iN + 1).setValue(delivered);
+  }
+}
+
+/* ============================================================
+   VYLE portal: "Your videos" add-on
+   Paste this whole block at the BOTTOM of Code.gs, then add ONE
+   line inside doPost (see step 2 in the instructions).
+   ============================================================ */
+
+// Lists the video files in the client's Final Delivery folder (newest first).
+function videos_(token) {
+  if (!token) return { ok: false, error: 'signed_out' };
+  const email = CacheService.getScriptCache().get('t:' + token);
+  if (!email) return { ok: false, error: 'signed_out' };
+  const client = findClient_(email);
+  if (!client) return { ok: false, error: 'signed_out' };
+
+  const m = String(client.drive || '').match(/folders\/([A-Za-z0-9_-]+)/);
+  if (!m) return { ok: true, videos: [] };
+
+  const out = [];
+  let files;
+  try { files = DriveApp.getFolderById(m[1]).getFiles(); }
+  catch (err) { return { ok: true, videos: [] }; }  // bad or missing folder link
+  while (files.hasNext()) {
+    const f = files.next();
+    if (String(f.getMimeType()).indexOf('video/') !== 0) continue;
+    // Lets the portal player show it. Only someone with the file's ID can find it.
+    try {
+      if (f.getSharingAccess() !== DriveApp.Access.ANYONE_WITH_LINK) {
+        f.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+      }
+    } catch (err) { /* keep going; client still sees it if signed in to Google */ }
+    out.push({
+      id: f.getId(),
+      name: f.getName().replace(/\.[^.]+$/, ''),
+      date: f.getDateCreated().toISOString()
+    });
+  }
+  out.sort(function (a, b) { return a.date < b.date ? 1 : -1; });
+  return { ok: true, videos: out };
+}
+
+// Run this ONCE from the editor (choose it in the function menu, press Run)
+// so Google asks you to allow Drive access. It lists Example Gym's videos.
+function testVideos() {
+  const token = Utilities.getUuid();
+  CacheService.getScriptCache().put('t:' + token, 'info.eventiperfectti@gmail.com', 600);
+  Logger.log(JSON.stringify(videos_(token), null, 2));
+}
