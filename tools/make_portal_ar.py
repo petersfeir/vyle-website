@@ -9,7 +9,6 @@ R = [
  ('family=Montserrat:wght@400;500;600;700;800&display=swap','family=Montserrat:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap'),
  ('aria-label="VYLE home"','aria-label="الصفحة الرئيسية لـ VYLE"'),
  ('<a class="logo" href="/"','<a class="logo" href="/ar"'),
- ('<a class="back" href="/">&larr; <span>Back to vylelb.com</span></a>','<a class="back" href="/ar"><span>العودة إلى vylelb.com</span> &rarr;</a>'),
  ('>Client portal<','>بوابة العملاء<'),
  ('<h1>Your work,<br>in one place.</h1>','<h1>كل أعمالك<br>في مكان واحد.</h1>'),
  ('Track your package, see how many videos you have left this month, and open your files.','تابع باقتك، واعرف كم فيديو تبقّى لك هذا الشهر، وافتح ملفاتك.'),
