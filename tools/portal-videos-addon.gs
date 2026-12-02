@@ -4,7 +4,7 @@
    line inside doPost (see step 2 in the instructions).
    ============================================================ */
 
-// Lists the video files in the client's Final Delivery folder (newest first).
+// Lists the videos and photos in the client's Final Delivery folder (newest first).
 function videos_(token) {
   if (!token) return { ok: false, error: 'signed_out' };
   const email = CacheService.getScriptCache().get('t:' + token);
@@ -21,7 +21,9 @@ function videos_(token) {
   catch (err) { return { ok: true, videos: [] }; }  // bad or missing folder link
   while (files.hasNext()) {
     const f = files.next();
-    if (String(f.getMimeType()).indexOf('video/') !== 0) continue;
+    const mime = String(f.getMimeType());
+    const type = mime.indexOf('video/') === 0 ? 'video' : mime.indexOf('image/') === 0 ? 'photo' : '';
+    if (!type) continue;
     // Lets the portal player show it. Only someone with the file's ID can find it.
     try {
       if (f.getSharingAccess() !== DriveApp.Access.ANYONE_WITH_LINK) {
@@ -30,6 +32,7 @@ function videos_(token) {
     } catch (err) { /* keep going; client still sees it if signed in to Google */ }
     out.push({
       id: f.getId(),
+      type: type,
       name: f.getName().replace(/\.[^.]+$/, ''),
       date: f.getDateCreated().toISOString()
     });
