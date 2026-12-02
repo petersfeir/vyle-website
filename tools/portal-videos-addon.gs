@@ -16,7 +16,9 @@ function videos_(token) {
   if (!m) return { ok: true, videos: [] };
 
   const out = [];
-  const files = DriveApp.getFolderById(m[1]).getFiles();
+  let files;
+  try { files = DriveApp.getFolderById(m[1]).getFiles(); }
+  catch (err) { return { ok: true, videos: [] }; }  // bad or missing folder link
   while (files.hasNext()) {
     const f = files.next();
     if (String(f.getMimeType()).indexOf('video/') !== 0) continue;
@@ -40,6 +42,6 @@ function videos_(token) {
 // so Google asks you to allow Drive access. It lists Example Gym's videos.
 function testVideos() {
   const token = Utilities.getUuid();
-  CacheService.getScriptCache().put('t:' + token, 'petersfeir2003@gmail.com', 600);
+  CacheService.getScriptCache().put('t:' + token, 'info.eventiperfectti@gmail.com', 600);
   Logger.log(JSON.stringify(videos_(token), null, 2));
 }
