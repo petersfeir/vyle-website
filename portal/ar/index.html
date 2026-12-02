@@ -278,7 +278,11 @@ const V_TXT={lang:'ar-LB-u-nu-latn',count:n=>n===1?'فيديو واحد':n===2?'
 let vlist=[],vi=0;
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const enc=encodeURIComponent,pad=n=>String(n).padStart(2,'0');
-const V_SRC=id=>'https://drive.usercontent.google.com/download?id='+enc(id)+'&export=download';
+// Google blocks other websites from streaming Drive files directly. With a Drive API key (limited to vylelb.com),
+// videos play in our own player like the portfolio; without one, Drive's player is used.
+const DRIVE_KEY='';
+const V_SRC=id=>'https://www.googleapis.com/drive/v3/files/'+enc(id)+'?alt=media&key='+DRIVE_KEY;
+const V_DL=id=>'https://drive.usercontent.google.com/download?id='+enc(id)+'&export=download';
 const V_THUMB=id=>'https://drive.google.com/thumbnail?id='+enc(id)+'&sz=w1000';
 const V_VIEW=id=>'https://drive.google.com/file/d/'+enc(id)+'/view';
 const V_DATE=v=>new Date(v.date).toLocaleDateString(V_TXT.lang,{day:'numeric',month:'long',year:'numeric'});
@@ -320,6 +324,7 @@ function factivate(i){if(i===factive||!fslides[i])return;factive=i;vi=i;const v=
   $('feed-up').disabled=i===0;$('feed-down').disabled=i===vlist.length-1;
   fslides.forEach(x=>x.classList.remove('paused'));
   fslides.forEach((x,j)=>{if(j!==i){const f=x.querySelector('iframe');if(f){f.remove();delete x.dataset.fb}}});
+  if(!DRIVE_KEY)fallback(sl);
   if(sl.dataset.fb){fv.pause();if(fv.parentNode)fv.remove();return}
   fv.poster=V_THUMB(v.id);fv.src=V_SRC(v.id);sl.insertBefore(fv,sl.firstChild);fsetSound();
   const p=fv.play();if(p)p.catch(err=>{if(err&&err.name==='NotSupportedError')return;fmuted=true;fsetSound();fv.play().catch(()=>sl.classList.add('paused'))})}
@@ -330,7 +335,7 @@ function openFeed(start){fopen=true;track.innerHTML='';factive=-1;
       +'<div class="feed-info"><p class="label">'+V_TXT.delivered+' '+V_DATE(v)+'</p><h3>'+esc(v.name)+'</h3><a class="btn" href="https://wa.me/96170508546?text='+enc(V_TXT.changeMsg(v.name))+'" target="_blank" rel="noopener">'+V_TXT.change+'</a></div>'
       +'<div class="feed-acts"><button class="feed-act" type="button" data-act="like" aria-pressed="false" aria-label="'+V_TXT.love+'"><span><svg viewBox="0 0 24 24" aria-hidden="true">'+HEART+'</svg></span><b>'+V_TXT.love+'</b></button>'
       +'<button class="feed-act" type="button" data-act="share" aria-label="'+V_TXT.share+'"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l7 7-7 7M21 12H10c-3.9 0-7 3.1-7 7"/></svg></span><b>'+V_TXT.share+'</b></button>'
-      +'<a class="feed-act" data-act="download" href="'+V_SRC(v.id)+'" target="_blank" rel="noopener" aria-label="'+V_TXT.download+'"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></span><b>'+V_TXT.download+'</b></a></div>'
+      +'<a class="feed-act" data-act="download" href="'+V_DL(v.id)+'" target="_blank" rel="noopener" aria-label="'+V_TXT.download+'"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></span><b>'+V_TXT.download+'</b></a></div>'
       +'<div class="feed-bar"><b></b></div>';
     track.appendChild(sl);loveUI(sl,v.id);return sl});
   let hinted=false;try{hinted=!!sessionStorage.getItem('vyle_preel_hint')}catch(e){}
