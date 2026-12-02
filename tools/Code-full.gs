@@ -350,12 +350,11 @@ function testVideos() {
    Old files are never emailed: the first look only remembers what is already there.
    Put "Skip" in the "Work Emails" column for anyone who should never get these emails.
    Run setupNewWorkEmails() ONCE from the editor to switch this on. */
-function sendNewWorkEmails(now) {
-  const instant = now === true;   // true when run from the VYLE menu: no waiting
+function sendNewWorkEmails() {
   const t = clientRows_(), c = t.c;
   const iName = c('Client Name'), iEmail = c('Client Email'), iDrive = c('Drive Folder Link'), iW = c('Work Emails');
   const props = PropertiesService.getScriptProperties();
-  const settle = instant ? Date.now() : Date.now() - 2 * 60 * 1000;
+  const settle = Date.now() - 2 * 60 * 1000;
   let sent = 0;
   for (let r = 1; r < t.rows.length; r++) {
     const row = t.rows[r];
@@ -410,14 +409,4 @@ function setupNewWorkEmails() {
   sendNewWorkEmails();
   ScriptApp.newTrigger('sendNewWorkEmails').timeBased().everyMinutes(5).create();
   Logger.log('New work emails are on: checked every 5 minutes.');
-}
-
-/* ---------- VYLE menu in the client tracker: send delivery emails right now ---------- */
-/* After uploading, open the client tracker and click VYLE > Notify clients now. */
-function onOpen() {
-  SpreadsheetApp.getUi().createMenu('VYLE').addItem('Notify clients now', 'notifyClientsNow').addToUi();
-}
-function notifyClientsNow() {
-  const n = sendNewWorkEmails(true);
-  SpreadsheetApp.getActive().toast(n ? 'Sent ' + n + ' delivery email' + (n > 1 ? 's' : '') + '.' : 'No new work to send. Everything is up to date.', 'VYLE', 6);
 }
