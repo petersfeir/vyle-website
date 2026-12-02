@@ -265,6 +265,28 @@ function logEmail_(type, name, email, subject) {
 function validEmail_(e) { return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e); }
 
 /* ---------- Welcome email: once, when a new client row is added ---------- */
+/* Welcome email: short, three steps, easy to scan. */
+function welcomeEmail_(first, email) {
+  const step = function (n, title, text) {
+    return '<tr><td style="padding:0 0 10px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#0c2952;border:1px solid #1f3d66"><tr>' +
+      '<td width="64" valign="top" style="padding:18px 0 18px 20px;font-size:26px;font-weight:bold;color:#a9bcd8;letter-spacing:1px">' + n + '</td>' +
+      '<td valign="top" style="padding:18px 20px 18px 8px"><p style="margin:0;font-size:16px;font-weight:bold;color:#faf4eb">' + title + '</p>' +
+      '<p style="margin:6px 0 0;font-size:14px;line-height:1.55;color:#d1e6ff">' + text + '</p></td></tr></table></td></tr>';
+  };
+  return '<div style="font-family:Arial,Helvetica,sans-serif;background:#081d3c;color:#faf4eb;padding:36px 28px;max-width:560px">' +
+    '<img src="https://vylelb.com/assets/email-logo.png" width="72" height="35" alt="VYLE" style="display:block;border:0;margin:0 0 26px">' +
+    '<p style="font-size:28px;font-weight:bold;line-height:1.2;margin:0">Welcome, ' + first + '.<br><span style="color:#a9bcd8">Let\'s make something great.</span></p>' +
+    '<p style="font-size:15px;line-height:1.6;margin:16px 0 22px;color:#d1e6ff">Your <b style="color:#faf4eb">client portal</b> is where all your work lives. Three steps, thirty seconds:</p>' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0">' +
+    step('01', 'Log in', 'vylelb.com/portal &rarr; your email &rarr; the 6-digit code we send you. No password.') +
+    step('02', 'Watch', 'Tap any video or photo to play it full screen. Swipe for the next one.') +
+    step('03', 'Save, share or change', 'Save it to your phone, share it, or tap <b>"Ask for a change"</b> and tell us what to tweak.') +
+    '</table>' +
+    '<p style="font-size:15px;line-height:1.6;margin:14px 0 0;color:#d1e6ff">New work lands? <b style="color:#faf4eb">You get an email.</b> That\'s it.</p>' +
+    '<p style="margin:26px 0 0"><a href="https://vylelb.com/portal/" style="display:inline-block;background:#faf4eb;color:#081d3c;text-decoration:none;font-weight:bold;font-size:13px;letter-spacing:2px;padding:15px 26px">OPEN MY PORTAL</a></p>' +
+    '<p style="font-size:13px;line-height:1.6;margin:24px 0 0;color:#a9bcd8">Got raw footage or a question? Reply here or WhatsApp <span style="white-space:nowrap">+961 70 508 546</span>.<br>Peter, VYLE &middot; <a href="https://vylelb.com" style="color:#a9bcd8">vylelb.com</a></p></div>';
+}
+
 /* Sent when "Welcome Email" is empty and Status is Deposit Paid, In Progress, Delivered or Complete. Put "Skip" to never send. */
 function sendWelcomeEmails() {
   const t = clientRows_(), c = t.c;
@@ -280,21 +302,13 @@ function sendWelcomeEmails() {
     const subject = 'Welcome to VYLE';
     MailApp.sendEmail({
       to: email, subject: subject, name: 'VYLE',
-      htmlBody: vyleEmail_('WELCOME TO VYLE', 'Welcome, ' + first + '.', [
-        'We are excited to start working with you. Everything about your project lives in one place: your <b>VYLE client portal</b>. Here is how it works.',
-        '<b>1. Log in (no password)</b><br>Go to <a href="https://vylelb.com/portal/" style="color:#faf4eb">vylelb.com/portal</a>, enter <b>' + email + '</b> and tap "Send my login code". We email you a 6-digit code: type it in and you are in. You can switch to Arabic with the عربي button.',
-        '<b>2. Your work</b><br>Every video and photo we finish appears in <b>"Your work"</b>. Tap one to watch it full screen and swipe to the next. Under each piece you can <b>Save</b> it to your phone, <b>Share</b> it, or tap <b>"Ask for a change"</b> to send us your notes on WhatsApp.',
-        '<b>3. Your package</b><br>At the top you can see your package, how many pieces we delivered this month, and your payments.',
-        '<b>4. You will always know</b><br>Every time we deliver something new, you get an email from us, so you never have to check.',
-        '<b>Tip:</b> on your phone, open the portal and choose "Add to Home Screen" to keep VYLE one tap away like an app.',
-        'What happens next: we plan your first content with you. Send us any raw footage you have by replying here or on WhatsApp at +961 70 508 546.'
-      ], 'OPEN MY PORTAL', 'https://vylelb.com/portal/'),
-      body: 'Welcome, ' + first + '. Everything about your project lives in your VYLE client portal.\n\n' +
-        '1. Log in (no password): go to vylelb.com/portal, enter ' + email + ' and tap "Send my login code", then type the 6-digit code we email you.\n' +
-        '2. Your work: every finished video and photo appears in "Your work". Tap to watch, then Save, Share or "Ask for a change".\n' +
-        '3. Your package: see your package, what we delivered this month and your payments.\n' +
-        '4. Every time we deliver something new, you get an email.\n\n' +
-        'Tip: add the portal to your phone\'s home screen. Raw footage or questions: reply here or WhatsApp +961 70 508 546. Peter, VYLE'
+      htmlBody: welcomeEmail_(first, email),
+      body: 'Welcome, ' + first + '! Your VYLE client portal is where all your work lives.\n\n' +
+        '01 Log in: vylelb.com/portal, enter ' + email + ', then the 6-digit code we email you. No password.\n' +
+        '02 Watch: tap any video or photo to play it full screen, swipe for the next.\n' +
+        '03 Save, share or ask for a change, right under each piece.\n\n' +
+        'New work lands? You get an email. That\'s it.\n' +
+        'Raw footage or questions: reply here or WhatsApp +961 70 508 546. Peter, VYLE'
     });
     t.sh.getRange(r + 1, iW + 1).setValue('Sent ' + Utilities.formatDate(new Date(), 'Asia/Beirut', 'yyyy-MM-dd'));
     logEmail_('Welcome', String(row[iName]), email, subject);
