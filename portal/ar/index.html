@@ -307,7 +307,7 @@ h1{line-height:1.25}
       <p class="up-total" id="up-total" hidden></p>
       <ul class="up-list" id="up-list"></ul>
     </section>
-    <section class="vids" id="d-vids" hidden>
+    <section class="vids" id="d-vids">
       <div class="vids-head"><h2 id="v-h">أعمالك</h2><span class="vids-meta"><span id="v-count"></span></span></div>
       <div id="v-list"></div>
       <p class="v-empty" id="v-empty" hidden>ستظهر فيديوهاتك وصورك هنا عندما تصبح جاهزة.</p>
@@ -417,10 +417,10 @@ const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorag
 let visitor=ls('vyle_vid');if(!visitor){visitor=(crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16)));ls('vyle_vid',visitor)}
 const loved=new Set(JSON.parse(ls('vyle_loved')||'[]'));
 let lastLoad=null;
-async function loadVideos(oneOff,drive){lastLoad={oneOff,drive,at:Date.now()};const t=store.get(),box=$('d-vids');if(!t){box.hidden=true;return}
-  let r;try{r=await call({action:'videos',token:t})}catch(e){box.hidden=true;return}
-  if(!r||!r.ok){box.hidden=true;return}            // older portal script: just hide this section
-  vlist=r.videos||[];box.hidden=false;
+async function loadVideos(oneOff,drive){lastLoad={oneOff,drive,at:Date.now()};const t=store.get(),box=$('d-vids');box.hidden=false;if(!t)return
+  let r;try{r=await call({action:'videos',token:t})}catch(e){r=null}
+  // Your work always stays on the page; if loading fails it just shows the empty message
+  vlist=(r&&r.ok&&r.videos)||[];
   const nv=vlist.filter(v=>!isPic(v)).length,np=vlist.length-nv;$('v-count').textContent=[nv?V_TXT.vids(nv):'',np?V_TXT.pics(np):''].filter(Boolean).join(' · ');
 
   $('v-empty').hidden=vlist.length>0;const list=$('v-list');list.innerHTML='';
@@ -612,7 +612,7 @@ const UP_TXT={wait:'بالانتظار',sending:'جارٍ الإرسال',sent:'
   $('signout').addEventListener('click',()=>{if(!busy){queue=[];list.innerHTML='';total.hidden=true}});
 })();
 $('signout').addEventListener('click',()=>{$('d-ref').hidden=true});
-$('signout').addEventListener('click',()=>{store.set(null);closeFeed(false);$('d-vids').hidden=true;email='';$('email').value='';$('code').value='';step('s-email')});
+$('signout').addEventListener('click',()=>{store.set(null);closeFeed(false);email='';$('email').value='';$('code').value='';step('s-email')});
 // Still signed in from earlier in this visit?
 (async()=>{const t=store.get();if(!t)return;try{const r=await call({action:'data',token:t});if(r.ok)showDash(r.client);else store.set(null)}catch(err){}})();
 </script>
