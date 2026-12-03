@@ -79,6 +79,9 @@ R = [
  ('<a href="/#about">About</a>','<a href="/ar#about">من نحن</a>'),
  ('<a href="/#contact">Contact</a>','<a href="/ar#contact">تواصل معنا</a>'),
  ('<a href="mailto:info.vyle.lb@gmail.com">Email</a>','<a href="mailto:info.vyle.lb@gmail.com">البريد الإلكتروني</a>'),
+ ('target="_blank" rel="noopener">WhatsApp</a>','target="_blank" rel="noopener">واتساب</a>'),
+ ('rel="noopener">Instagram</a>','rel="noopener">إنستغرام</a>'),
+ ('rel="noopener">TikTok</a>','rel="noopener">تيك توك</a>'),
  ('>Sign out<','>تسجيل الخروج<'),
  # JS strings
  ("toLocaleDateString('en-GB'","toLocaleDateString('ar-LB-u-nu-latn'"),
