@@ -383,14 +383,20 @@ dialog.watch .btn{width:100%}
 .shop-box .btn:hover{background:var(--mist)}
 @media(max-width:560px){.shop-box .btn{width:100%}}
 @media(prefers-reduced-motion:reduce){.shop-box.in::after,.soon i{animation:none}}
-.sticker{position:fixed;z-index:25;left:calc(env(safe-area-inset-left,0px) + 20px);bottom:calc(env(safe-area-inset-bottom,0px) + 20px);display:flex;align-items:center;gap:10px;padding:8px 18px 8px 8px;border:0;border-radius:40px;background:var(--cream);color:var(--navy);font:700 12px/1 'Montserrat',sans-serif;letter-spacing:.12em;text-transform:uppercase;box-shadow:0 10px 30px #081d3c66;cursor:pointer}
-.sticker b{display:inline-flex;align-items:center;height:32px;padding:0 10px;border-radius:30px;background:var(--navy);color:var(--cream);font-size:13px;font-weight:800;letter-spacing:.02em}
-.sticker{opacity:0;pointer-events:none;transform:translateY(24px) scale(.9);transition:transform .5s cubic-bezier(.34,1.56,.64,1),box-shadow .25s,opacity .3s}
+.sticker{position:fixed;z-index:25;left:calc(env(safe-area-inset-left,0px) + 20px);bottom:calc(env(safe-area-inset-bottom,0px) + 20px);display:flex;align-items:center;height:52px;min-width:52px;padding:0 14px;gap:0;border:1px solid #faf4eb59;border-radius:40px;background:#0c2952e6;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--cream);font:700 11px/1 'Montserrat',sans-serif;letter-spacing:.14em;text-transform:uppercase;box-shadow:0 10px 30px #081d3c80;cursor:pointer}
+.sticker svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.sticker b{position:absolute;top:-9px;right:-12px;display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:20px;background:var(--cream);color:var(--navy);font-size:10px;font-weight:800;letter-spacing:.02em;box-shadow:0 4px 12px #081d3c66}
+.sticker span{max-width:0;overflow:hidden;white-space:nowrap;transition:max-width .35s ease,margin .35s ease}
+.sticker::after{content:"";position:absolute;inset:-1px;border-radius:inherit;border:1px solid var(--cream);opacity:0;pointer-events:none}
+body.past-hero .sticker::after{animation:stick-ring 2.4s ease-out 1.6s 2}
+@keyframes stick-ring{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(1.45)}}
+.sticker{opacity:0;pointer-events:none;transform:translateY(24px) scale(.9);transition:transform .5s cubic-bezier(.34,1.56,.64,1),box-shadow .25s,opacity .3s,background .2s}
 body.past-hero .sticker{opacity:1;pointer-events:auto;transform:none}
-body.past-hero .sticker:hover{transform:translateY(-3px);box-shadow:0 14px 36px #081d3c80}
+@media(hover:hover){body.past-hero .sticker:hover{transform:translateY(-3px);box-shadow:0 14px 36px #081d3c80;background:var(--navy)}.sticker:hover span{max-width:140px;margin-inline-start:10px}}
 .nav.open~.sticker{opacity:0;pointer-events:none}
-@media(max-width:560px){.sticker{left:calc(env(safe-area-inset-left,0px) + 14px);bottom:calc(env(safe-area-inset-bottom,0px) + 20px);padding:6px 14px 6px 6px;gap:8px;font-size:11px;letter-spacing:.1em}.sticker b{height:34px;font-size:13px}}
-@media(prefers-reduced-motion:reduce){.sticker{transition:opacity .3s}}
+@media(max-width:560px){.sticker{left:calc(env(safe-area-inset-left,0px) + 14px);height:50px;min-width:50px;padding:0 13px}}
+:lang(ar) .sticker b{right:auto;left:-12px}
+@media(prefers-reduced-motion:reduce){.sticker{transition:opacity .3s}body.past-hero .sticker::after{animation:none}}
 .offer-pop .label{color:var(--mist)}
 .offer-pop h2{margin-top:10px;font-size:clamp(24px,5vw,30px);line-height:1.08;text-wrap:balance}
 .offer-pop h2 span{color:var(--mist)}
@@ -505,10 +511,6 @@ video:not([controls]){pointer-events:none}
 
 /* Refer & earn: button in the bottom band + see-through popup */
 .legal{align-items:center}
-.legal-refer{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px 0 6px;border:1px solid #faf4eb40;border-radius:30px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--cream);transition:background .2s,color .2s}
-.legal-refer b{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:20px;background:var(--cream);color:var(--navy);font-size:10px;letter-spacing:.04em}
-.legal-refer:hover{background:var(--cream);color:var(--navy)}
-.legal-refer:hover b{background:var(--navy);color:var(--cream)}
 dialog.glass{width:min(460px,92vw);padding:30px 28px;border:1px solid var(--dline);background:#081d3cb3;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 dialog.glass::backdrop{background:#081d3c4d;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
 .rf .label{color:var(--mist)}
@@ -531,6 +533,19 @@ dialog.glass::backdrop{background:#081d3c4d;-webkit-backdrop-filter:blur(3px);ba
 @keyframes stick-bounce{0%{transform:none}25%{transform:translateY(-12px) scale(1.06)}45%{transform:translateY(0) scale(.97)}65%{transform:translateY(-5px)}100%{transform:none}}
 body.past-hero .sticker.bounce{animation:stick-bounce .9s cubic-bezier(.3,1.4,.5,1) .55s 1 both}
 @media(prefers-reduced-motion:reduce){body.past-hero .sticker.bounce{animation:none}}
+.rf-form{display:grid;gap:10px;margin-top:20px;padding-top:18px;border-top:1px solid var(--dline)}
+.rf-form input{width:100%;height:48px;padding:0 14px;border:1px solid var(--dline);background:transparent;color:var(--cream);font:500 15px 'Montserrat',sans-serif;outline:none;border-radius:0}
+.rf-form input::placeholder{color:var(--mist)}
+.rf-form input:focus{border-color:var(--cream)}
+.rf-form .rf-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.rf-form .btn{margin-top:4px}
+.rf-form .btn:disabled{opacity:.6}
+.rf-err{font-size:12px;color:#ff9a8a}
+.rf-done{margin-top:20px;padding-top:18px;border-top:1px solid var(--dline)}
+.rf-link{display:flex;align-items:center;gap:10px;margin-top:10px;padding:6px 6px 6px 14px;border:1px solid var(--dline);min-width:0}
+.rf-link span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;font-weight:600;color:var(--cream)}
+.rf-link button{flex:none;border:1px solid var(--dline);background:transparent;color:var(--cream);padding:9px 14px;font:600 12px/1 'Montserrat',sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.rf-done .btn{width:100%;margin-top:10px}
 </style>
 <link rel="alternate" hreflang="en" href="https://vylelb.com/">
 <link rel="alternate" hreflang="ar" href="https://vylelb.com/ar">
@@ -726,13 +741,12 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden)kick
     </div>
     <div class="legal">
       <span>© 2026 VYLE</span>
-      <a class="legal-refer" href="#refer" data-where="footer band refer"><b>20%</b>Refer &amp; earn</a>
       <span><button type="button" data-legal="privacy">Privacy</button><button type="button" data-legal="terms">Terms</button></span>
     </div>
   </div></div>
 </footer>
 
-<button class="sticker" type="button" id="refer-sticker" aria-haspopup="dialog" aria-label="Refer and earn: 20% cash for every business you send us"><b>20%</b><span>Refer &amp; earn</span></button>
+<button class="sticker" type="button" id="refer-sticker" aria-haspopup="dialog" aria-label="Refer and earn: 20% cash for every business you send us"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-1.5-3-5-3.5-5.5-1.5S9 7 12 7zm0 0c1.5-3 5-3.5 5.5-1.5S15 7 12 7z"/></svg><b>20%</b><span>Refer &amp; earn</span></button>
 <a class="wa" data-where="floating button" href="https://wa.me/96170508546?text=Hi%20VYLE%2C%20I%20found%20you%20on%20your%20website%20and%20I%27d%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener" aria-label="Chat with VYLE on WhatsApp, +961 70 508 546"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg><span>WhatsApp</span></a>
 
 <div class="feed" id="feed" hidden role="dialog" aria-modal="true" aria-label="Portfolio reel">
@@ -1083,14 +1097,40 @@ addEventListener('wheel',function(e){var now=Date.now(),fresh=now-last>250;last=
 </script>
 <script>
 // Refer & earn: the round sticker, the top-bar/menu "Earn 20%" buttons and the Contact line all open this popup.
+const RF_TXT={name:'Your name',phone:'WhatsApp number',email:'Email (optional)',get:'Get my link',wait:'Creating your link…',yours:'Your link',copy:'Copy',copied:'Copied',share:'Share on WhatsApp',
+  shareMsg:u=>'Need content for your business? VYLE makes Reels, video ads and branding: '+u,saved:"Save it. When a business you sent starts with VYLE, we'll contact you on WhatsApp.",
+  err:{name:'Please enter your name.',phone:'Please enter a valid WhatsApp number.',email:'That email looks wrong.',busy:'Too many sign-ups right now. Try again in a bit.',server:'Something went wrong. Try again or message us on WhatsApp.'}};
+const RF_API='https://script.google.com/macros/s/AKfycbyk_JxWo6nYFIw7r-ZSscj059_dQyJ-UJMBYHVTG2p1eFVhZl4fQf4pcbjpXyuiFmhleg/exec';
+function rfLink(code){return 'https://vylelb.com'+(document.documentElement.lang==='ar'?'/ar':'/')+'?ref='+code}
+function rfDone(code){const box=document.querySelector('.rf');if(!box)return;const url=rfLink(code);
+  box.querySelector('.rf-form').hidden=true;const d=box.querySelector('.rf-done');d.hidden=false;
+  d.querySelector('.rf-url').textContent=url.replace(/^https?:\/\//,'');
+  d.querySelector('.rf-share').href='https://wa.me/?text='+encodeURIComponent(RF_TXT.shareMsg(url));
+  const c=d.querySelector('.rf-copy');c.onclick=async()=>{try{await navigator.clipboard.writeText(url);c.textContent=RF_TXT.copied;setTimeout(()=>c.textContent=RF_TXT.copy,1800)}catch(e){const r=document.createRange();r.selectNodeContents(d.querySelector('.rf-url'));getSelection().removeAllRanges();getSelection().addRange(r)}}}
 function showRefer(){show(`<div class="rf"><p class="label">Refer &amp; earn</p>
 <h2 id="viewer-title">Know a business that needs content?</h2>
 <p class="rf-sub">Send them our way. When they start with VYLE, you get rewarded.</p>
 <div class="rf-deals"><div><b>20%</b><span>In cash</span><small>If you're not a VYLE client</small></div><div><b>40%</b><span>Off your next package</span><small>If you're a VYLE client</small></div></div>
-<ol class="rf-steps"><li>Get your personal link</li><li>Send it to a business</li><li>They start a package, you get your reward</li></ol>
-<a class="btn" data-where="refer popup" href="https://wa.me/96170508546?text=Hi%20VYLE%2C%20I%27d%20like%20to%20join%20your%20referral%20program%20and%20get%20my%20link.%20I%20know%20a%20business%20that%20could%20use%20your%20content." target="_blank" rel="noopener">Get my link</a>
+<ol class="rf-steps"><li>Get your personal link below</li><li>Send it to a business</li><li>They start a package, you get your reward</li></ol>
+<form class="rf-form" novalidate><input name="name" autocomplete="name" required maxlength="60"><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20"><input name="email" type="email" autocomplete="email" maxlength="80"><input class="rf-hp" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn" type="submit">Get my link</button><p class="rf-err" role="alert" hidden></p></form>
+<div class="rf-done" hidden><p class="label">Your link</p><div class="rf-link"><span class="rf-url" dir="ltr"></span><button type="button" class="rf-copy">Copy</button></div><a class="btn rf-share" href="#" target="_blank" rel="noopener">Share on WhatsApp</a><p class="rf-fine rf-saved"></p></div>
 <p class="rf-fine">Once per business, after they pay. VYLE clients: your link is in your client portal.</p></div>`);
-  dlg.classList.add('glass');if(typeof gtag==='function')gtag('event','refer_open')}
+  dlg.classList.add('glass');
+  const f=dlg.querySelector('.rf-form');f.name.placeholder=RF_TXT.name;f.phone.placeholder=RF_TXT.phone;f.email.placeholder=RF_TXT.email;dlg.querySelector('.rf-saved').textContent=RF_TXT.saved;
+  dlg.querySelector('.rf-copy').textContent=RF_TXT.copy;dlg.querySelector('.rf-share').textContent=RF_TXT.share;
+  let mine='';try{mine=localStorage.getItem('vyle_my_ref')||''}catch(e){}
+  if(mine)rfDone(mine);
+  f.addEventListener('submit',async e=>{e.preventDefault();const er=f.querySelector('.rf-err'),b=f.querySelector('button');er.hidden=true;
+    const name=f.name.value.trim(),phone=f.phone.value.trim(),email=f.email.value.trim();
+    const bad=name.length<2?'name':phone.replace(/\D/g,'').length<7?'phone':(email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))?'email':'';
+    if(bad){er.textContent=RF_TXT.err[bad];er.hidden=false;return}
+    b.disabled=true;b.textContent=RF_TXT.wait;
+    try{const r=await(await fetch(RF_API,{method:'POST',body:JSON.stringify({action:'partnerJoin',name,phone,email,hp:f.hp.value})})).json();
+      if(r.ok){try{localStorage.setItem('vyle_my_ref',r.code)}catch(_){}rfDone(r.code);if(typeof gtag==='function')gtag('event','refer_signup')}
+      else{er.textContent=RF_TXT.err[r.error]||RF_TXT.err.server;er.hidden=false}}
+    catch(x){er.textContent=RF_TXT.err.server;er.hidden=false}
+    b.disabled=false;b.textContent=RF_TXT.get});
+  if(typeof gtag==='function')gtag('event','refer_open')}
 dlg.addEventListener('close',()=>dlg.classList.remove('glass'));
 document.getElementById('refer-sticker').addEventListener('click',showRefer);
 // Bounce once, the first time the sticker shows up (when the visitor starts scrolling).

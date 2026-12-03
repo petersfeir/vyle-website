@@ -26,6 +26,7 @@ function doPost(e) {
     else if (body.action === 'comments') out = comments_();
     else if (body.action === 'uploadStart') out = uploadStart_(body);
     else if (body.action === 'uploadDone') out = uploadDone_(body);
+    else if (body.action === 'partnerJoin') out = partnerJoin_(body);
     else out = { ok: false, error: 'unknown' };
   } catch (err) {
     out = { ok: false, error: 'server' };
@@ -769,4 +770,54 @@ function partnerCommission_(by, clientRow, c) {
     return 'Commission $' + amount + ' to ' + name + ' (partner) ' + Utilities.formatDate(new Date(), 'Asia/Beirut', 'yyyy-MM-dd');
   }
   return '';
+}
+
+
+/* ---------- Instant partner sign-up from the website's Refer & earn popup ---------- */
+/* Anyone can get a personal referral link on the spot: name + WhatsApp number (+ optional email).
+   They are added to the Partners tab, Peter gets an email, and the link is returned right away.
+   The same phone number always gets the same link back. */
+function partnerJoin_(b) {
+  if (String(b.hp || '')) return { ok: true, code: 'vyle' };                 // bot trap: pretend it worked
+  const name = String(b.name || '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 60);
+  const phone = String(b.phone || '').replace(/[^\d+]/g, '');
+  const email = clean_(b.email);
+  if (name.length < 2) return { ok: false, error: 'name' };
+  if (phone.replace(/\D/g, '').length < 7 || phone.replace(/\D/g, '').length > 15) return { ok: false, error: 'phone' };
+  if (email && !validEmail_(email)) return { ok: false, error: 'email' };
+  const cache = CacheService.getScriptCache();
+  const g = Number(cache.get('pj:all') || 0);
+  if (g >= 30) return { ok: false, error: 'busy' };
+  const lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    const ss = SpreadsheetApp.getActive();
+    const sh = ss.getSheetByName(PARTNERS_SHEET);
+    if (!sh) return { ok: false, error: 'server' };
+    const rows = sh.getRange(1, 1, Math.max(sh.getLastRow(), 1), 10).getValues();
+    const digits = phone.replace(/\D/g, '').slice(-8);
+    let last = 1;
+    for (let r = 1; r < rows.length; r++) {
+      if (String(rows[r][0]).trim()) last = r + 1;
+      if (digits && String(rows[r][1]).replace(/\D/g, '').slice(-8) === digits && String(rows[r][3]).trim())
+        return { ok: true, code: String(rows[r][3]).trim().toLowerCase(), existing: true };
+    }
+    const taken = partnerCodes_();
+    try { const t = clientRows_(); const ic = t.c('Referral Code'); if (ic >= 0) t.rows.slice(1).forEach(function (r) { taken.push(String(r[ic]).trim().toLowerCase()); }); } catch (e) {}
+    const base = refSlug_(name.split(' ')[0]) || 'partner';
+    let code = base, n = 2;
+    while (taken.indexOf(code) >= 0) code = base + n++;
+    const row = last + 1;
+    sh.getRange(row, 1, 1, 4).setValues([[safeCell_(name), "'" + phone, email, code]]);
+    sh.getRange(row, 10).setValue('Joined from the website ' + Utilities.formatDate(new Date(), 'Asia/Beirut', 'yyyy-MM-dd'));
+    cache.put('pj:all', String(g + 1), 3600);
+    const link = 'https://vylelb.com/?ref=' + code;
+    try {
+      MailApp.sendEmail({ to: Session.getEffectiveUser().getEmail(), name: 'VYLE website', subject: 'New referral partner: ' + name,
+        htmlBody: vyleEmail_('NEW PARTNER', name + ' joined Refer & earn.', ['WhatsApp: <b>' + phone + '</b>' + (email ? '<br>Email: ' + email : ''), 'Their link: <b>' + link.replace('https://', '') + '</b>', 'They are in the Partners tab. They earn 20% of the first package of each business that signs through their link.'], '', '') });
+      logEmail_('New partner', name, Session.getEffectiveUser().getEmail(), 'New referral partner: ' + name);
+      if (email) MailApp.sendEmail({ to: email, name: 'VYLE', subject: 'Your VYLE referral link',
+        htmlBody: vyleEmail_('REFER & EARN', 'Here is your link, ' + (name.split(' ')[0]) + '.', ['<b>' + link.replace('https://', '') + '</b>', 'Send it to any business that needs content. When they start a paid VYLE package, you get 20% of it in cash. Once per business, after they pay.'], 'VISIT VYLE', 'https://vylelb.com') });
+    } catch (e) { Logger.log('partner mail: ' + e); }
+    return { ok: true, code: code };
+  } finally { lock.releaseLock(); }
 }
