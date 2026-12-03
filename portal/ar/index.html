@@ -188,12 +188,15 @@ body.menu-on>:not(.film):not(.tint):not(.nav):not(script):not(#ptr){visibility:h
 .up-list i b{display:block;height:100%;width:0;background:var(--cream);transition:width .3s}
 .up-list li.ok i b{background:var(--ok)}
 
-/* Refer a business */
-.ref .up-sub b{color:var(--cream)}
-.ref-link{display:flex;align-items:center;gap:10px;margin-top:16px;padding:8px 8px 8px 16px;border:1px solid var(--dline);border-radius:12px;min-width:0}
-.ref-link span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;font-weight:600}
-.ref-link button{flex:none;border:1px solid #faf4eb40;background:transparent;color:var(--cream);border-radius:8px;padding:9px 14px;font:600 12px/1 'Montserrat',sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
-.ref-link button:hover{background:#faf4eb14}
+/* Refer a business: one light line under the action buttons */
+.ref{margin-top:26px;padding-top:20px;border-top:1px solid var(--dline)}
+.ref-line{font-size:13px;line-height:1.7;font-weight:600;color:var(--cream)}
+.ref-line .pct{display:inline-flex;align-items:center;vertical-align:1px;height:20px;padding:0 7px;margin-inline-end:8px;border-radius:20px;background:var(--cream);color:var(--navy);font-size:10px;font-weight:800;letter-spacing:.04em}
+.ref-stat{display:block;color:var(--mist);font-weight:500}
+.ref-acts{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-top:8px;font-size:12px;color:var(--mist)}
+.ref-url{min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ref-acts button,.ref-acts a{border:0;background:none;padding:0;font:600 11px/1.6 'Montserrat',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--cream);text-decoration:underline;text-underline-offset:4px;text-decoration-color:#faf4eb55;cursor:pointer}
+.ref-acts button:hover,.ref-acts a:hover{text-decoration-color:var(--cream)}
 </style>
 <style>
 body,button,input{font-family:'Montserrat','Tajawal',system-ui,sans-serif}
@@ -235,7 +238,7 @@ h1{line-height:1.25}
   <section id="s-email">
     <p class="label">بوابة العملاء</p>
     <h1>كل أعمالك<br>في مكان واحد.</h1>
-    <p class="lead">تابع باقتك، واعرف كم فيديو تبقّى لك هذا الشهر، وافتح ملفاتك.</p>
+    <p class="lead">تابع باقتك، وشاهد أعمالك الجاهزة، وأرسل لنا لقطاتك.</p>
     <form class="card" id="f-email">
       <label class="field"><span>بريدك الإلكتروني</span><input type="email" id="email" placeholder="you@yourbrand.com" dir="ltr" required autocomplete="email"></label>
       <button class="btn" type="submit">أرسل رمز الدخول</button>
@@ -299,15 +302,12 @@ h1{line-height:1.25}
       <p class="up-total" id="up-total" hidden></p>
       <ul class="up-list" id="up-list"></ul>
     </section>
-    <section class="up ref" id="d-ref" aria-labelledby="ref-h" hidden>
-      <div class="vids-head"><h2 id="ref-h">رشّح نشاطاً تجارياً</h2><span class="vids-meta"><span id="ref-stat"></span></span></div>
-      <p class="up-sub">شارك رابطك. عندما ينضم نشاط تجاري إلى VYLE من خلاله، تحصل على <b>خصم 40%</b> على الباقة التالية التي تختارها.</p>
-      <div class="ref-link"><span id="ref-url" dir="ltr"></span><button type="button" id="ref-copy">نسخ</button></div>
-      <a class="btn" id="ref-wa" href="#" target="_blank" rel="noopener">شارك عبر واتساب</a>
-    </section>
     <div class="actions">
-      <a class="btn" id="d-files" href="#" target="_blank" rel="noopener">افتح ملفاتي</a>
       <a class="btn ghost" href="https://wa.me/96170508546?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20VYLE%D8%8C%20%D8%A3%D8%B1%D8%A7%D8%B3%D9%84%D9%83%D9%85%20%D9%85%D9%86%20%D8%A8%D9%88%D8%A7%D8%A8%D8%A9%20%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%A1." target="_blank" rel="noopener">راسل VYLE</a>
+    </div>
+    <div class="ref" id="d-ref" hidden>
+      <p class="ref-line"><b class="pct">40%</b><span>رشّح نشاطاً تجارياً واحصل على خصم 40% على باقتك التالية.</span> <span class="ref-stat" id="ref-stat"></span></p>
+      <p class="ref-acts"><span class="ref-url" id="ref-url" dir="ltr"></span><button type="button" id="ref-copy">نسخ</button><a id="ref-wa" href="#" target="_blank" rel="noopener">شارك عبر واتساب</a></p>
     </div>
     <button class="signout" type="button" id="signout">تسجيل الخروج</button>
   </section>
@@ -368,7 +368,6 @@ function showDash(c){
   $('d-payrows').hidden=free;$('d-freerow').hidden=!free;$('d-pricerow').hidden=free;
   const pill=(el,yes)=>{el.textContent=yes?'مدفوع':'قيد الانتظار';el.className='pill '+(yes?'ok':'wait')};
   pill($('d-dep'),/^y/i.test(c.deposit));pill($('d-bal'),/^y/i.test(c.balance));$('d-price').textContent=c.price||'—';
-  const f=$('d-files');if(c.drive){f.href=c.drive;f.hidden=false}else f.hidden=true;
   $('d-bar').style.width='0';step('s-dash');loadVideos(oneOff,c.drive);
   requestAnimationFrame(()=>requestAnimationFrame(()=>$('d-bar').style.width=(c.included?Math.min(100,c.delivered/c.included*100):0)+'%'));
 }
@@ -400,8 +399,7 @@ async function loadVideos(oneOff,drive){lastLoad={oneOff,drive,at:Date.now()};co
   if(!r||!r.ok){box.hidden=true;return}            // older portal script: just hide this section
   vlist=r.videos||[];box.hidden=false;
   const nv=vlist.filter(v=>!isPic(v)).length,np=vlist.length-nv;$('v-count').textContent=[nv?V_TXT.vids(nv):'',np?V_TXT.pics(np):''].filter(Boolean).join(' · ');
-  // Videos are watched and saved right here, so the "Open my files" button only shows while there are none.
-  if(vlist.length)$('d-files').hidden=true;
+
   $('v-empty').hidden=vlist.length>0;const list=$('v-list');list.innerHTML='';
   const week=Date.now()-7*864e5,groups=[];
   vlist.forEach((v,i)=>{const d=new Date(v.date),k=oneOff?'all':d.getFullYear()+'-'+d.getMonth();let g=groups.find(x=>x.k===k);if(!g){g={k,d,items:[]};groups.push(g)}g.items.push(i)});
