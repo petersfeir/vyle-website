@@ -245,12 +245,11 @@ html.modal-open,html.modal-open body{overflow:hidden;overscroll-behavior:none}
   <section id="s-email">
     <p class="label">Client portal</p>
     <h1>Your work,<br>in one place.</h1>
-    <p class="lead">Track your package, watch your finished work and send us your footage.</p>
     <form class="card" id="f-email">
       <label class="field"><span>Your email</span><input type="email" id="email" placeholder="you@yourbrand.com" required autocomplete="email"></label>
       <button class="btn" type="submit">Send my login code</button>
       <p class="msg" id="m-email" role="alert"></p>
-      <p class="hint">Use the email you gave VYLE. Not a client yet? <a href="/packages" style="text-decoration:underline">See packages</a></p>
+      <p class="hint">Not a client yet? <a href="/packages" style="text-decoration:underline">See packages</a></p>
     </form>
   </section>
 
@@ -258,12 +257,12 @@ html.modal-open,html.modal-open body{overflow:hidden;overscroll-behavior:none}
   <section id="s-code" hidden>
     <p class="label">Check your inbox</p>
     <h1>Enter your<br>code.</h1>
-    <p class="lead">We sent a 6-digit code to <b id="sent-to" style="color:var(--cream)"></b>. It works for 10 minutes.</p>
+    <p class="lead">Sent to <b id="sent-to" style="color:var(--cream)"></b></p>
     <form class="card" id="f-code">
       <label class="field"><span>Login code</span><input class="code" id="code" inputmode="numeric" maxlength="6" placeholder="••••••" required autocomplete="one-time-code"></label>
       <button class="btn" type="submit">Open my portal</button>
       <p class="msg" id="m-code" role="alert"></p>
-      <p class="hint">Didn't get it? Check spam, or <button type="button" id="resend">send a new code</button>.</p>
+      <p class="hint">No code? <button type="button" id="resend">Send a new one</button></p>
     </form>
   </section>
 
