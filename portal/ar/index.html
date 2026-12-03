@@ -310,7 +310,7 @@ h1{line-height:1.25}
     <section class="vids" id="d-vids">
       <div class="vids-head"><h2 id="v-h">أعمالك</h2><span class="vids-meta"><span id="v-count"></span></span></div>
       <div id="v-list"></div>
-      <p class="v-empty" id="v-empty" hidden>ستظهر فيديوهاتك وصورك هنا عندما تصبح جاهزة.</p>
+      <p class="v-empty" id="v-empty">ستظهر فيديوهاتك وصورك هنا عندما تصبح جاهزة.</p>
     </section>
     <div class="actions">
       <a class="btn ghost" href="https://wa.me/96170508546?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20VYLE%D8%8C%20%D8%A3%D8%B1%D8%A7%D8%B3%D9%84%D9%83%D9%85%20%D9%85%D9%86%20%D8%A8%D9%88%D8%A7%D8%A8%D8%A9%20%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%A1." target="_blank" rel="noopener">راسل VYLE</a>
@@ -423,7 +423,7 @@ async function loadVideos(oneOff,drive){lastLoad={oneOff,drive,at:Date.now()};co
   vlist=(r&&r.ok&&r.videos)||[];
   const nv=vlist.filter(v=>!isPic(v)).length,np=vlist.length-nv;$('v-count').textContent=[nv?V_TXT.vids(nv):'',np?V_TXT.pics(np):''].filter(Boolean).join(' · ');
 
-  $('v-empty').hidden=vlist.length>0;const list=$('v-list');list.innerHTML='';
+  $('v-empty').hidden=false;const list=$('v-list');list.innerHTML='';
   const week=Date.now()-7*864e5,groups=[];
   vlist.forEach((v,i)=>{const d=new Date(v.date),k=oneOff?'all':d.getFullYear()+'-'+d.getMonth();let g=groups.find(x=>x.k===k);if(!g){g={k,d,items:[]};groups.push(g)}g.items.push(i)});
   groups.forEach(g=>{if(!oneOff||groups.length>1){const h=document.createElement('p');h.className='v-month';h.textContent=g.d.toLocaleDateString(V_TXT.lang,{month:'long',year:'numeric'});if(!oneOff)list.appendChild(h)}
