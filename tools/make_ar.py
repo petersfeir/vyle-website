@@ -39,18 +39,18 @@ parts = re.split(r'(<script.*?</script>|<style.*?</style>)', body, flags=re.S)
 parts = [p if p.startswith(('<script','<style')) else re.sub(r'>([^<]+)<', tx, p) for p in parts]
 body = ''.join(parts)
 
-for a,b in [('Know a business? Refer it, earn 20% in cash','تعرف نشاطاً تجارياً؟ رشّحه واربح <span dir="ltr">20%</span> نقداً'),
-            ('data-where="top bar refer">Earn <b>20%</b>','data-where="top bar refer">اربح <b>20%</b>'),
-            ('aria-label="Refer and earn: 20% cash for every business you send us"','aria-label="رشّح واربح: 20% نقداً عن كل نشاط تجاري ترسله إلينا"'),
+for a,b in [('aria-label="Refer and earn: 20% cash for every business you send us"','aria-label="رشّح واربح: 20% نقداً عن كل نشاط تجاري ترسله إلينا"'),
             ('REFER &amp; EARN • 20% IN CASH • ','رشّح واربح • 20% نقداً • '),
             ('20%<small>EARN</small>','20%<small>اربح</small>'),
-            ('<p class="label">Refer &amp; earn</p>','<p class="label">رشّح واربح</p>'),
-            ('Know a business that needs content? <span>Send them our way.</span>','تعرف نشاطاً تجارياً يحتاج إلى محتوى؟ <span>أرسله إلينا.</span>'),
-            ("<li><b>20%</b><span>In cash, if you're not a VYLE client</span></li><li><b>40% off</b><span>Your next package, if you're a client</span></li>","<li><b>20%</b><span>نقداً، إذا لم تكن عميلاً لدى VYLE</span></li><li><b>خصم <bdi dir=\"ltr\">40%</bdi></b><span>على باقتك التالية، إذا كنت عميلاً</span></li>"),
-            ('Get your own link and send it to them. When they start a paid package, you get your reward.','احصل على رابطك الخاص وأرسله لهم. عندما يبدأون باقة مدفوعة، تحصل على مكافأتك.'),
-            ('Once per business, after they pay. Clients find their link in the client portal.','مرة واحدة لكل نشاط، بعد دفعه. يجد العملاء رابطهم في بوابة العملاء.'),
+            ('data-where="footer band refer"><b>20%</b>Refer &amp; earn</a>','data-where="footer band refer"><b>20%</b>رشّح واربح</a>'),
+            ('<div class="rf"><p class="label">Refer &amp; earn</p>','<div class="rf"><p class="label">رشّح واربح</p>'),
+            ('<h2 id="viewer-title">Know a business that needs content?</h2>','<h2 id="viewer-title">تعرف نشاطاً تجارياً يحتاج إلى محتوى؟</h2>'),
+            ('Send them our way. When they start with VYLE, you get rewarded.','أرسله إلينا. عندما يبدأ مع VYLE، تحصل على مكافأتك.'),
+            ("<span>In cash</span><small>If you're not a VYLE client</small>","<span>نقداً</span><small>إذا لم تكن عميلاً لدى VYLE</small>"),
+            ("<span>Off your next package</span><small>If you're a VYLE client</small>","<span>خصم على باقتك التالية</span><small>إذا كنت عميلاً لدى VYLE</small>"),
+            ('<li>Get your personal link</li><li>Send it to a business</li><li>They start a package, you get your reward</li>','<li>احصل على رابطك الخاص</li><li>أرسله إلى نشاط تجاري</li><li>يبدأ باقة، فتحصل على مكافأتك</li>'),
             ('target="_blank" rel="noopener">Get my link</a>','target="_blank" rel="noopener">احصل على رابطي</a>'),
-            ('data-where="menu refer">Earn <b>20%</b>','data-where="menu refer">اربح <b>20%</b>'),
+            ('Once per business, after they pay. VYLE clients: your link is in your client portal.','مرة واحدة لكل نشاط، بعد دفعه. عملاء VYLE: رابطكم موجود في بوابة العملاء.'),
             ('Hi%20VYLE%2C%20I%27d%20like%20to%20join%20your%20referral%20program%20and%20get%20my%20link.%20I%20know%20a%20business%20that%20could%20use%20your%20content.','%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20VYLE%D8%8C%20%D8%A3%D9%88%D8%AF%D9%91%20%D8%A7%D9%84%D8%A7%D9%86%D8%B6%D9%85%D8%A7%D9%85%20%D8%A5%D9%84%D9%89%20%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC%20%D8%A7%D9%84%D8%A5%D8%AD%D8%A7%D9%84%D8%A9%20%D9%88%D8%A7%D9%84%D8%AD%D8%B5%D9%88%D9%84%20%D8%B9%D9%84%D9%89%20%D8%B1%D8%A7%D8%A8%D8%B7%D9%8A.%20%D8%A3%D8%B9%D8%B1%D9%81%20%D9%86%D8%B4%D8%A7%D8%B7%D8%A7%D9%8B%20%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A%D8%A7%D9%8B%20%D9%8A%D8%AD%D8%AA%D8%A7%D8%AC%20%D8%A5%D9%84%D9%89%20%D9%85%D8%AD%D8%AA%D9%88%D8%A7%D9%83%D9%85.'),
             (" Referral program: VYLE pays 20% of the first package of each business that starts a paid package through your link, once per business, after their payment; VYLE clients may choose 40% off their next package instead."," برنامج الإحالة: تدفع VYLE نسبة 20% من الباقة الأولى لكل نشاط تجاري يبدأ باقة مدفوعة عبر رابطك، مرة واحدة لكل نشاط وبعد دفعه؛ ويمكن لعملاء VYLE اختيار خصم 40% على باقتهم التالية بدلاً من ذلك.")]:
     assert a in body, a; body=body.replace(a,b)
