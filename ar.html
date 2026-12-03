@@ -537,7 +537,8 @@ body.past-hero .sticker.bounce{animation:stick-bounce .9s cubic-bezier(.3,1.4,.5
 .rf-form input{width:100%;height:48px;padding:0 14px;border:1px solid var(--dline);background:transparent;color:var(--cream);font:500 15px 'Montserrat',sans-serif;outline:none;border-radius:0}
 .rf-form input::placeholder{color:var(--mist)}
 .rf-form input:focus{border-color:var(--cream)}
-.rf-form .rf-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.rf-form .rf-hp{position:absolute;width:1px;height:1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);opacity:0;pointer-events:none}
+dialog.glass{overflow-x:hidden}
 .rf-form .btn{margin-top:4px}
 .rf-form .btn:disabled{opacity:.6}
 .rf-err{font-size:12px;color:#ff9a8a}
@@ -549,8 +550,12 @@ body.past-hero .sticker.bounce{animation:stick-bounce .9s cubic-bezier(.3,1.4,.5
 
 /* Top bar: English pills as compact as the Arabic ones */
 .bar-lang{width:52px;min-width:0;padding:0}
-.stat-pill{letter-spacing:.06em;gap:8px}
-@media(max-width:760px){.bar-lang{width:44px;min-width:0;padding:0}.stat-pill{letter-spacing:.04em;gap:6px;padding:0 12px}}
+.stat-pill{letter-spacing:.03em;gap:8px}
+@media(max-width:760px){.bar-lang{width:44px;min-width:0;padding:0}.stat-pill{letter-spacing:.01em;gap:6px;padding:0 10px}}
+/* Same pill size in English and Arabic */
+.stat-pill{justify-content:center;width:236px}
+@media(max-width:760px){.stat-pill{width:140px}}
+@media(max-width:400px){.stat-pill{width:136px}}
 /* Popups: the page behind stays still while one is open */
 html.modal-open,html.modal-open body{overflow:hidden;overscroll-behavior:none}
 dialog{overscroll-behavior:contain}
