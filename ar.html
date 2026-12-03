@@ -515,6 +515,17 @@ video:not([controls]){pointer-events:none}
 .refer .btn{flex:0 0 auto;background:var(--cream);color:var(--navy);border-color:var(--cream);padding-inline:28px}
 .refer .btn:hover{background:var(--mist)}
 @media(max-width:560px){.refer .btn{width:100%}}
+
+/* Landing + menu link to the Refer & earn panel */
+.hero-refer{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:10px 16px;border:1px solid #faf4eb4d;border-radius:30px;color:var(--cream);background:#081d3c59;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:background .2s,color .2s,border-color .2s}
+.hero-refer b{font-weight:800;color:var(--cream)}
+.hero-refer i{font-style:normal;transition:transform .2s}
+.hero-refer:hover{background:var(--cream);color:var(--navy);border-color:var(--cream)}
+.hero-refer:hover b{color:var(--navy)}
+.hero-refer:hover i{transform:translateX(3px)}
+:lang(ar) .hero-refer:hover i{transform:translateX(-3px)}
+.refer{transition:box-shadow .6s,border-color .6s}
+.refer.glow{border-color:var(--cream);box-shadow:0 0 0 1px var(--cream),0 0 48px #bfdcff55}
 </style>
 <link rel="alternate" hreflang="en" href="https://vylelb.com/">
 <link rel="alternate" hreflang="ar" href="https://vylelb.com/ar">
@@ -569,6 +580,7 @@ h1,h2,h3{line-height:1.25}
     <li><a href="#shop">المتجر</a></li>
     <li><a href="#about">من نحن</a></li>
     <li><a href="#contact">تواصل معنا</a></li>
+    <li><a href="#refer">رشّح واربح <span>20%</span></a></li>
     <li class="li-login"><a class="nav-login label" href="/portal/ar/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2h1v7h-9V7zm1.5 0h4V5a2 2 0 0 0-4 0z"/></svg>دخول العملاء <span aria-hidden="true">&rarr;</span></a></li>
   </ol>
   <div class="nav-foot label">
@@ -601,6 +613,7 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden)kick
     <div data-from="left">
       <h1>من الفكرة<br>إلى الأثر.</h1>
       <p class="sub label">هوية بصرية · مونتاج فيديو · إبداع بالذكاء الاصطناعي</p>
+      <a class="hero-refer label" href="#refer" data-where="hero refer">رشّح نشاطاً تجارياً · <b>اربح 20%</b> <i aria-hidden="true">&larr;</i></a>
     </div>
   </div></div>
 </section>
@@ -1073,6 +1086,16 @@ addEventListener('wheel',function(e){var now=Date.now(),fresh=now-last>250;last=
   if(fresh){armed=true;acc=0}if(!armed||e.deltaY>=0){if(e.deltaY>0){armed=false;acc=0;reset()}return}
   acc+=-e.deltaY*(e.deltaMode===1?40:1);var p=Math.min(1,acc/400);el.style.opacity=p;el.style.transform='translateY('+(-60+p*72)+'px) rotate('+(p*270)+'deg)';
   clearTimeout(rt);if(acc>=400){armed=false;go();return}rt=setTimeout(function(){acc=0;reset()},500)},{passive:true});
+})();
+</script>
+<script>
+// Hero link + menu item: glide to the Refer & earn panel and make it glow for a moment.
+(function(){const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(smooth){const el=document.getElementById('refer');if(!el)return;el.scrollIntoView({behavior:smooth&&!reduce?'smooth':'auto',block:'center'});
+    el.classList.remove('glow');setTimeout(()=>{el.classList.add('glow');setTimeout(()=>el.classList.remove('glow'),2200)},smooth?700:200)}
+  document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href="#refer"]');if(!a)return;e.preventDefault();show(true);
+    if(typeof gtag==='function')gtag('event','refer_open',{where:a.dataset.where||'menu'})});
+  if(location.hash==='#refer'){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}addEventListener('load',()=>setTimeout(()=>show(false),300),{once:true})}
 })();
 </script>
 </body>
