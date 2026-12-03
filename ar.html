@@ -383,18 +383,14 @@ dialog.watch .btn{width:100%}
 .shop-box .btn:hover{background:var(--mist)}
 @media(max-width:560px){.shop-box .btn{width:100%}}
 @media(prefers-reduced-motion:reduce){.shop-box.in::after,.soon i{animation:none}}
-.sticker{position:fixed;z-index:25;left:calc(env(safe-area-inset-left,0px) + 20px);bottom:calc(env(safe-area-inset-bottom,0px) + 16px);width:104px;height:104px;padding:0;border:0;border-radius:50%;background:var(--cream);color:var(--navy);box-shadow:0 10px 30px #081d3c66;cursor:pointer;transform:rotate(-10deg);transition:transform .3s,box-shadow .3s,opacity .3s}
-.sticker{opacity:0;pointer-events:none;transform:rotate(-30deg) scale(.4);transition:transform .55s cubic-bezier(.34,1.56,.64,1),box-shadow .3s,opacity .3s}
-body.past-hero .sticker{opacity:1;pointer-events:auto;transform:rotate(-10deg)}
-body.past-hero .sticker:hover{transform:rotate(0) scale(1.06);box-shadow:0 14px 36px #081d3c80}
-.sticker svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 18s linear infinite}
-.sticker text{font-size:9.2px;font-weight:700;letter-spacing:.08em;fill:currentColor}
-.sticker b{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;font-size:24px;font-weight:800;letter-spacing:-.04em;line-height:.9}
-.sticker b small{margin-top:3px;font-size:10px;letter-spacing:.2em}
-@keyframes spin{to{transform:rotate(360deg)}}
+.sticker{position:fixed;z-index:25;left:calc(env(safe-area-inset-left,0px) + 20px);bottom:calc(env(safe-area-inset-bottom,0px) + 20px);display:flex;align-items:center;gap:10px;padding:8px 18px 8px 8px;border:0;border-radius:40px;background:var(--cream);color:var(--navy);font:700 12px/1 'Montserrat',sans-serif;letter-spacing:.12em;text-transform:uppercase;box-shadow:0 10px 30px #081d3c66;cursor:pointer}
+.sticker b{display:inline-flex;align-items:center;height:32px;padding:0 10px;border-radius:30px;background:var(--navy);color:var(--cream);font-size:13px;font-weight:800;letter-spacing:.02em}
+.sticker{opacity:0;pointer-events:none;transform:translateY(24px) scale(.9);transition:transform .5s cubic-bezier(.34,1.56,.64,1),box-shadow .25s,opacity .3s}
+body.past-hero .sticker{opacity:1;pointer-events:auto;transform:none}
+body.past-hero .sticker:hover{transform:translateY(-3px);box-shadow:0 14px 36px #081d3c80}
 .nav.open~.sticker{opacity:0;pointer-events:none}
-@media(max-width:560px){.sticker{left:calc(env(safe-area-inset-left,0px) + 14px);bottom:calc(env(safe-area-inset-bottom,0px) + 14px);width:88px;height:88px}.sticker text{font-size:9.4px}.sticker b{font-size:21px}.sticker b small{font-size:9px}}
-@media(prefers-reduced-motion:reduce){.sticker svg{animation:none}.sticker{transition:opacity .3s}}
+@media(max-width:560px){.sticker{left:calc(env(safe-area-inset-left,0px) + 14px);bottom:calc(env(safe-area-inset-bottom,0px) + 20px);padding:6px 14px 6px 6px;gap:8px;font-size:11px;letter-spacing:.1em}.sticker b{height:34px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){.sticker{transition:opacity .3s}}
 .offer-pop .label{color:var(--mist)}
 .offer-pop h2{margin-top:10px;font-size:clamp(24px,5vw,30px);line-height:1.08;text-wrap:balance}
 .offer-pop h2 span{color:var(--mist)}
@@ -513,27 +509,26 @@ video:not([controls]){pointer-events:none}
 .legal-refer b{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:20px;background:var(--cream);color:var(--navy);font-size:10px;letter-spacing:.04em}
 .legal-refer:hover{background:var(--cream);color:var(--navy)}
 .legal-refer:hover b{background:var(--navy);color:var(--cream)}
-dialog.glass{width:min(460px,92vw);padding:26px;border-radius:22px;border:1px solid #faf4eb38;background:#0c29528c;-webkit-backdrop-filter:blur(24px) saturate(1.3);backdrop-filter:blur(24px) saturate(1.3);box-shadow:0 30px 80px #0006}
+dialog.glass{width:min(460px,92vw);padding:30px 28px;border:1px solid var(--dline);background:#081d3cb3;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 dialog.glass::backdrop{background:#081d3c4d;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
-dialog.glass .x{border-radius:50%}
 .rf .label{color:var(--mist)}
 .rf h2{margin-top:10px;font-size:clamp(22px,5vw,28px);line-height:1.12;text-wrap:balance;padding-inline-end:36px}
 .rf-sub{margin-top:8px}
 .rf-deals{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
-.rf-deals div{padding:16px;border-radius:14px;background:#faf4eb12;border:1px solid #faf4eb24}
+.rf-deals div{padding:16px;border:1px solid var(--dline)}
 .rf-deals b{display:block;font-size:32px;font-weight:800;letter-spacing:-.04em;line-height:1}
 .rf-deals span{display:block;margin-top:8px;font-size:13px;font-weight:700;color:var(--cream)}
 .rf-deals small{display:block;margin-top:2px;font-size:11.5px;line-height:1.4;color:var(--mist)}
-.rf-steps{list-style:none;counter-reset:s;margin:18px 0 0;padding:0;display:grid;gap:10px}
-.rf-steps li{counter-increment:s;display:flex;align-items:center;gap:12px;font-size:14px;color:var(--cream)}
-.rf-steps li::before{content:counter(s);flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1px solid #faf4eb55;font-size:12px;font-weight:700}
+.rf-steps{list-style:none;margin:18px 0 0;padding:18px 0 0;border-top:1px solid var(--dline);display:grid;gap:10px;font-size:14px;color:var(--cream)}
+.rf-steps li{display:flex;gap:12px}
+.rf-steps li::before{content:"";flex:none;width:6px;height:6px;margin-top:9px;background:currentColor;opacity:.6}
 .rf .btn{width:100%;margin-top:20px}
 .rf-fine{margin-top:12px;font-size:11.5px;text-align:center}
 /* Phone: tighter spacing between sections */
 @media(max-width:560px){.sec{padding-block:44px}.sec.shop{padding-block:36px}.head{margin-bottom:24px}footer{padding-top:48px}.cta{padding-bottom:36px}.foot-band{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 88px)}}
 
 /* Refer sticker: one little bounce the first time it appears */
-@keyframes stick-bounce{0%{transform:rotate(-10deg) scale(1)}25%{transform:rotate(-2deg) scale(1.18)}45%{transform:rotate(-14deg) scale(.94)}65%{transform:rotate(-7deg) scale(1.06)}100%{transform:rotate(-10deg) scale(1)}}
+@keyframes stick-bounce{0%{transform:none}25%{transform:translateY(-12px) scale(1.06)}45%{transform:translateY(0) scale(.97)}65%{transform:translateY(-5px)}100%{transform:none}}
 body.past-hero .sticker.bounce{animation:stick-bounce .9s cubic-bezier(.3,1.4,.5,1) .55s 1 both}
 @media(prefers-reduced-motion:reduce){body.past-hero .sticker.bounce{animation:none}}
 </style>
@@ -745,7 +740,7 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden)kick
   </div></div>
 </footer>
 
-<button class="sticker" type="button" id="refer-sticker" aria-haspopup="dialog" aria-label="رشّح واربح: 20% نقداً عن كل نشاط تجاري ترسله إلينا"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><path id="ring" d="M50 50m-38 0a38 38 0 1 1 76 0a38 38 0 1 1-76 0"/></defs><text><textPath href="#ring" textLength="236" lengthAdjust="spacingAndGlyphs">رشّح واربح • 20% نقداً • </textPath></text></svg><b aria-hidden="true">20%<small>اربح</small></b></button>
+<button class="sticker" type="button" id="refer-sticker" aria-haspopup="dialog" aria-label="رشّح واربح: 20% نقداً عن كل نشاط تجاري ترسله إلينا"><b>20%</b><span>رشّح واربح</span></button>
 <a class="wa" data-where="floating button" href="https://wa.me/96170508546?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20VYLE%D8%8C%20%D9%88%D8%AC%D8%AF%D8%AA%D9%83%D9%85%20%D8%B9%D8%A8%D8%B1%20%D9%85%D9%88%D9%82%D8%B9%D9%83%D9%85%20%D9%88%D8%A3%D9%88%D8%AF%D9%91%20%D8%A7%D9%84%D8%AA%D8%AD%D8%AF%D8%AB%20%D8%B9%D9%86%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9." target="_blank" rel="noopener" aria-label="تحدّث مع VYLE على واتساب، ‎+961 70 508 546"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg><span>واتساب</span></a>
 
 <div class="feed" id="feed" hidden role="dialog" aria-modal="true" aria-label="أعمالنا بوضع الريلز">
