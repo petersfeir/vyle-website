@@ -166,6 +166,27 @@ body.menu-on>:not(.film):not(.tint):not(.nav):not(script):not(#ptr){visibility:h
 .nav ol a:hover{color:var(--mist)}
 .nav-foot{display:flex;flex-wrap:wrap;gap:10px 28px;font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--mist)}
 .nav-foot a:hover{color:var(--cream)}
+
+/* Send footage (client uploads straight to their Raw Footages folder) */
+.up{margin-top:34px}
+.up-sub{margin-top:8px;font-size:14px;color:var(--mist);max-width:34em}
+.up-pick{position:relative;overflow:hidden}
+.up-pick input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}
+.up-pick:focus-within{outline:2px solid var(--mist);outline-offset:3px}
+.up-pick.busy{opacity:.55;pointer-events:none}
+.up-tip{margin-top:10px;font-size:12px;color:var(--mist)}
+.up-tip b{color:var(--cream);font-weight:600}
+.up-total{margin-top:16px;font-size:13px;font-weight:600}
+.up-list{list-style:none;margin-top:10px;display:grid;gap:8px}
+.up-list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:12px 14px;border:1px solid var(--dline);border-radius:12px;font-size:13px}
+.up-list .up-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.up-list .up-st{font-size:12px;font-weight:600;color:var(--mist);white-space:nowrap}
+.up-list li.ok .up-st{color:var(--ok)}
+.up-list li.err .up-st{color:#ff9a8a}
+.up-list li.err{cursor:pointer}
+.up-list i{grid-column:1/-1;display:block;height:4px;border-radius:4px;background:#faf4eb1f;overflow:hidden}
+.up-list i b{display:block;height:100%;width:0;background:var(--cream);transition:width .3s}
+.up-list li.ok i b{background:var(--ok)}
 </style>
 </head>
 <body>
@@ -257,6 +278,14 @@ body.menu-on>:not(.film):not(.tint):not(.nav):not(script):not(#ptr){visibility:h
       <div class="vids-head"><h2 id="v-h">Your work</h2><span class="vids-meta"><span id="v-count"></span></span></div>
       <div id="v-list"></div>
       <p class="v-empty" id="v-empty" hidden>Your videos and photos will appear here when they're ready.</p>
+    </section>
+    <section class="up" id="d-up" aria-labelledby="up-h">
+      <div class="vids-head"><h2 id="up-h">Send footage</h2></div>
+      <p class="up-sub">Send us your raw videos and photos. They reach us in full original quality.</p>
+      <label class="btn up-pick"><input type="file" id="up-in" multiple accept="video/*,image/*"><span>Choose files</span></label>
+      <p class="up-tip">iPhone: if it asks, pick <b>Actual Size</b> so nothing gets shrunk. Keep this page open until every file says Sent.</p>
+      <p class="up-total" id="up-total" hidden></p>
+      <ul class="up-list" id="up-list"></ul>
     </section>
     <div class="actions">
       <a class="btn" id="d-files" href="#" target="_blank" rel="noopener">Open my files</a>
@@ -472,6 +501,59 @@ $('f-code').addEventListener('submit',async e=>{e.preventDefault();const b=e.sub
   busy(b,false,'Open my portal')});
 $('resend').addEventListener('click',async()=>{$('m-code').textContent='Sending a new code…';
   try{const r=await call({action:'requestCode',email});$('m-code').textContent=r.ok?'A new code is on its way.':'Too many codes requested. Try again in an hour.'}catch(err){$('m-code').textContent='Could not connect.'}});
+// Send footage: each file goes straight from the device into the client's Raw Footages
+// folder on Google Drive (resumable upload in 8 MB pieces, original quality).
+const UP_TXT={wait:'Waiting',sending:'Sending',sent:'Sent',fail:'Failed · tap to retry',signedOut:'Session ended · sign in again',noFolder:'Upload is not set up yet · message VYLE',
+  total:(d,n)=>d+' of '+n+' sent',allDone:n=>(n===1?'Your file is':'All '+n+' files are')+' with VYLE. Thank you!',leave:'Files are still sending. Leave anyway?'};
+(function(){
+  const inp=$('up-in'),list=$('up-list'),total=$('up-total'),pick=inp.closest('.up-pick');
+  const CHUNK=8*1024*1024;let queue=[],busy=false,sentCount=0,lock=null;
+  const fmt=b=>b>=1073741824?(b/1073741824).toFixed(1)+' GB':b>=1048576?Math.round(b/1048576)+' MB':Math.max(1,Math.round(b/1024))+' KB';
+  function put(url,blob,range){return new Promise((res,rej)=>{const x=new XMLHttpRequest();x.open('PUT',url);x.setRequestHeader('Content-Range',range);
+    x.upload.onprogress=e=>put.onp&&put.onp(e.loaded);x.onload=()=>res(x);x.onerror=()=>rej(new Error('net'));x.ontimeout=()=>rej(new Error('net'));x.timeout=0;x.send(blob)})}
+  async function sendFile(it){
+    const f=it.file;const r=await call({action:'uploadStart',token:store.get(),name:f.name,size:f.size,mime:f.type||'application/octet-stream',origin:location.origin});
+    if(!r.ok)throw new Error(r.error||'server');
+    let off=0,tries=0;
+    while(off<f.size){
+      const end=Math.min(off+CHUNK,f.size);
+      put.onp=l=>show(it,off+l);
+      let x;try{x=await put(r.url,f.slice(off,end),'bytes '+off+'-'+(end-1)+'/'+f.size)}catch(e){x=null}
+      if(x&&(x.status===200||x.status===201)){off=f.size;break}
+      if(x&&x.status===308){const g=x.getResponseHeader('Range');off=g?Number(g.split('-')[1])+1:end;tries=0;continue}
+      if(++tries>5)throw new Error('net');
+      await new Promise(z=>setTimeout(z,1500*tries));
+      // Ask Google how much arrived, then carry on from there.
+      try{const q=await put(r.url,null,'bytes */'+f.size);if(q.status===200||q.status===201){off=f.size;break}
+        if(q.status===308){const g=q.getResponseHeader('Range');off=g?Number(g.split('-')[1])+1:0}}catch(e){}
+    }
+    show(it,f.size);
+  }
+  function show(it,done){const p=it.file.size?Math.min(100,Math.floor(done/it.file.size*100)):100;it.bar.style.width=p+'%';it.st.textContent=UP_TXT.sending+' '+p+'%'}
+  function totals(){const n=queue.length,d=queue.filter(q=>q.state==='ok').length;total.hidden=!n;total.textContent=d===n&&!busy?UP_TXT.allDone(n):UP_TXT.total(d,n)}
+  async function run(){
+    if(busy)return;busy=true;pick.classList.add('busy');
+    try{if('wakeLock' in navigator)lock=await navigator.wakeLock.request('screen')}catch(e){}
+    let batch=0;
+    for(const it of queue){if(it.state!=='wait')continue;
+      it.state='busy';it.li.className='';it.st.textContent=UP_TXT.sending+' 0%';totals();
+      try{await sendFile(it);it.state='ok';it.li.className='ok';it.st.textContent=UP_TXT.sent;batch++;sentCount++}
+      catch(e){it.state='err';it.li.className='err';it.st.textContent=e.message==='signed_out'?UP_TXT.signedOut:e.message==='no_folder'?UP_TXT.noFolder:UP_TXT.fail}
+      totals()}
+    busy=false;pick.classList.remove('busy');totals();try{lock&&lock.release()}catch(e){}lock=null;
+    if(batch)call({action:'uploadDone',token:store.get(),count:batch}).catch(()=>{});
+  }
+  inp.addEventListener('change',()=>{
+    for(const f of inp.files){const li=document.createElement('li');
+      li.innerHTML='<span class="up-name" dir="auto"></span><span class="up-st"></span><i><b></b></i>';
+      li.querySelector('.up-name').textContent=f.name+' · '+fmt(f.size);
+      const it={file:f,li,st:li.querySelector('.up-st'),bar:li.querySelector('b'),state:'wait'};it.st.textContent=UP_TXT.wait;
+      li.addEventListener('click',()=>{if(it.state==='err'){it.state='wait';it.st.textContent=UP_TXT.wait;it.bar.style.width='0';run()}});
+      queue.push(it);list.appendChild(li)}
+    inp.value='';totals();run()});
+  addEventListener('beforeunload',e=>{if(busy){e.preventDefault();e.returnValue=UP_TXT.leave}});
+  $('signout').addEventListener('click',()=>{if(!busy){queue=[];list.innerHTML='';total.hidden=true}});
+})();
 $('signout').addEventListener('click',()=>{store.set(null);closeFeed(false);$('d-vids').hidden=true;email='';$('email').value='';$('code').value='';step('s-email')});
 // Still signed in from earlier in this visit?
 (async()=>{const t=store.get();if(!t)return;try{const r=await call({action:'data',token:t});if(r.ok)showDash(r.client);else store.set(null)}catch(err){}})();
