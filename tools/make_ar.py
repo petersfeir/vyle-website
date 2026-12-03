@@ -40,6 +40,7 @@ parts = [p if p.startswith(('<script','<style')) else re.sub(r'>([^<]+)<', tx, p
 body = ''.join(parts)
 
 # portfolio JS strings
+body=body.replace("const KEY='vyle_ref',TXT='Referred by'","const KEY='vyle_ref',TXT='بإحالة من'")
 for a,b in [("'Client work · '","'أعمال العملاء · '"),("'<span class=\"card-client\">Client work</span>'","'<span class=\"card-client\">أعمال العملاء</span>'"),
             ("Want this for your brand?","تريد مثله لعلامتك؟"),
             ('"Hi VYLE, I saw "+w.t+" on your website and I\'d like something like it for my brand."','"مرحباً VYLE، شاهدت "+w.t+" على موقعكم وأريد شيئاً مشابهاً لعلامتي التجارية."')]:

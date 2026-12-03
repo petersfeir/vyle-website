@@ -517,6 +517,16 @@ h1,h2,h3{line-height:1.25}
 </style>
 </head>
 <body>
+<script>
+/* Referrals: vylelb.com/?ref=CODE is remembered for 60 days, and any WhatsApp message the visitor sends says who referred them. */
+(function(){const KEY='vyle_ref',TXT='بإحالة من';
+  try{const q=new URLSearchParams(location.search),r=(q.get('ref')||'').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,20);
+    if(r){localStorage.setItem(KEY,JSON.stringify({r:r,t:Date.now()}));q.delete('ref');const qs=q.toString();history.replaceState(history.state,'',location.pathname+(qs?'?'+qs:'')+location.hash)}}catch(e){}
+  function get(){try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&o.r&&Date.now()-o.t<60*864e5)return o.r}catch(e){}return ''}
+  document.addEventListener('click',function(e){const a=e.target.closest&&e.target.closest('a[href*="wa.me/"]');if(!a)return;const r=get();if(!r)return;
+    try{const u=new URL(a.href),t=u.searchParams.get('text')||'',tag='('+TXT+' '+r+')';if(t.indexOf(tag)>=0)return;a.href=u.origin+u.pathname+'?text='+encodeURIComponent((t?t+' ':'')+tag)}catch(err){}},true);
+})();
+</script>
 <video class="film" id="film" data-film autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
 <div class="tint" id="tint"></div>
 

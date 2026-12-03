@@ -187,6 +187,13 @@ body.menu-on>:not(.film):not(.tint):not(.nav):not(script):not(#ptr){visibility:h
 .up-list i{grid-column:1/-1;display:block;height:4px;border-radius:4px;background:#faf4eb1f;overflow:hidden}
 .up-list i b{display:block;height:100%;width:0;background:var(--cream);transition:width .3s}
 .up-list li.ok i b{background:var(--ok)}
+
+/* Refer a business */
+.ref .up-sub b{color:var(--cream)}
+.ref-link{display:flex;align-items:center;gap:10px;margin-top:16px;padding:8px 8px 8px 16px;border:1px solid var(--dline);border-radius:12px;min-width:0}
+.ref-link span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;font-weight:600}
+.ref-link button{flex:none;border:1px solid #faf4eb40;background:transparent;color:var(--cream);border-radius:8px;padding:9px 14px;font:600 12px/1 'Montserrat',sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.ref-link button:hover{background:#faf4eb14}
 </style>
 </head>
 <body>
@@ -287,6 +294,12 @@ body.menu-on>:not(.film):not(.tint):not(.nav):not(script):not(#ptr){visibility:h
       <p class="up-total" id="up-total" hidden></p>
       <ul class="up-list" id="up-list"></ul>
     </section>
+    <section class="up ref" id="d-ref" aria-labelledby="ref-h" hidden>
+      <div class="vids-head"><h2 id="ref-h">Refer a business</h2><span class="vids-meta"><span id="ref-stat"></span></span></div>
+      <p class="up-sub">Share your link. When a business joins VYLE through it, you get <b>40% off</b> the next package you choose.</p>
+      <div class="ref-link"><span id="ref-url" dir="ltr"></span><button type="button" id="ref-copy">Copy</button></div>
+      <a class="btn" id="ref-wa" href="#" target="_blank" rel="noopener">Share on WhatsApp</a>
+    </section>
     <div class="actions">
       <a class="btn" id="d-files" href="#" target="_blank" rel="noopener">Open my files</a>
       <a class="btn ghost" href="https://wa.me/96170508546?text=Hi%20VYLE%2C%20I%27m%20writing%20from%20my%20client%20portal." target="_blank" rel="noopener">Message VYLE</a>
@@ -318,7 +331,19 @@ $('menu-open').addEventListener('click',()=>setMenu(true));$('menu-close').addEv
 addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open'))setMenu(false)});
 function busy(btn,on,label){btn.disabled=on;if(label)btn.textContent=label}
 function fmtDate(d){if(!d)return '—';const t=new Date(d+'T00:00:00');return isNaN(t)?d:t.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}
+const REF_TXT={site:'https://vylelb.com/',copy:'Copy',copied:'Copied',none:'No referrals yet',stat:n=>n+(n===1?' business joined':' businesses joined')+' · '+n+(n===1?' reward':' rewards'),
+  msg:u=>'I work with VYLE for my brand\'s content. Check them out: '+u};
+function showRef(c){const box=$('d-ref');if(!c.ref){box.hidden=true;return}
+  const url=REF_TXT.site+'?ref='+encodeURIComponent(c.ref),n=c.refJoined||0;
+  $('ref-url').textContent=url.replace(/^https:\/\//,'');$('ref-stat').textContent=n?REF_TXT.stat(n):REF_TXT.none;
+  $('ref-wa').href='https://wa.me/?text='+encodeURIComponent(REF_TXT.msg(url));
+  const b=$('ref-copy');b.textContent=REF_TXT.copy;
+  b.onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(url);ok=true}catch(e){}
+    if(!ok){const r=document.createRange();r.selectNodeContents($('ref-url'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r)}
+    else{b.textContent=REF_TXT.copied;setTimeout(()=>b.textContent=REF_TXT.copy,1800)}};
+  box.hidden=false}
 function showDash(c){
+  showRef(c);
   $('d-name').textContent=c.name||'Your brand';$('d-status').textContent=c.status||'Active';
   $('d-used').textContent=c.delivered;$('d-incl').textContent=c.included||'—';
   // One-off jobs (Single Video) are not monthly, so they get one-off wording.
@@ -554,6 +579,7 @@ const UP_TXT={wait:'Waiting',sending:'Sending',sent:'Sent',fail:'Failed · tap t
   addEventListener('beforeunload',e=>{if(busy){e.preventDefault();e.returnValue=UP_TXT.leave}});
   $('signout').addEventListener('click',()=>{if(!busy){queue=[];list.innerHTML='';total.hidden=true}});
 })();
+$('signout').addEventListener('click',()=>{$('d-ref').hidden=true});
 $('signout').addEventListener('click',()=>{store.set(null);closeFeed(false);$('d-vids').hidden=true;email='';$('email').value='';$('code').value='';step('s-email')});
 // Still signed in from earlier in this visit?
 (async()=>{const t=store.get();if(!t)return;try{const r=await call({action:'data',token:t});if(r.ok)showDash(r.client);else store.set(null)}catch(err){}})();

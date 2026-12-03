@@ -87,7 +87,7 @@ function verify_(rawEmail, rawCode) {
   cache.remove('c:' + email);
   const token = Utilities.getUuid() + Utilities.getUuid().replace(/-/g, '');
   cache.put('t:' + token, email, SESSION_HOURS * 3600);
-  const client = withLiveCount_(findClient_(email));
+  const client = withRefs_(withLiveCount_(findClient_(email)), email);
   return client ? { ok: true, token: token, client: client } : { ok: false, error: 'expired' };
 }
 
@@ -95,7 +95,7 @@ function data_(token) {
   if (!token) return { ok: false, error: 'signed_out' };
   const email = CacheService.getScriptCache().get('t:' + token);
   if (!email) return { ok: false, error: 'signed_out' };
-  const client = withLiveCount_(findClient_(email));
+  const client = withRefs_(withLiveCount_(findClient_(email)), email);
   return client ? { ok: true, client: client } : { ok: false, error: 'signed_out' };
 }
 
@@ -188,6 +188,7 @@ const REVIEW_LINK = 'https://g.page/r/CadWk-wgDjI5EBI/review';
 function sendReviewEmails() {
   // The hourly check runs all automatic client emails, in this order.
   try { sendWelcomeEmails(); } catch (e) { Logger.log('welcome: ' + e); }
+  try { sendReferralRewards_(); } catch (e) { Logger.log('referrals: ' + e); }
   // "Video ready" emails now come from sendNewWorkEmails (when a file lands in Final Delivery), not from the counter.
   sendThankYouEmails_();
 }
@@ -286,7 +287,7 @@ function welcomeEmail_(first, email) {
     '</table>' +
     '<p style="font-size:15px;line-height:1.6;margin:14px 0 0;color:#d1e6ff">New work lands? <b style="color:#faf4eb">You get an email.</b> That\'s it.</p>' +
     '<p style="margin:26px 0 0"><a href="https://vylelb.com/portal/" style="display:inline-block;background:#faf4eb;color:#081d3c;text-decoration:none;font-weight:bold;font-size:13px;letter-spacing:2px;padding:15px 26px">OPEN MY PORTAL</a></p>' +
-    '<p style="font-size:13px;line-height:1.6;margin:24px 0 0;color:#a9bcd8">Got raw footage or a question? Reply here or WhatsApp <span style="white-space:nowrap">+961 70 508 546</span>.<br>Peter, VYLE &middot; <a href="https://vylelb.com" style="color:#a9bcd8">vylelb.com</a></p></div>';
+    '<p style="font-size:13px;line-height:1.6;margin:24px 0 0;color:#a9bcd8">Got raw footage? Send it from your portal in full quality. Questions? Reply here or WhatsApp <span style="white-space:nowrap">+961 70 508 546</span>.<br>Peter, VYLE &middot; <a href="https://vylelb.com" style="color:#a9bcd8">vylelb.com</a></p></div>';
 }
 
 /* Sent when "Welcome Email" is empty and Status is Deposit Paid, In Progress, Delivered or Complete. Put "Skip" to never send. */
@@ -310,7 +311,7 @@ function sendWelcomeEmails() {
         '02 Watch: tap any video or photo to play it full screen, swipe for the next.\n' +
         '03 Save, share or ask for a change, right under each piece.\n\n' +
         'New work lands? You get an email. That\'s it.\n' +
-        'Raw footage or questions: reply here or WhatsApp +961 70 508 546. Peter, VYLE'
+        'Raw footage: send it from your portal in full quality. Questions: reply here or WhatsApp +961 70 508 546. Peter, VYLE'
     });
     t.sh.getRange(r + 1, iW + 1).setValue('Sent ' + Utilities.formatDate(new Date(), 'Asia/Beirut', 'yyyy-MM-dd'));
     logEmail_('Welcome', String(row[iName]), email, subject);
@@ -627,4 +628,90 @@ function testUpload() {
   const f = rawFolder_(c);
   UrlFetchApp.fetch('https://www.googleapis.com/drive/v3/about?fields=user', { headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken() } });
   Logger.log('Raw Footages folder: ' + (f ? f.getUrl() : 'NOT FOUND'));
+}
+
+
+/* ---------- Referrals ---------- */
+/* Every client has a Referral Code (their link: vylelb.com/?ref=CODE). Visitors who arrive
+   through it send WhatsApp messages that say "Referred by CODE". When Peter adds that business
+   as a client, he puts the code (or the referrer's name) in "Referred By". Once their Status is
+   Deposit Paid / In Progress / Delivered / Complete, the referrer gets a thank-you email with
+   their reward (40% off the next package they choose) and "Referral Reward" is set to "Sent". */
+const REFERRAL_REWARD = '40% off the next package you choose';
+const ACTIVE_ = ['deposit paid', 'in progress', 'delivered', 'complete'];
+
+function refSlug_(name) {
+  const s = String(name || '').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '');
+  return s.slice(0, 16);
+}
+function refKey_(v) { return String(v || '').toLowerCase().replace(/referred\s*by/g, '').replace(/[^a-z0-9؀-ۿ]+/g, ''); }
+
+// Adds { ref, refJoined } to the portal data, creating the client's code the first time.
+function withRefs_(client, email) {
+  if (!client) return client;
+  try {
+    const t = clientRows_(), c = t.c;
+    const iEmail = c('Client Email'), iCode = c('Referral Code'), iBy = c('Referred By'), iName = c('Client Name'), iStatus = c('Status');
+    if (iCode < 0) return client;
+    const codes = t.rows.slice(1).map(function (r) { return String(r[iCode]).trim().toLowerCase(); });
+    let code = '', name = '';
+    for (let r = 1; r < t.rows.length; r++) {
+      if (clean_(t.rows[r][iEmail]) !== email) continue;
+      name = String(t.rows[r][iName]);
+      code = String(t.rows[r][iCode]).trim().toLowerCase();
+      if (!code) {
+        const base = refSlug_(name.split(' ')[0]) || 'vyle';
+        code = base; let n = 2;
+        while (codes.indexOf(code) >= 0) code = base + n++;
+        t.sh.getRange(r + 1, iCode + 1).setValue(code);
+      }
+      break;
+    }
+    if (!code) return client;
+    let joined = 0;
+    if (iBy >= 0) for (let r = 1; r < t.rows.length; r++) {
+      const by = refKey_(t.rows[r][iBy]);
+      if (!by) continue;
+      if (by !== code && by !== refKey_(name)) continue;
+      if (ACTIVE_.indexOf(String(t.rows[r][iStatus]).trim().toLowerCase()) >= 0) joined++;
+    }
+    client.ref = code;
+    client.refJoined = joined;
+  } catch (e) { Logger.log('refs: ' + e); }
+  return client;
+}
+
+function sendReferralRewards_() {
+  const t = clientRows_(), c = t.c;
+  const iName = c('Client Name'), iEmail = c('Client Email'), iStatus = c('Status'), iCode = c('Referral Code'), iBy = c('Referred By'), iRw = c('Referral Reward');
+  if (iBy < 0 || iRw < 0 || iCode < 0) return;
+  for (let r = 1; r < t.rows.length; r++) {
+    const row = t.rows[r];
+    const by = refKey_(row[iBy]);
+    if (!by || String(row[iRw]).trim() !== '') continue;
+    if (ACTIVE_.indexOf(String(row[iStatus]).trim().toLowerCase()) < 0) continue;
+    let ref = -1;
+    for (let q = 1; q < t.rows.length; q++) {
+      if (q === r) continue;
+      if (String(t.rows[q][iCode]).trim().toLowerCase() === by || refKey_(t.rows[q][iName]) === by) { ref = q; break; }
+    }
+    if (ref < 0) { t.sh.getRange(r + 1, iRw + 1).setValue('No match: check Referred By'); continue; }
+    const email = clean_(t.rows[ref][iEmail]);
+    const refName = String(t.rows[ref][iName]).trim();
+    if (!validEmail_(email)) { t.sh.getRange(r + 1, iRw + 1).setValue('Earned by ' + refName + ' (no email)'); continue; }
+    const first = refName.split(' ')[0] || 'there';
+    const newName = String(row[iName]).trim();
+    const subject = 'Thank you, ' + first + '! Your referral reward is ready';
+    MailApp.sendEmail({
+      to: email, subject: subject, name: 'VYLE',
+      htmlBody: vyleEmail_('REFERRAL REWARD', 'Thank you, ' + first + '.',
+        ['<b>' + newName + '</b> just joined VYLE through you.',
+         'Your reward: <b>' + REFERRAL_REWARD + '</b>. Nothing to do, we apply it for you.',
+         'Keep sharing your link from your portal. Every business that joins gives you another reward.'],
+        'OPEN MY PORTAL', 'https://vylelb.com/portal/'),
+      body: 'Thank you, ' + first + '. ' + newName + ' just joined VYLE through you. Your reward: ' + REFERRAL_REWARD + '. Nothing to do, we apply it for you. Peter, VYLE'
+    });
+    t.sh.getRange(r + 1, iRw + 1).setValue('Sent to ' + refName + ' ' + Utilities.formatDate(new Date(), 'Asia/Beirut', 'yyyy-MM-dd'));
+    logEmail_('Referral reward', refName, email, subject);
+  }
 }
