@@ -47,7 +47,7 @@ for a,b in [("'Client work · '","'أعمال العملاء · '"),("'<span cla
 SVC={"Video Editing":"مونتاج الفيديو","AI Creative":"ذكاء اصطناعي"}
 M={'Case study reel':'ريل دراسة حالة','Café reel':'ريل مقهى','Motion graphics ad':'إعلان موشن غرافيك','Recipe reel':'ريل وصفة','Brand ad':'إعلان علامة تجارية',
    'Product film · Concept':'فيلم منتج · تصوّر','AI city film · Concept':'فيلم مدينة بالذكاء الاصطناعي · تصوّر','AI car film':'فيلم سيارة بالذكاء الاصطناعي',
-   'Interior visualisation':'تصوّر داخلي','Same clip, different edit':'المقطع نفسه، مونتاج مختلف','Build visualisation':'تصوّر بناء','Sports edit':'مونتاج رياضي','Wedding video':'فيديو زفاف'}
+   'Interior visualisation':'تصوّر داخلي','Same clip, different edit':'المقطع نفسه، مونتاج مختلف','Build visualisation':'تصوّر بناء','Sports edit':'مونتاج رياضي','Wedding video':'فيديو زفاف','Testimonial ad':'إعلان شهادات'}
 def wrow(m):
     r=m.group(0)
     for k,v in list(SVC.items())+list(M.items()): r=r.replace("'"+k+"'","'"+v+"'")
