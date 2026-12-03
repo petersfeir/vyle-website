@@ -39,7 +39,8 @@ parts = re.split(r'(<script.*?</script>|<style.*?</style>)', body, flags=re.S)
 parts = [p if p.startswith(('<script','<style')) else re.sub(r'>([^<]+)<', tx, p) for p in parts]
 body = ''.join(parts)
 
-for a,b in [('aria-label="Refer and earn: 20% cash for every business you send us"','aria-label="رشّح واربح: 20% نقداً عن كل نشاط تجاري ترسله إلينا"'),
+for a,b in [('data-where="footer refer">Refer &amp; earn</a>','data-where="footer refer">رشّح واربح</a>'),
+            ('aria-label="Refer and earn: 20% cash for every business you send us"','aria-label="رشّح واربح: 20% نقداً عن كل نشاط تجاري ترسله إلينا"'),
             ('<b>20%</b><span>Refer &amp; earn</span></button>','<b>20%</b><span>رشّح واربح</span></button>'),
             ('<div class="rf"><p class="label">Refer &amp; earn</p>','<div class="rf"><p class="label">رشّح واربح</p>'),
             ('<h2 id="viewer-title">Know a business that needs content?</h2>','<h2 id="viewer-title">تعرف نشاطاً تجارياً يحتاج إلى محتوى؟</h2>'),
