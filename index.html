@@ -634,21 +634,18 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden)kick
       <div class="plan" style="--fx:calc(100% + 16px);--ry:38deg;--dd:.18s">
         <div class="plan-top"><p class="label">Starter</p></div>
         <p class="price"><span class="num-to" data-to="4">4</span><small> videos / month</small></p>
-        <p class="bonus"><b>First video free</b> + 20% off your first month</p>
         <ul><li>Edited videos, AI videos or AI images: mix as you like</li><li>Cover image and caption for each</li><li>2 revision rounds per video</li><li>24/7 support for any adjustment</li><li class="more">More, tailored to your business</li></ul>
         <a class="btn" href="https://wa.me/96170508546?text=Hi%20VYLE%2C%20I%27m%20interested%20in%20the%20Starter%20package.%20Can%20you%20send%20me%20the%20details%20and%20price%3F" target="_blank" rel="noopener">Ask about Starter</a>
       </div>
       <div class="plan main" style="--fx:0px;--ry:0deg;--dd:0s">
         <div class="plan-top"><p class="label">Growth</p><span class="tag">Most popular</span></div>
         <p class="price"><span class="num-to" data-to="8">8</span><small> videos / month</small></p>
-        <p class="bonus"><b>First video free</b> + 20% off your first month</p>
         <ul><li>Edited videos, AI videos or AI images: mix as you like</li><li>Cover image and caption for each</li><li>3 revision rounds per video</li><li>24/7 support for any adjustment</li><li class="more">More, tailored to your business</li></ul>
         <a class="btn" href="https://wa.me/96170508546?text=Hi%20VYLE%2C%20I%27m%20interested%20in%20the%20Growth%20package.%20Can%20you%20send%20me%20the%20details%20and%20price%3F" target="_blank" rel="noopener">Ask about Growth</a>
       </div>
       <div class="plan" style="--fx:calc(-100% - 16px);--ry:-38deg;--dd:.18s">
         <div class="plan-top"><p class="label">Pro</p></div>
         <p class="price"><span class="num-to" data-to="12">12</span><small> videos / month</small></p>
-        <p class="bonus"><b>First video free</b> + 20% off your first month</p>
         <ul><li>Edited videos, AI videos or AI images: mix as you like</li><li>Cover image and caption for each</li><li>Unlimited revisions</li><li>Monthly strategy call</li><li>24/7 support for any adjustment</li><li class="more">More, tailored to your business</li></ul>
         <a class="btn" href="https://wa.me/96170508546?text=Hi%20VYLE%2C%20I%27m%20interested%20in%20the%20Pro%20package.%20Can%20you%20send%20me%20the%20details%20and%20price%3F" target="_blank" rel="noopener">Ask about Pro</a>
       </div>
@@ -707,7 +704,6 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden)kick
   </div></div>
 </footer>
 
-<button class="sticker" type="button" id="offer-sticker" aria-haspopup="dialog" aria-label="New client offer: first video free and 20% off your first month"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><path id="ring" d="M50 50m-38 0a38 38 0 1 1 76 0a38 38 0 1 1-76 0"/></defs><text><textPath href="#ring" textLength="236" lengthAdjust="spacingAndGlyphs">NEW CLIENT OFFER • FIRST VIDEO FREE • </textPath></text></svg><b aria-hidden="true">20%<small>OFF</small></b></button>
 <a class="wa" data-where="floating button" href="https://wa.me/96170508546?text=Hi%20VYLE%2C%20I%20found%20you%20on%20your%20website%20and%20I%27d%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener" aria-label="Chat with VYLE on WhatsApp, +961 70 508 546"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg><span>WhatsApp</span></a>
 
 <div class="feed" id="feed" hidden role="dialog" aria-modal="true" aria-label="Portfolio reel">
@@ -758,21 +754,9 @@ document.querySelectorAll('[data-spots]').forEach(a=>{
   addEventListener('keydown',e=>{if(e.key==='Escape'&&!card.hidden){set(false);btn.focus()}});
   addEventListener('scroll',()=>{if(!card.hidden)set(false)},{passive:true});
 })();
-// New client offer: the sticker opens the details. vylelb.com/offer opens it directly.
-function showOffer(){show(`<div class="offer-pop"><p class="label">New client offer</p>
-<h2 id="viewer-title">Start with VYLE. <span>Your first video is on us.</span></h2>
-<ul class="offer-deals"><li><b>Free</b><span>First video free with any package</span></li><li><b>20% off</b><span>Your first month</span></li></ul>
-<p class="how">Pick Starter, Growth or Pro, message us on WhatsApp, and we apply both to your start.</p>
-<p class="fine">For new clients, once per brand.${SPOTS>0?SPOT_TXT.note(SPOTS,SPOT_MONTH):''}</p>
-<a class="btn" data-where="offer popup" href="https://wa.me/96170508546?text=Hi%20VYLE%2C%20I%27d%20like%20to%20claim%20the%20new%20client%20offer%3A%20my%20first%20video%20free%20and%2020%25%20off%20my%20first%20month." target="_blank" rel="noopener">Claim my offer</a></div>`);
-  if(typeof gtag==='function')gtag('event','offer_open')}
-document.getElementById('offer-sticker').addEventListener('click',showOffer);
-// The offer sticker stays off the opening screen (it would cover the hero text) and pops in once you scroll.
-{const st=()=>document.body.classList.toggle('past-hero',scrollY>innerHeight*.3);addEventListener('scroll',st,{passive:true});st()}
-// Hide the sticker over the footer so it never covers the footer links.
-{const fb=document.querySelector('.foot-band');if(fb&&'IntersectionObserver' in window)new IntersectionObserver(e=>document.body.classList.toggle('at-foot',e[0].isIntersecting)).observe(fb)}
+// The old new-client offer link (vylelb.com/offer or #offer) now lands on Packages.
 {const op=location.pathname.replace(/\/+$/,'').toLowerCase()==='/offer'||location.hash==='#offer';
- if(op){try{history.replaceState(null,'','/')}catch(e){}addEventListener('load',()=>setTimeout(showOffer,400),{once:true})}}
+ if(op){try{history.replaceState(null,'','/packages')}catch(e){}addEventListener('load',()=>document.getElementById('packages').scrollIntoView(),{once:true})}}
 document.querySelectorAll('[data-legal]').forEach(b=>b.addEventListener('click',()=>showLegal(b.dataset.legal)));
 // vylelb.com/#privacy and /#terms open the matching notice (used by the shop's footer).
 {const k=location.hash.slice(1);if(legal[k])addEventListener('load',()=>showLegal(k),{once:true})}
