@@ -546,6 +546,17 @@ body.past-hero .sticker.bounce{animation:stick-bounce .9s cubic-bezier(.3,1.4,.5
 .rf-link span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;font-weight:600;color:var(--cream)}
 .rf-link button{flex:none;border:1px solid var(--dline);background:transparent;color:var(--cream);padding:9px 14px;font:600 12px/1 'Montserrat',sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
 .rf-done .btn{width:100%;margin-top:10px}
+
+/* Top bar: English pills as compact as the Arabic ones */
+.bar-lang{width:52px;min-width:0;padding:0}
+.stat-pill{letter-spacing:.06em;gap:8px}
+@media(max-width:760px){.bar-lang{width:44px;min-width:0;padding:0}.stat-pill{letter-spacing:.04em;gap:6px;padding:0 12px}}
+/* Popups: the page behind stays still while one is open */
+html.modal-open,html.modal-open body{overflow:hidden;overscroll-behavior:none}
+dialog{overscroll-behavior:contain}
+/* Arabic form: every field lines up on the right */
+:lang(ar) .rf-form input{text-align:right}
+:lang(ar) .rf-form input[type=tel],:lang(ar) .rf-form input[type=email]{direction:ltr;text-align:right}
 </style>
 <link rel="alternate" hreflang="en" href="https://vylelb.com/">
 <link rel="alternate" hreflang="ar" href="https://vylelb.com/ar">
@@ -765,7 +776,8 @@ const legal={
 
 // Project and legal viewer
 const dlg=document.getElementById('viewer'),body=document.getElementById('viewer-body');
-function show(html){body.innerHTML=html;dlg.showModal()}
+function show(html){body.innerHTML=html;dlg.showModal();document.documentElement.classList.add('modal-open')}
+dlg.addEventListener('close',()=>document.documentElement.classList.remove('modal-open'));
 function shut(){body.querySelectorAll('video').forEach(v=>v.pause());body.innerHTML='';if(dlg.open)dlg.close()}
 dlg.querySelector('.x').addEventListener('click',shut);
 dlg.addEventListener('cancel',e=>{e.preventDefault();shut()});
