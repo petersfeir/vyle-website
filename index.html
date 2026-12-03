@@ -554,8 +554,11 @@ dialog.glass{overflow-x:hidden}
 @media(max-width:760px){.bar-lang{width:44px;min-width:0;padding:0}.stat-pill{letter-spacing:.01em;gap:6px;padding:0 10px}}
 /* Same pill size in English and Arabic */
 .stat-pill{justify-content:center;width:236px}
-@media(max-width:760px){.stat-pill{width:140px}}
-@media(max-width:400px){.stat-pill{width:136px}}
+@media(max-width:760px){.stat-pill{width:150px}}
+@media(max-width:400px){.stat-pill{width:146px}}
+@media(max-width:370px){.stat-pill{width:142px}.bar-lang{width:40px}.bar-right{gap:6px}}
+/* Phone: no month in the pill, so the text sits centred like the Arabic one */
+@media(max-width:760px){.stat-b em,.stat-pill .opt{display:none!important}}
 /* Popups: the page behind stays still while one is open */
 html.modal-open,html.modal-open body{overflow:hidden;overscroll-behavior:none}
 dialog{overscroll-behavior:contain}
