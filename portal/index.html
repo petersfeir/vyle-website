@@ -174,7 +174,7 @@ body.menu-on>:not(.film):not(.tint):not(.nav):not(script):not(#ptr){visibility:h
 .up-pick input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}
 .up-pick:focus-within{outline:2px solid var(--mist);outline-offset:3px}
 .up-pick.busy{opacity:.55;pointer-events:none}
-.up-tip{margin-top:10px;font-size:12px;color:var(--mist)}
+.up-tip{margin-top:12px;font-size:12px;color:var(--mist)}
 .up-tip b{color:var(--cream);font-weight:600}
 .up-total{margin-top:16px;font-size:13px;font-weight:600}
 .up-list{list-style:none;margin-top:10px;display:grid;gap:8px}
@@ -297,9 +297,8 @@ html.modal-open,html.modal-open body{overflow:hidden;overscroll-behavior:none}
     </div>
     <section class="up" id="d-up" aria-labelledby="up-h">
       <div class="vids-head"><h2 id="up-h">Send footage</h2></div>
-      <p class="up-sub">Send us your raw videos and photos. They reach us in full original quality.</p>
       <label class="btn up-pick"><input type="file" id="up-in" multiple accept="video/*,image/*"><span>Choose files</span></label>
-      <p class="up-tip">iPhone: if it asks, pick <b>Actual Size</b> so nothing gets shrunk. Keep this page open until every file says Sent.</p>
+      <p class="up-tip">Full quality. Keep this page open until each file says Sent.<span class="up-ios" hidden> On iPhone, pick <b>Actual Size</b>.</span></p>
       <p class="up-total" id="up-total" hidden></p>
       <ul class="up-list" id="up-list"></ul>
     </section>
@@ -554,6 +553,7 @@ const UP_TXT={wait:'Waiting',sending:'Sending',sent:'Sent',fail:'Failed · tap t
   total:(d,n)=>d+' of '+n+' sent',allDone:n=>(n===1?'Your file is':'All '+n+' files are')+' with VYLE. Thank you!',leave:'Files are still sending. Leave anyway?'};
 (function(){
   const inp=$('up-in'),list=$('up-list'),total=$('up-total'),pick=inp.closest('.up-pick');
+  if(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))document.querySelector('.up-ios').hidden=false;
   const CHUNK=8*1024*1024;let queue=[],busy=false,sentCount=0,lock=null;
   const fmt=b=>b>=1073741824?(b/1073741824).toFixed(1)+' GB':b>=1048576?Math.round(b/1048576)+' MB':Math.max(1,Math.round(b/1024))+' KB';
   function put(url,blob,range){return new Promise((res,rej)=>{const x=new XMLHttpRequest();x.open('PUT',url);x.setRequestHeader('Content-Range',range);
