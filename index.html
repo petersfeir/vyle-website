@@ -505,27 +505,15 @@ dialog .btn{margin-top:16px;background:var(--cream);color:var(--navy);border-col
 video:not([controls])::-webkit-media-controls,video:not([controls])::-webkit-media-controls-panel,video:not([controls])::-webkit-media-controls-overlay-play-button,video:not([controls])::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none;opacity:0!important}
 video:not([controls]){pointer-events:none}
 
-/* Refer & earn (footer): anyone can get a link and earn 20% of a referred business's package */
-.refer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px;margin-bottom:clamp(48px,7vw,90px);padding:clamp(22px,3vw,32px);border:1px solid #faf4eb2e;background:#0c295266}
-.refer-txt{flex:1 1 420px;min-width:0}
-.refer .label{color:var(--mist);margin-bottom:10px}
-.refer-h{font-size:clamp(22px,2.6vw,32px);line-height:1.15;letter-spacing:-.025em;font-weight:800;text-wrap:balance}
-.refer-h span{color:var(--mist)}
-.refer-p{margin-top:10px;max-width:38em;font-size:14px;color:var(--mist)}
-.refer .btn{flex:0 0 auto;background:var(--cream);color:var(--navy);border-color:var(--cream);padding-inline:28px}
-.refer .btn:hover{background:var(--mist)}
-@media(max-width:560px){.refer .btn{width:100%}}
 
-/* Landing + menu link to the Refer & earn panel */
-.hero-refer{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:10px 16px;border:1px solid #faf4eb4d;border-radius:30px;color:var(--cream);background:#081d3c59;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:background .2s,color .2s,border-color .2s}
-.hero-refer b{font-weight:800;color:var(--cream)}
-.hero-refer i{font-style:normal;transition:transform .2s}
-.hero-refer:hover{background:var(--cream);color:var(--navy);border-color:var(--cream)}
-.hero-refer:hover b{color:var(--navy)}
-.hero-refer:hover i{transform:translateX(3px)}
-:lang(ar) .hero-refer:hover i{transform:translateX(-3px)}
-.refer{transition:box-shadow .6s,border-color .6s}
-.refer.glow{border-color:var(--cream);box-shadow:0 0 0 1px var(--cream),0 0 48px #bfdcff55}
+
+/* Refer & earn: top-bar chip, menu pill, and one light line in Contact */
+.bar-refer b,.nav-refer b{font-weight:800;margin-inline-start:2px}
+@media(max-width:1100px){.bar-refer{display:none}}
+.nav ol li.li-login{display:flex;flex-wrap:wrap;gap:10px}
+.refer-link .pct{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:20px;background:var(--cream);color:var(--navy);font-size:10px;font-weight:800;letter-spacing:.04em}
+.refer-link{transition:color .2s,text-shadow .6s}
+.refer-link.glow{color:var(--cream);text-shadow:0 0 18px #bfdcffcc}
 </style>
 <link rel="alternate" hreflang="en" href="https://vylelb.com/">
 <link rel="alternate" hreflang="ar" href="https://vylelb.com/ar">
@@ -549,6 +537,7 @@ video:not([controls]){pointer-events:none}
   <div class="bar-right">
     <a class="bar-lang" href="/ar" lang="ar" hreflang="ar" aria-label="النسخة العربية" data-lang-switch>عربي</a>
     <a class="bar-login label" href="/portal/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2h1v7h-9V7zm1.5 0h4V5a2 2 0 0 0-4 0z"/></svg>Client login</a>
+    <a class="bar-login bar-refer label" href="#refer" data-where="top bar refer">Earn <b>20%</b></a>
     <div class="stat-wrap"><button class="stat-pill" type="button" id="stat-btn" aria-expanded="false" aria-controls="stat-card" aria-label="5 brands growing with us"><span class="stat-roll" aria-hidden="true"><span class="stat-a"><i></i><b class="num-to" id="helped" data-to="5">5</b><span>Brands <span class="opt">growing </span>with us</span></span><span class="stat-b"><i></i><b id="stat-n"></b><span id="stat-w"></span><em id="stat-m"><span class="m-long"></span><span class="m-short"></span></em></span></span></button>
       <div class="stat-card" id="stat-card" hidden>
         <p class="stat-row"><i class="g" aria-hidden="true"></i><b>5</b><span>Brands growing with us</span></p>
@@ -572,8 +561,7 @@ video:not([controls]){pointer-events:none}
     <li><a href="#shop">Shop</a></li>
     <li><a href="#about">About</a></li>
     <li><a href="#contact">Contact</a></li>
-    <li><a href="#refer">Refer &amp; earn <span>20%</span></a></li>
-    <li class="li-login"><a class="nav-login label" href="/portal/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2h1v7h-9V7zm1.5 0h4V5a2 2 0 0 0-4 0z"/></svg>Client login <span aria-hidden="true">&rarr;</span></a></li>
+    <li class="li-login"><a class="nav-login label" href="/portal/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2h1v7h-9V7zm1.5 0h4V5a2 2 0 0 0-4 0z"/></svg>Client login <span aria-hidden="true">&rarr;</span></a><a class="nav-login nav-refer label" href="#refer" data-where="menu refer">Earn <b>20%</b></a></li>
   </ol>
   <div class="nav-foot label">
     <a href="https://wa.me/96170508546?text=Hi%20VYLE%2C%20I%20found%20you%20on%20your%20website%20and%20I%27d%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener" data-where="menu">WhatsApp</a>
@@ -605,7 +593,6 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden)kick
     <div data-from="left">
       <h1>Ideas into<br>impact.</h1>
       <p class="sub label">Branding · Video editing · AI creative</p>
-      <a class="hero-refer label" href="#refer" data-where="hero refer">Refer a business · <b>Earn 20%</b> <i aria-hidden="true">&rarr;</i></a>
     </div>
   </div></div>
 </section>
@@ -711,19 +698,8 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden)kick
       <div class="cta-act" data-from="right">
         <a class="btn" data-where="contact panel" href="https://wa.me/96170508546?text=Hi%20VYLE%2C%20I%20found%20you%20on%20your%20website%20and%20I%27d%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener">WhatsApp us</a>
         <a class="review-link" href="https://g.page/r/CadWk-wgDjI5EBI/review" target="_blank" rel="noopener" data-where="contact panel"><span class="stars" aria-hidden="true">★★★★★</span>Worked with us? Leave a Google review</a>
+        <a class="review-link refer-link" id="refer" data-where="refer line" href="https://wa.me/96170508546?text=Hi%20VYLE%2C%20I%27d%20like%20to%20join%20your%20referral%20program%20and%20get%20my%20link.%20I%20know%20a%20business%20that%20could%20use%20your%20content." target="_blank" rel="noopener"><b class="pct">20%</b>Know a business? Refer it, earn 20% in cash</a>
       </div>
-    </div>
-    <div class="refer" data-from="left" id="refer">
-      <div class="refer-txt"><p class="label">Refer &amp; earn</p><p class="refer-h">Know a business that needs content? <span>Earn 20% in cash.</span></p><p class="refer-p">Get your own link and send it to them. When they start a VYLE package, you get 20% of it. Paid once per business, after they pay.</p></div>
-      <a class="btn" data-where="refer panel" href="https://wa.me/96170508546?text=Hi%20VYLE%2C%20I%27d%20like%20to%20join%20your%20referral%20program%20and%20get%20my%20link.%20I%20know%20a%20business%20that%20could%20use%20your%20content." target="_blank" rel="noopener">Get my link</a>
-    </div>
-  </div>
-  <div class="foot-band"><div class="wrap">
-    <div class="cols">
-      <div data-from="left"><p class="label">Explore</p><ul><li><a href="#services">Services</a></li><li><a href="#portfolio">Portfolio</a></li><li><a href="#packages">Packages</a></li><li><a href="#shop">Shop</a></li><li><a href="#about">About</a></li></ul></div>
-      <div data-from="left" style="--d:.08s"><p class="label">Contact</p><ul><li><a href="https://wa.me/96170508546?text=Hi%20VYLE%2C%20I%20found%20you%20on%20your%20website%20and%20I%27d%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener" data-where="footer number">+961 70 508 546</a></li><li><a href="mailto:info.vyle.lb@gmail.com">info.vyle.lb@gmail.com</a></li><li><a href="/portal/">Client login</a></li></ul></div>
-      <div data-from="right" style="--d:.08s"><p class="label">Follow</p><ul><li><a href="https://www.instagram.com/vyle.lb/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.tiktok.com/@vyle.lb" target="_blank" rel="noopener">TikTok</a></li><li><a href="https://g.page/r/CadWk-wgDjI5EBI/review" target="_blank" rel="noopener">Google reviews</a></li></ul></div>
-      <div data-from="right"><p class="label">Based in</p><ul><li>Beirut, Lebanon</li><li>Working worldwide</li></ul></div>
     </div>
     <div class="legal">
       <span>© 2026 VYLE</span>

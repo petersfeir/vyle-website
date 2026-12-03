@@ -505,27 +505,15 @@ dialog .btn{margin-top:16px;background:var(--cream);color:var(--navy);border-col
 video:not([controls])::-webkit-media-controls,video:not([controls])::-webkit-media-controls-panel,video:not([controls])::-webkit-media-controls-overlay-play-button,video:not([controls])::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none;opacity:0!important}
 video:not([controls]){pointer-events:none}
 
-/* Refer & earn (footer): anyone can get a link and earn 20% of a referred business's package */
-.refer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px;margin-bottom:clamp(48px,7vw,90px);padding:clamp(22px,3vw,32px);border:1px solid #faf4eb2e;background:#0c295266}
-.refer-txt{flex:1 1 420px;min-width:0}
-.refer .label{color:var(--mist);margin-bottom:10px}
-.refer-h{font-size:clamp(22px,2.6vw,32px);line-height:1.15;letter-spacing:-.025em;font-weight:800;text-wrap:balance}
-.refer-h span{color:var(--mist)}
-.refer-p{margin-top:10px;max-width:38em;font-size:14px;color:var(--mist)}
-.refer .btn{flex:0 0 auto;background:var(--cream);color:var(--navy);border-color:var(--cream);padding-inline:28px}
-.refer .btn:hover{background:var(--mist)}
-@media(max-width:560px){.refer .btn{width:100%}}
 
-/* Landing + menu link to the Refer & earn panel */
-.hero-refer{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:10px 16px;border:1px solid #faf4eb4d;border-radius:30px;color:var(--cream);background:#081d3c59;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:background .2s,color .2s,border-color .2s}
-.hero-refer b{font-weight:800;color:var(--cream)}
-.hero-refer i{font-style:normal;transition:transform .2s}
-.hero-refer:hover{background:var(--cream);color:var(--navy);border-color:var(--cream)}
-.hero-refer:hover b{color:var(--navy)}
-.hero-refer:hover i{transform:translateX(3px)}
-:lang(ar) .hero-refer:hover i{transform:translateX(-3px)}
-.refer{transition:box-shadow .6s,border-color .6s}
-.refer.glow{border-color:var(--cream);box-shadow:0 0 0 1px var(--cream),0 0 48px #bfdcff55}
+
+/* Refer & earn: top-bar chip, menu pill, and one light line in Contact */
+.bar-refer b,.nav-refer b{font-weight:800;margin-inline-start:2px}
+@media(max-width:1100px){.bar-refer{display:none}}
+.nav ol li.li-login{display:flex;flex-wrap:wrap;gap:10px}
+.refer-link .pct{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:20px;background:var(--cream);color:var(--navy);font-size:10px;font-weight:800;letter-spacing:.04em}
+.refer-link{transition:color .2s,text-shadow .6s}
+.refer-link.glow{color:var(--cream);text-shadow:0 0 18px #bfdcffcc}
 </style>
 <link rel="alternate" hreflang="en" href="https://vylelb.com/">
 <link rel="alternate" hreflang="ar" href="https://vylelb.com/ar">
@@ -557,6 +545,7 @@ h1,h2,h3{line-height:1.25}
   <div class="bar-right">
     <a class="bar-lang" href="/" lang="en" hreflang="en" aria-label="English version" data-lang-switch style="font-family:Montserrat,sans-serif;font-size:12px;letter-spacing:.12em">EN</a>
     <a class="bar-login label" href="/portal/ar/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2h1v7h-9V7zm1.5 0h4V5a2 2 0 0 0-4 0z"/></svg>دخول العملاء</a>
+    <a class="bar-login bar-refer label" href="#refer" data-where="top bar refer">اربح <b>20%</b></a>
     <div class="stat-wrap"><button class="stat-pill" type="button" id="stat-btn" aria-expanded="false" aria-controls="stat-card" aria-label="5 علامات تجارية تنمو معنا"><span class="stat-roll" aria-hidden="true"><span class="stat-a"><i></i><b class="num-to" id="helped" data-to="5">5</b><span>علامة تجارية <span class="opt">تنمو </span>معنا</span></span><span class="stat-b"><i></i><b id="stat-n"></b><span id="stat-w"></span><em id="stat-m"><span class="m-long"></span><span class="m-short"></span></em></span></span></button>
       <div class="stat-card" id="stat-card" hidden>
         <p class="stat-row"><i class="g" aria-hidden="true"></i><b>5</b><span>علامات تجارية تنمو معنا</span></p>
@@ -580,8 +569,7 @@ h1,h2,h3{line-height:1.25}
     <li><a href="#shop">المتجر</a></li>
     <li><a href="#about">من نحن</a></li>
     <li><a href="#contact">تواصل معنا</a></li>
-    <li><a href="#refer">رشّح واربح <span>20%</span></a></li>
-    <li class="li-login"><a class="nav-login label" href="/portal/ar/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2h1v7h-9V7zm1.5 0h4V5a2 2 0 0 0-4 0z"/></svg>دخول العملاء <span aria-hidden="true">&rarr;</span></a></li>
+    <li class="li-login"><a class="nav-login label" href="/portal/ar/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2h1v7h-9V7zm1.5 0h4V5a2 2 0 0 0-4 0z"/></svg>دخول العملاء <span aria-hidden="true">&rarr;</span></a><a class="nav-login nav-refer label" href="#refer" data-where="menu refer">اربح <b>20%</b></a></li>
   </ol>
   <div class="nav-foot label">
     <a href="https://wa.me/96170508546?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20VYLE%D8%8C%20%D9%88%D8%AC%D8%AF%D8%AA%D9%83%D9%85%20%D8%B9%D8%A8%D8%B1%20%D9%85%D9%88%D9%82%D8%B9%D9%83%D9%85%20%D9%88%D8%A3%D9%88%D8%AF%D9%91%20%D8%A7%D9%84%D8%AA%D8%AD%D8%AF%D8%AB%20%D8%B9%D9%86%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9." target="_blank" rel="noopener" data-where="menu">واتساب</a>
@@ -613,7 +601,6 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden)kick
     <div data-from="left">
       <h1>من الفكرة<br>إلى الأثر.</h1>
       <p class="sub label">هوية بصرية · مونتاج فيديو · إبداع بالذكاء الاصطناعي</p>
-      <a class="hero-refer label" href="#refer" data-where="hero refer">رشّح نشاطاً تجارياً · <b>اربح 20%</b> <i aria-hidden="true">&larr;</i></a>
     </div>
   </div></div>
 </section>
@@ -719,19 +706,8 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden)kick
       <div class="cta-act" data-from="right">
         <a class="btn" data-where="contact panel" href="https://wa.me/96170508546?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20VYLE%D8%8C%20%D9%88%D8%AC%D8%AF%D8%AA%D9%83%D9%85%20%D8%B9%D8%A8%D8%B1%20%D9%85%D9%88%D9%82%D8%B9%D9%83%D9%85%20%D9%88%D8%A3%D9%88%D8%AF%D9%91%20%D8%A7%D9%84%D8%AA%D8%AD%D8%AF%D8%AB%20%D8%B9%D9%86%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9." target="_blank" rel="noopener">راسلنا على واتساب</a>
         <a class="review-link" href="https://g.page/r/CadWk-wgDjI5EBI/review" target="_blank" rel="noopener" data-where="contact panel"><span class="stars" aria-hidden="true">★★★★★</span>عملت معنا؟ اترك تقييماً على Google</a>
+        <a class="review-link refer-link" id="refer" data-where="refer line" href="https://wa.me/96170508546?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20VYLE%D8%8C%20%D8%A3%D9%88%D8%AF%D9%91%20%D8%A7%D9%84%D8%A7%D9%86%D8%B6%D9%85%D8%A7%D9%85%20%D8%A5%D9%84%D9%89%20%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC%20%D8%A7%D9%84%D8%A5%D8%AD%D8%A7%D9%84%D8%A9%20%D9%88%D8%A7%D9%84%D8%AD%D8%B5%D9%88%D9%84%20%D8%B9%D9%84%D9%89%20%D8%B1%D8%A7%D8%A8%D8%B7%D9%8A.%20%D8%A3%D8%B9%D8%B1%D9%81%20%D9%86%D8%B4%D8%A7%D8%B7%D8%A7%D9%8B%20%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A%D8%A7%D9%8B%20%D9%8A%D8%AD%D8%AA%D8%A7%D8%AC%20%D8%A5%D9%84%D9%89%20%D9%85%D8%AD%D8%AA%D9%88%D8%A7%D9%83%D9%85." target="_blank" rel="noopener"><b class="pct">20%</b>تعرف نشاطاً تجارياً؟ رشّحه واربح 20% نقداً</a>
       </div>
-    </div>
-    <div class="refer" data-from="left" id="refer">
-      <div class="refer-txt"><p class="label">رشّح واربح</p><p class="refer-h">تعرف نشاطاً تجارياً يحتاج إلى محتوى؟ <span>اربح 20% نقداً.</span></p><p class="refer-p">احصل على رابطك الخاص وأرسله لهم. عندما يبدأون باقة مع VYLE، تحصل على 20% من قيمتها. تُدفع مرة واحدة لكل نشاط، بعد دفعهم.</p></div>
-      <a class="btn" data-where="refer panel" href="https://wa.me/96170508546?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20VYLE%D8%8C%20%D8%A3%D9%88%D8%AF%D9%91%20%D8%A7%D9%84%D8%A7%D9%86%D8%B6%D9%85%D8%A7%D9%85%20%D8%A5%D9%84%D9%89%20%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC%20%D8%A7%D9%84%D8%A5%D8%AD%D8%A7%D9%84%D8%A9%20%D9%88%D8%A7%D9%84%D8%AD%D8%B5%D9%88%D9%84%20%D8%B9%D9%84%D9%89%20%D8%B1%D8%A7%D8%A8%D8%B7%D9%8A.%20%D8%A3%D8%B9%D8%B1%D9%81%20%D9%86%D8%B4%D8%A7%D8%B7%D8%A7%D9%8B%20%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A%D8%A7%D9%8B%20%D9%8A%D8%AD%D8%AA%D8%A7%D8%AC%20%D8%A5%D9%84%D9%89%20%D9%85%D8%AD%D8%AA%D9%88%D8%A7%D9%83%D9%85." target="_blank" rel="noopener">احصل على رابطي</a>
-    </div>
-  </div>
-  <div class="foot-band"><div class="wrap">
-    <div class="cols">
-      <div data-from="left"><p class="label">تصفّح</p><ul><li><a href="#services">الخدمات</a></li><li><a href="#portfolio">أعمالنا</a></li><li><a href="#packages">الباقات</a></li><li><a href="#shop">المتجر</a></li><li><a href="#about">من نحن</a></li></ul></div>
-      <div data-from="left" style="--d:.08s"><p class="label">تواصل معنا</p><ul><li><a href="https://wa.me/96170508546?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20VYLE%D8%8C%20%D9%88%D8%AC%D8%AF%D8%AA%D9%83%D9%85%20%D8%B9%D8%A8%D8%B1%20%D9%85%D9%88%D9%82%D8%B9%D9%83%D9%85%20%D9%88%D8%A3%D9%88%D8%AF%D9%91%20%D8%A7%D9%84%D8%AA%D8%AD%D8%AF%D8%AB%20%D8%B9%D9%86%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9." target="_blank" rel="noopener" data-where="footer number"><bdi dir="ltr">+961 70 508 546</bdi></a></li><li><a href="mailto:info.vyle.lb@gmail.com">info.vyle.lb@gmail.com</a></li><li><a href="/portal/ar/">دخول العملاء</a></li></ul></div>
-      <div data-from="right" style="--d:.08s"><p class="label">تابعنا</p><ul><li><a href="https://www.instagram.com/vyle.lb/" target="_blank" rel="noopener">إنستغرام</a></li><li><a href="https://www.tiktok.com/@vyle.lb" target="_blank" rel="noopener">تيك توك</a></li><li><a href="https://g.page/r/CadWk-wgDjI5EBI/review" target="_blank" rel="noopener">تقييمات Google</a></li></ul></div>
-      <div data-from="right"><p class="label">مقرّنا</p><ul><li>بيروت، لبنان</li><li>نعمل حول العالم</li></ul></div>
     </div>
     <div class="legal">
       <span>© 2026 VYLE</span>
