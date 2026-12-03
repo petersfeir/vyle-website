@@ -188,15 +188,19 @@ body.menu-on>:not(.film):not(.tint):not(.nav):not(script):not(#ptr){visibility:h
 .up-list i b{display:block;height:100%;width:0;background:var(--cream);transition:width .3s}
 .up-list li.ok i b{background:var(--ok)}
 
-/* Refer a business: one light line under the action buttons */
-.ref{margin-top:26px;padding-top:20px;border-top:1px solid var(--dline)}
-.ref-line{font-size:13px;line-height:1.7;font-weight:600;color:var(--cream)}
-.ref-line .pct{display:inline-flex;align-items:center;vertical-align:1px;height:20px;padding:0 7px;margin-inline-end:8px;border-radius:20px;background:var(--cream);color:var(--navy);font-size:10px;font-weight:800;letter-spacing:.04em}
-.ref-stat{display:block;color:var(--mist);font-weight:500}
-.ref-acts{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-top:8px;font-size:12px;color:var(--mist)}
+/* Refer & earn: one button at the bottom, details open below it */
+.ref{margin-top:12px}
+.ref-btn{gap:12px}
+.ref-btn .pct,.ref-line b{font-weight:800}
+.ref-btn .pct{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:20px;background:var(--cream);color:var(--navy);font-size:11px;letter-spacing:.04em}
+.ref-box{margin-top:12px;padding:16px 18px;border:1px solid var(--dline);border-radius:12px}
+.ref-line{font-size:14px;line-height:1.6;color:var(--cream)}
+.ref-stat{margin-top:6px;font-size:12px;color:var(--mist)}
+.ref-acts{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-top:12px;font-size:12px;color:var(--mist)}
 .ref-url{min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ref-acts button,.ref-acts a{border:0;background:none;padding:0;font:600 11px/1.6 'Montserrat',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--cream);text-decoration:underline;text-underline-offset:4px;text-decoration-color:#faf4eb55;cursor:pointer}
 .ref-acts button:hover,.ref-acts a:hover{text-decoration-color:var(--cream)}
+@media(max-width:560px){.vids,.up{margin-top:28px}}
 </style>
 <style>
 body,button,input{font-family:'Montserrat','Tajawal',system-ui,sans-serif}
@@ -306,8 +310,12 @@ h1{line-height:1.25}
       <a class="btn ghost" href="https://wa.me/96170508546?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20VYLE%D8%8C%20%D8%A3%D8%B1%D8%A7%D8%B3%D9%84%D9%83%D9%85%20%D9%85%D9%86%20%D8%A8%D9%88%D8%A7%D8%A8%D8%A9%20%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%A1." target="_blank" rel="noopener">راسل VYLE</a>
     </div>
     <div class="ref" id="d-ref" hidden>
-      <p class="ref-line"><b class="pct">40%</b><span>رشّح نشاطاً تجارياً واحصل على خصم 40% على باقتك التالية.</span> <span class="ref-stat" id="ref-stat"></span></p>
-      <p class="ref-acts"><span class="ref-url" id="ref-url" dir="ltr"></span><button type="button" id="ref-copy">نسخ</button><a id="ref-wa" href="#" target="_blank" rel="noopener">شارك عبر واتساب</a></p>
+      <button class="btn ghost ref-btn" type="button" id="ref-toggle" aria-expanded="false" aria-controls="ref-box"><span>رشّح واربح</span><b class="pct">40%</b></button>
+      <div class="ref-box" id="ref-box" hidden>
+        <p class="ref-line">أرسل رابطك إلى نشاط تجاري. عندما يبدأ باقة مدفوعة مع VYLE، تحصل على <b>خصم <span dir="ltr">40%</span></b> على باقتك التالية.</p>
+        <p class="ref-stat" id="ref-stat"></p>
+        <p class="ref-acts"><span class="ref-url" id="ref-url" dir="ltr"></span><button type="button" id="ref-copy">نسخ</button><a id="ref-wa" href="#" target="_blank" rel="noopener">شارك عبر واتساب</a></p>
+      </div>
     </div>
     <button class="signout" type="button" id="signout">تسجيل الخروج</button>
   </section>
@@ -352,6 +360,7 @@ function showRef(c){const box=$('d-ref');if(!c.ref){box.hidden=true;return}
     if(!ok){const r=document.createRange();r.selectNodeContents($('ref-url'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r)}
     else{b.textContent=REF_TXT.copied;setTimeout(()=>b.textContent=REF_TXT.copy,1800)}};
   box.hidden=false}
+$('ref-toggle').addEventListener('click',()=>{const b=$('ref-toggle'),x=$('ref-box'),on=x.hidden;x.hidden=!on;b.setAttribute('aria-expanded',String(on));if(on)x.scrollIntoView({block:'nearest',behavior:'smooth'})});
 function showDash(c){
   showRef(c);
   $('d-name').textContent=c.name||'علامتك التجارية';$('d-status').textContent=tr(ST,c.status)||'نشط';

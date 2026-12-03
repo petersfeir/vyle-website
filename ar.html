@@ -513,7 +513,8 @@ video:not([controls]){pointer-events:none}
 .nav ol li.li-login{display:flex;flex-wrap:wrap;gap:10px}
 .refer-link .pct{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:20px;background:var(--cream);color:var(--navy);font-size:10px;font-weight:800;letter-spacing:.04em}
 .refer-link{transition:color .2s,text-shadow .6s}
-.refer-link.glow{color:var(--cream);text-shadow:0 0 18px #bfdcffcc}
+/* Phone: tighter spacing between sections */
+@media(max-width:560px){.sec{padding-block:44px}.sec.shop{padding-block:36px}.head{margin-bottom:24px}footer{padding-top:48px}.cta{padding-bottom:36px}.foot-band{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 88px)}}
 </style>
 <link rel="alternate" hreflang="en" href="https://vylelb.com/">
 <link rel="alternate" hreflang="ar" href="https://vylelb.com/ar">
@@ -706,7 +707,7 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden)kick
       <div class="cta-act" data-from="right">
         <a class="btn" data-where="contact panel" href="https://wa.me/96170508546?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20VYLE%D8%8C%20%D9%88%D8%AC%D8%AF%D8%AA%D9%83%D9%85%20%D8%B9%D8%A8%D8%B1%20%D9%85%D9%88%D9%82%D8%B9%D9%83%D9%85%20%D9%88%D8%A3%D9%88%D8%AF%D9%91%20%D8%A7%D9%84%D8%AA%D8%AD%D8%AF%D8%AB%20%D8%B9%D9%86%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9." target="_blank" rel="noopener">راسلنا على واتساب</a>
         <a class="review-link" href="https://g.page/r/CadWk-wgDjI5EBI/review" target="_blank" rel="noopener" data-where="contact panel"><span class="stars" aria-hidden="true">★★★★★</span>عملت معنا؟ اترك تقييماً على Google</a>
-        <a class="review-link refer-link" id="refer" data-where="refer line" href="https://wa.me/96170508546?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20VYLE%D8%8C%20%D8%A3%D9%88%D8%AF%D9%91%20%D8%A7%D9%84%D8%A7%D9%86%D8%B6%D9%85%D8%A7%D9%85%20%D8%A5%D9%84%D9%89%20%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC%20%D8%A7%D9%84%D8%A5%D8%AD%D8%A7%D9%84%D8%A9%20%D9%88%D8%A7%D9%84%D8%AD%D8%B5%D9%88%D9%84%20%D8%B9%D9%84%D9%89%20%D8%B1%D8%A7%D8%A8%D8%B7%D9%8A.%20%D8%A3%D8%B9%D8%B1%D9%81%20%D9%86%D8%B4%D8%A7%D8%B7%D8%A7%D9%8B%20%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A%D8%A7%D9%8B%20%D9%8A%D8%AD%D8%AA%D8%A7%D8%AC%20%D8%A5%D9%84%D9%89%20%D9%85%D8%AD%D8%AA%D9%88%D8%A7%D9%83%D9%85." target="_blank" rel="noopener"><b class="pct">20%</b>تعرف نشاطاً تجارياً؟ رشّحه واربح 20% نقداً</a>
+        <a class="review-link refer-link" href="#refer" data-where="refer line"><b class="pct">20%</b>تعرف نشاطاً تجارياً؟ رشّحه واربح <span dir="ltr">20%</span> نقداً</a>
       </div>
     </div>
     <div class="legal">
@@ -716,6 +717,7 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden)kick
   </div></div>
 </footer>
 
+<button class="sticker" type="button" id="refer-sticker" aria-haspopup="dialog" aria-label="رشّح واربح: 20% نقداً عن كل نشاط تجاري ترسله إلينا"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><path id="ring" d="M50 50m-38 0a38 38 0 1 1 76 0a38 38 0 1 1-76 0"/></defs><text><textPath href="#ring" textLength="236" lengthAdjust="spacingAndGlyphs">رشّح واربح • 20% نقداً • </textPath></text></svg><b aria-hidden="true">20%<small>اربح</small></b></button>
 <a class="wa" data-where="floating button" href="https://wa.me/96170508546?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20VYLE%D8%8C%20%D9%88%D8%AC%D8%AF%D8%AA%D9%83%D9%85%20%D8%B9%D8%A8%D8%B1%20%D9%85%D9%88%D9%82%D8%B9%D9%83%D9%85%20%D9%88%D8%A3%D9%88%D8%AF%D9%91%20%D8%A7%D9%84%D8%AA%D8%AD%D8%AF%D8%AB%20%D8%B9%D9%86%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9." target="_blank" rel="noopener" aria-label="تحدّث مع VYLE على واتساب، ‎+961 70 508 546"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg><span>واتساب</span></a>
 
 <div class="feed" id="feed" hidden role="dialog" aria-modal="true" aria-label="أعمالنا بوضع الريلز">
@@ -1065,14 +1067,20 @@ addEventListener('wheel',function(e){var now=Date.now(),fresh=now-last>250;last=
 })();
 </script>
 <script>
-// Hero link + menu item: glide to the Refer & earn panel and make it glow for a moment.
-(function(){const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function show(smooth){const el=document.getElementById('refer');if(!el)return;el.scrollIntoView({behavior:smooth&&!reduce?'smooth':'auto',block:'center'});
-    el.classList.remove('glow');setTimeout(()=>{el.classList.add('glow');setTimeout(()=>el.classList.remove('glow'),2200)},smooth?700:200)}
-  document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href="#refer"]');if(!a)return;e.preventDefault();show(true);
-    if(typeof gtag==='function')gtag('event','refer_open',{where:a.dataset.where||'menu'})});
-  if(location.hash==='#refer'){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}addEventListener('load',()=>setTimeout(()=>show(false),300),{once:true})}
-})();
+// Refer & earn: the round sticker, the top-bar/menu "Earn 20%" buttons and the Contact line all open this popup.
+function showRefer(){show(`<div class="offer-pop"><p class="label">رشّح واربح</p>
+<h2 id="viewer-title">تعرف نشاطاً تجارياً يحتاج إلى محتوى؟ <span>أرسله إلينا.</span></h2>
+<ul class="offer-deals"><li><b>20%</b><span>نقداً، إذا لم تكن عميلاً لدى VYLE</span></li><li><b>خصم <bdi dir="ltr">40%</bdi></b><span>على باقتك التالية، إذا كنت عميلاً</span></li></ul>
+<p class="how">احصل على رابطك الخاص وأرسله لهم. عندما يبدأون باقة مدفوعة، تحصل على مكافأتك.</p>
+<p class="fine">مرة واحدة لكل نشاط، بعد دفعه. يجد العملاء رابطهم في بوابة العملاء.</p>
+<a class="btn" data-where="refer popup" href="https://wa.me/96170508546?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20VYLE%D8%8C%20%D8%A3%D9%88%D8%AF%D9%91%20%D8%A7%D9%84%D8%A7%D9%86%D8%B6%D9%85%D8%A7%D9%85%20%D8%A5%D9%84%D9%89%20%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC%20%D8%A7%D9%84%D8%A5%D8%AD%D8%A7%D9%84%D8%A9%20%D9%88%D8%A7%D9%84%D8%AD%D8%B5%D9%88%D9%84%20%D8%B9%D9%84%D9%89%20%D8%B1%D8%A7%D8%A8%D8%B7%D9%8A.%20%D8%A3%D8%B9%D8%B1%D9%81%20%D9%86%D8%B4%D8%A7%D8%B7%D8%A7%D9%8B%20%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A%D8%A7%D9%8B%20%D9%8A%D8%AD%D8%AA%D8%A7%D8%AC%20%D8%A5%D9%84%D9%89%20%D9%85%D8%AD%D8%AA%D9%88%D8%A7%D9%83%D9%85." target="_blank" rel="noopener">احصل على رابطي</a></div>`);
+  if(typeof gtag==='function')gtag('event','refer_open')}
+document.getElementById('refer-sticker').addEventListener('click',showRefer);
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href="#refer"]');if(!a)return;e.preventDefault();if(typeof setMenu==='function')try{setMenu(false)}catch(_){}showRefer()});
+// The sticker stays off the opening screen and pops in once you scroll; it hides over the footer links.
+{const st=()=>document.body.classList.toggle('past-hero',scrollY>innerHeight*.3);addEventListener('scroll',st,{passive:true});st()}
+{const fb=document.querySelector('.foot-band');if(fb&&'IntersectionObserver' in window)new IntersectionObserver(e=>document.body.classList.toggle('at-foot',e[0].isIntersecting)).observe(fb)}
+if(location.hash==='#refer'){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}addEventListener('load',()=>setTimeout(showRefer,300),{once:true})}
 </script>
 </body>
 </html>
