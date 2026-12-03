@@ -24,6 +24,8 @@ function doPost(e) {
     else if (body.action === 'videos') out = videos_(body.token);
     else if (body.action === 'comment') out = commentAdd_(body);
     else if (body.action === 'comments') out = comments_();
+    else if (body.action === 'uploadStart') out = uploadStart_(body);
+    else if (body.action === 'uploadDone') out = uploadDone_(body);
     else out = { ok: false, error: 'unknown' };
   } catch (err) {
     out = { ok: false, error: 'server' };
@@ -528,3 +530,101 @@ function comments_() {
   return out;
 }
 
+
+
+/* ---------- Client footage uploads (portal "Send footage") ---------- */
+/* The portal asks for a Google Drive upload link for each file. The file then goes
+   straight from the client's device into their "Raw Footages" folder, untouched:
+   original quality, any size. Raw Footages sits next to Final Delivery in the
+   client's folder and is never shown in the portal. */
+const UPLOAD_ORIGINS = ['https://vylelb.com', 'https://www.vylelb.com'];
+const MAX_UPLOADS_PER_DAY = 300;   // files per client per day, to stop abuse
+
+function clientFromToken_(token) {
+  if (!token) return null;
+  const email = CacheService.getScriptCache().get('t:' + token);
+  if (!email) return null;
+  const client = findClient_(email);
+  if (client) client.email = email;
+  return client;
+}
+
+// Finds (or creates) the client's Raw Footages folder beside Final Delivery.
+function rawFolder_(client) {
+  const m = String(client.drive || '').match(/folders\/([A-Za-z0-9_-]+)/);
+  if (!m) return null;
+  const finalFolder = DriveApp.getFolderById(m[1]);
+  const parents = finalFolder.getParents();
+  if (!parents.hasNext()) return null;
+  const parent = parents.next();
+  const found = parent.getFoldersByName('Raw Footages');
+  return found.hasNext() ? found.next() : parent.createFolder('Raw Footages');
+}
+
+function uploadStart_(b) {
+  const client = clientFromToken_(b.token);
+  if (!client) return { ok: false, error: 'signed_out' };
+  const size = Number(b.size) || 0;
+  const mime = String(b.mime || '').toLowerCase() || 'application/octet-stream';
+  if (size <= 0) return { ok: false, error: 'empty' };
+  if (!/^(video|image|audio)\//.test(mime) && mime !== 'application/octet-stream') return { ok: false, error: 'type' };
+
+  const cache = CacheService.getScriptCache();
+  const k = 'up:' + client.email + ':' + Utilities.formatDate(new Date(), 'Asia/Beirut', 'yyyyMMdd');
+  const n = Number(cache.get(k) || 0);
+  if (n >= MAX_UPLOADS_PER_DAY) return { ok: false, error: 'too_many' };
+  cache.put(k, String(n + 1), 21600);
+
+  let folder;
+  try { folder = rawFolder_(client); } catch (err) { folder = null; }
+  if (!folder) return { ok: false, error: 'no_folder' };
+
+  const name = String(b.name || 'footage').replace(/[\\\/:*?"<>|\u0000-\u001f]/g, '_').slice(0, 180);
+  const origin = UPLOAD_ORIGINS.indexOf(String(b.origin)) >= 0 ? String(b.origin) : UPLOAD_ORIGINS[0];
+  const res = UrlFetchApp.fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=resumable&fields=id,name', {
+    method: 'post',
+    contentType: 'application/json; charset=UTF-8',
+    headers: {
+      Authorization: 'Bearer ' + ScriptApp.getOAuthToken(),
+      'X-Upload-Content-Type': mime,
+      'X-Upload-Content-Length': String(size),
+      Origin: origin
+    },
+    payload: JSON.stringify({ name: name, parents: [folder.getId()], description: 'Uploaded by ' + client.name + ' from the VYLE portal' }),
+    muteHttpExceptions: true
+  });
+  const url = res.getHeaders()['Location'] || res.getHeaders()['location'];
+  if (res.getResponseCode() !== 200 || !url) return { ok: false, error: 'server' };
+  return { ok: true, url: url };
+}
+
+// Called once a batch finishes: emails VYLE so the footage is picked up quickly.
+function uploadDone_(b) {
+  const client = clientFromToken_(b.token);
+  if (!client) return { ok: false, error: 'signed_out' };
+  const count = Math.max(1, Math.min(500, Number(b.count) || 1));
+  const cache = CacheService.getScriptCache();
+  const k = 'upmail:' + client.email;
+  if (cache.get(k)) return { ok: true };            // one email per client per 10 minutes is enough
+  cache.put(k, '1', 600);
+  let link = '';
+  try { const f = rawFolder_(client); if (f) link = f.getUrl(); } catch (err) {}
+  const me = Session.getEffectiveUser().getEmail();
+  const subject = client.name + ' sent ' + count + ' new file' + (count === 1 ? '' : 's');
+  MailApp.sendEmail({
+    to: me, name: 'VYLE portal', subject: subject,
+    htmlBody: vyleEmail_('NEW FOOTAGE', client.name + ' uploaded ' + count + ' file' + (count === 1 ? '' : 's') + '.',
+      ['It is in their Raw Footages folder, original quality.'], link ? 'OPEN RAW FOOTAGES' : '', link)
+  });
+  logEmail_('Footage received', client.name, me, subject);
+  return { ok: true };
+}
+
+// Run this ONCE from the editor after pasting, so Google asks you to allow the new
+// permission (connecting to Google Drive's upload service). It lists Peter's Raw Footages folder.
+function testUpload() {
+  const c = findClient_('petersfeir2003@gmail.com');
+  const f = rawFolder_(c);
+  UrlFetchApp.fetch('https://www.googleapis.com/drive/v3/about?fields=user', { headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken() } });
+  Logger.log('Raw Footages folder: ' + (f ? f.getUrl() : 'NOT FOUND'));
+}
