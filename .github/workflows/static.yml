@@ -49,6 +49,17 @@ jobs:
         with:
           # Upload entire repository
           path: '.'
+      - name: Wait for the upload to register
+        # GitHub sometimes needs a few seconds before the uploaded site can be found ("No artifacts named github-pages").
+        run: sleep 20
       - name: Deploy to GitHub Pages
         id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
+      - name: Wait before retrying
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 45
+      - name: Deploy to GitHub Pages (retry)
+        id: deployment_retry
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
