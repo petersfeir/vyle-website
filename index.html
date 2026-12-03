@@ -393,7 +393,7 @@ body.past-hero .sticker:hover{transform:rotate(0) scale(1.06);box-shadow:0 14px 
 .sticker b small{margin-top:3px;font-size:10px;letter-spacing:.2em}
 @keyframes spin{to{transform:rotate(360deg)}}
 .nav.open~.sticker{opacity:0;pointer-events:none}
-@media(max-width:560px){.sticker{left:calc(env(safe-area-inset-left,0px) + 14px);bottom:calc(env(safe-area-inset-bottom,0px) + 14px);width:74px;height:74px}.sticker text{font-size:9.6px}.sticker b{font-size:18px}.sticker b small{font-size:8px}}
+@media(max-width:560px){.sticker{left:calc(env(safe-area-inset-left,0px) + 14px);bottom:calc(env(safe-area-inset-bottom,0px) + 14px);width:88px;height:88px}.sticker text{font-size:9.4px}.sticker b{font-size:21px}.sticker b small{font-size:9px}}
 @media(prefers-reduced-motion:reduce){.sticker svg{animation:none}.sticker{transition:opacity .3s}}
 .offer-pop .label{color:var(--mist)}
 .offer-pop h2{margin-top:10px;font-size:clamp(24px,5vw,30px);line-height:1.08;text-wrap:balance}
@@ -531,6 +531,11 @@ dialog.glass .x{border-radius:50%}
 .rf-fine{margin-top:12px;font-size:11.5px;text-align:center}
 /* Phone: tighter spacing between sections */
 @media(max-width:560px){.sec{padding-block:44px}.sec.shop{padding-block:36px}.head{margin-bottom:24px}footer{padding-top:48px}.cta{padding-bottom:36px}.foot-band{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 88px)}}
+
+/* Refer sticker: one little bounce the first time it appears */
+@keyframes stick-bounce{0%{transform:rotate(-10deg) scale(1)}25%{transform:rotate(-2deg) scale(1.18)}45%{transform:rotate(-14deg) scale(.94)}65%{transform:rotate(-7deg) scale(1.06)}100%{transform:rotate(-10deg) scale(1)}}
+body.past-hero .sticker.bounce{animation:stick-bounce .9s cubic-bezier(.3,1.4,.5,1) .55s 1 both}
+@media(prefers-reduced-motion:reduce){body.past-hero .sticker.bounce{animation:none}}
 </style>
 <link rel="alternate" hreflang="en" href="https://vylelb.com/">
 <link rel="alternate" hreflang="ar" href="https://vylelb.com/ar">
@@ -1093,6 +1098,8 @@ function showRefer(){show(`<div class="rf"><p class="label">Refer &amp; earn</p>
   dlg.classList.add('glass');if(typeof gtag==='function')gtag('event','refer_open')}
 dlg.addEventListener('close',()=>dlg.classList.remove('glass'));
 document.getElementById('refer-sticker').addEventListener('click',showRefer);
+// Bounce once, the first time the sticker shows up (when the visitor starts scrolling).
+{const stk=document.getElementById('refer-sticker');let done=false;const chk=()=>{if(done||scrollY<=innerHeight*.3)return;document.body.classList.add('past-hero');done=true;stk.classList.add('bounce');stk.addEventListener('animationend',()=>stk.classList.remove('bounce'),{once:true})};addEventListener('scroll',chk,{passive:true});addEventListener('load',chk,{once:true})}
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href="#refer"]');if(!a)return;e.preventDefault();if(typeof setMenu==='function')try{setMenu(false)}catch(_){}showRefer()});
 // The sticker stays off the opening screen and pops in once you scroll; it hides over the footer links.
 {const st=()=>document.body.classList.toggle('past-hero',scrollY>innerHeight*.3);addEventListener('scroll',st,{passive:true});st()}
