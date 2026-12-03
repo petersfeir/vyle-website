@@ -504,6 +504,17 @@ dialog .btn{margin-top:16px;background:var(--cream);color:var(--navy);border-col
 /* Never show the browser's own play button over background or preview videos. */
 video:not([controls])::-webkit-media-controls,video:not([controls])::-webkit-media-controls-panel,video:not([controls])::-webkit-media-controls-overlay-play-button,video:not([controls])::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none;opacity:0!important}
 video:not([controls]){pointer-events:none}
+
+/* Refer & earn (footer): anyone can get a link and earn 20% of a referred business's package */
+.refer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px;margin-bottom:clamp(48px,7vw,90px);padding:clamp(22px,3vw,32px);border:1px solid #faf4eb2e;background:#0c295266}
+.refer-txt{flex:1 1 420px;min-width:0}
+.refer .label{color:var(--mist);margin-bottom:10px}
+.refer-h{font-size:clamp(22px,2.6vw,32px);line-height:1.15;letter-spacing:-.025em;font-weight:800;text-wrap:balance}
+.refer-h span{color:var(--mist)}
+.refer-p{margin-top:10px;max-width:38em;font-size:14px;color:var(--mist)}
+.refer .btn{flex:0 0 auto;background:var(--cream);color:var(--navy);border-color:var(--cream);padding-inline:28px}
+.refer .btn:hover{background:var(--mist)}
+@media(max-width:560px){.refer .btn{width:100%}}
 </style>
 <link rel="alternate" hreflang="en" href="https://vylelb.com/">
 <link rel="alternate" hreflang="ar" href="https://vylelb.com/ar">
@@ -689,6 +700,10 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden)kick
         <a class="review-link" href="https://g.page/r/CadWk-wgDjI5EBI/review" target="_blank" rel="noopener" data-where="contact panel"><span class="stars" aria-hidden="true">★★★★★</span>Worked with us? Leave a Google review</a>
       </div>
     </div>
+    <div class="refer" data-from="left" id="refer">
+      <div class="refer-txt"><p class="label">Refer &amp; earn</p><p class="refer-h">Know a business that needs content? <span>Earn 20% in cash.</span></p><p class="refer-p">Get your own link and send it to them. When they start a VYLE package, you get 20% of it. Paid once per business, after they pay.</p></div>
+      <a class="btn" data-where="refer panel" href="https://wa.me/96170508546?text=Hi%20VYLE%2C%20I%27d%20like%20to%20join%20your%20referral%20program%20and%20get%20my%20link.%20I%20know%20a%20business%20that%20could%20use%20your%20content." target="_blank" rel="noopener">Get my link</a>
+    </div>
   </div>
   <div class="foot-band"><div class="wrap">
     <div class="cols">
@@ -717,7 +732,7 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden)kick
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const legal={
   privacy:['Privacy','This site has no forms. We use Google Analytics to count visits and see which pages people view; it uses cookies and does not tell us who you are. We also use the Meta Pixel to measure our Facebook and Instagram ads, for example how many people tap WhatsApp after seeing an ad. Meta may use cookies for this; you can manage it in your Facebook or Instagram ad settings. The WhatsApp, email, Instagram and TikTok links open those services, and what you share there is handled by them and by VYLE when we reply. Fonts load from Google Fonts.'],
-  terms:['Terms','Brands listed under "Noticed by" interacted with VYLE posts; these are not paid partnerships or endorsements. Pieces marked Concept in the portfolio were made by VYLE to show our style with well-known products; they were not commissioned by, or affiliated with, those brands. Scope, timing, fees, revisions and usage rights are agreed before work begins.']
+  terms:['Terms','Brands listed under "Noticed by" interacted with VYLE posts; these are not paid partnerships or endorsements. Pieces marked Concept in the portfolio were made by VYLE to show our style with well-known products; they were not commissioned by, or affiliated with, those brands. Scope, timing, fees, revisions and usage rights are agreed before work begins. Referral program: VYLE pays 20% of the first package of each business that starts a paid package through your link, once per business, after their payment; VYLE clients may choose 40% off their next package instead.']
 };
 
 // Project and legal viewer
