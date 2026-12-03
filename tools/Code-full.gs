@@ -653,7 +653,7 @@ function withRefs_(client, email) {
     const t = clientRows_(), c = t.c;
     const iEmail = c('Client Email'), iCode = c('Referral Code'), iBy = c('Referred By'), iName = c('Client Name'), iStatus = c('Status');
     if (iCode < 0) return client;
-    const codes = t.rows.slice(1).map(function (r) { return String(r[iCode]).trim().toLowerCase(); });
+    const codes = t.rows.slice(1).map(function (r) { return String(r[iCode]).trim().toLowerCase(); }).concat(partnerCodes_());
     let code = '', name = '';
     for (let r = 1; r < t.rows.length; r++) {
       if (clean_(t.rows[r][iEmail]) !== email) continue;
@@ -695,7 +695,12 @@ function sendReferralRewards_() {
       if (q === r) continue;
       if (String(t.rows[q][iCode]).trim().toLowerCase() === by || refKey_(t.rows[q][iName]) === by) { ref = q; break; }
     }
-    if (ref < 0) { t.sh.getRange(r + 1, iRw + 1).setValue('No match: check Referred By'); continue; }
+    if (ref < 0) {
+      // Not a client: maybe a partner (non-client who earns a cash commission).
+      const done = partnerCommission_(by, row, c);
+      t.sh.getRange(r + 1, iRw + 1).setValue(done || 'No match: check Referred By');
+      continue;
+    }
     const email = clean_(t.rows[ref][iEmail]);
     const refName = String(t.rows[ref][iName]).trim();
     if (!validEmail_(email)) { t.sh.getRange(r + 1, iRw + 1).setValue('Earned by ' + refName + ' (no email)'); continue; }
@@ -714,4 +719,54 @@ function sendReferralRewards_() {
     t.sh.getRange(r + 1, iRw + 1).setValue('Sent to ' + refName + ' ' + Utilities.formatDate(new Date(), 'Asia/Beirut', 'yyyy-MM-dd'));
     logEmail_('Referral reward', refName, email, subject);
   }
+}
+
+
+/* ---------- Partners: non-clients who refer a business get a cash commission ---------- */
+/* Tab "Partners": Partner Name | Phone | Email | Referral Code | Link | Businesses Joined |
+   Commission Earned ($) | Commission Paid ($) | Balance to Pay ($) | Notes.
+   When a business whose "Referred By" is a partner's code (or name) becomes active, the partner
+   earns PARTNER_RATE of that client's package price: it is added to Commission Earned, Businesses
+   Joined goes up by one, and the partner gets an email if they have one. Peter pays them and
+   types the amount in Commission Paid; Balance to Pay updates itself. */
+const PARTNER_RATE = 0.20;
+const PARTNERS_SHEET = 'Partners';
+
+function partnerCodes_() {
+  const sh = SpreadsheetApp.getActive().getSheetByName(PARTNERS_SHEET);
+  if (!sh) return [];
+  return sh.getDataRange().getValues().slice(1).map(function (r) { return String(r[3]).trim().toLowerCase(); }).filter(String);
+}
+
+// Returns the text for the client's "Referral Reward" cell, or '' if no partner matches.
+function partnerCommission_(by, clientRow, c) {
+  const sh = SpreadsheetApp.getActive().getSheetByName(PARTNERS_SHEET);
+  if (!sh) return '';
+  const rows = sh.getDataRange().getValues();
+  for (let r = 1; r < rows.length; r++) {
+    const code = String(rows[r][3]).trim().toLowerCase();
+    if (!(code && code === by) && refKey_(rows[r][0]) !== by) continue;
+    const price = Number(String(clientRow[c('Price ($)')]).replace(/[^0-9.]/g, '')) || 0;
+    const amount = Math.round(price * PARTNER_RATE * 100) / 100;
+    const name = String(rows[r][0]).trim();
+    sh.getRange(r + 1, 6).setValue((Number(rows[r][5]) || 0) + 1);
+    sh.getRange(r + 1, 7).setValue((Number(rows[r][6]) || 0) + amount);
+    const newName = String(clientRow[c('Client Name')]).trim();
+    const email = clean_(rows[r][2]);
+    if (validEmail_(email) && amount > 0) {
+      const first = name.split(' ')[0] || 'there';
+      const subject = 'You earned $' + amount + ' with VYLE';
+      MailApp.sendEmail({
+        to: email, subject: subject, name: 'VYLE',
+        htmlBody: vyleEmail_('PARTNER COMMISSION', 'Thank you, ' + first + '.',
+          ['<b>' + newName + '</b> just joined VYLE through your link.',
+           'Your commission: <b>$' + amount + '</b> (' + Math.round(PARTNER_RATE * 100) + '% of their package). We will be in touch to pay you.',
+           'Keep sharing your link: <b>vylelb.com/?ref=' + code + '</b>'], '', ''),
+        body: 'Thank you, ' + first + '. ' + newName + ' just joined VYLE through your link. Your commission: $' + amount + '. We will be in touch to pay you. Your link: vylelb.com/?ref=' + code
+      });
+      logEmail_('Partner commission', name, email, subject);
+    }
+    return 'Commission $' + amount + ' to ' + name + ' (partner) ' + Utilities.formatDate(new Date(), 'Asia/Beirut', 'yyyy-MM-dd');
+  }
+  return '';
 }
