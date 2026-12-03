@@ -188,18 +188,24 @@ body.menu-on>:not(.film):not(.tint):not(.nav):not(script):not(#ptr){visibility:h
 .up-list i b{display:block;height:100%;width:0;background:var(--cream);transition:width .3s}
 .up-list li.ok i b{background:var(--ok)}
 
-/* Refer & earn: one button at the bottom, details open below it */
+/* Refer & earn: one button at the bottom that opens a see-through popup */
 .ref{margin-top:12px}
 .ref-btn{gap:12px}
-.ref-btn .pct,.ref-line b{font-weight:800}
-.ref-btn .pct{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:20px;background:var(--cream);color:var(--navy);font-size:11px;letter-spacing:.04em}
-.ref-box{margin-top:12px;padding:16px 18px;border:1px solid var(--dline);border-radius:12px}
-.ref-line{font-size:14px;line-height:1.6;color:var(--cream)}
-.ref-stat{margin-top:6px;font-size:12px;color:var(--mist)}
-.ref-acts{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-top:12px;font-size:12px;color:var(--mist)}
-.ref-url{min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ref-acts button,.ref-acts a{border:0;background:none;padding:0;font:600 11px/1.6 'Montserrat',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--cream);text-decoration:underline;text-underline-offset:4px;text-decoration-color:#faf4eb55;cursor:pointer}
-.ref-acts button:hover,.ref-acts a:hover{text-decoration-color:var(--cream)}
+.ref-btn .pct{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:20px;background:var(--cream);color:var(--navy);font-size:11px;font-weight:800;letter-spacing:.04em}
+.ref-dlg{width:min(440px,92vw);max-height:92svh;overflow:auto;margin:auto;padding:26px;border-radius:22px;border:1px solid #faf4eb38;color:var(--cream);background:#0c29528c;-webkit-backdrop-filter:blur(24px) saturate(1.3);backdrop-filter:blur(24px) saturate(1.3);box-shadow:0 30px 80px #0006}
+.ref-dlg::backdrop{background:#081d3c4d;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.ref-x{position:absolute;top:16px;inset-inline-end:16px;width:38px;height:38px;border-radius:50%;border:1px solid #faf4eb40;background:transparent;color:var(--cream);font-size:14px;cursor:pointer}
+.ref-dlg h2{margin-top:10px;padding-inline-end:40px;font-size:clamp(22px,5vw,27px);line-height:1.12;letter-spacing:-.03em;text-wrap:balance}
+.ref-sub{margin-top:8px;font-size:14px;color:var(--mist)}
+.ref-sub b{color:var(--cream)}
+.ref-steps{list-style:none;counter-reset:s;margin:18px 0 0;padding:0;display:grid;gap:10px}
+.ref-steps li{counter-increment:s;display:flex;align-items:center;gap:12px;font-size:14px}
+.ref-steps li::before{content:counter(s);flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1px solid #faf4eb55;font-size:12px;font-weight:700}
+.ref-link{display:flex;align-items:center;gap:10px;margin-top:18px;padding:6px 6px 6px 16px;border-radius:12px;background:#faf4eb12;border:1px solid #faf4eb24;min-width:0}
+.ref-link span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;font-weight:600}
+.ref-link button{flex:none;border:1px solid #faf4eb40;background:transparent;color:var(--cream);border-radius:8px;padding:9px 14px;font:600 12px/1 'Montserrat',sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.ref-dlg .btn{margin-top:12px}
+.ref-stat{margin-top:12px;text-align:center;font-size:12px;color:var(--mist)}
 @media(max-width:560px){.vids,.up{margin-top:28px}}
 </style>
 </head>
@@ -305,15 +311,20 @@ body.menu-on>:not(.film):not(.tint):not(.nav):not(script):not(#ptr){visibility:h
       <a class="btn ghost" href="https://wa.me/96170508546?text=Hi%20VYLE%2C%20I%27m%20writing%20from%20my%20client%20portal." target="_blank" rel="noopener">Message VYLE</a>
     </div>
     <div class="ref" id="d-ref" hidden>
-      <button class="btn ghost ref-btn" type="button" id="ref-toggle" aria-expanded="false" aria-controls="ref-box"><span>Refer &amp; earn</span><b class="pct">40%</b></button>
-      <div class="ref-box" id="ref-box" hidden>
-        <p class="ref-line">Send your link to a business. When they start a paid package with VYLE, you get <b>40% off</b> your next package.</p>
-        <p class="ref-stat" id="ref-stat"></p>
-        <p class="ref-acts"><span class="ref-url" id="ref-url" dir="ltr"></span><button type="button" id="ref-copy">Copy</button><a id="ref-wa" href="#" target="_blank" rel="noopener">Share on WhatsApp</a></p>
-      </div>
+      <button class="btn ghost ref-btn" type="button" id="ref-toggle" aria-haspopup="dialog"><span>Refer &amp; earn</span><b class="pct">40%</b></button>
     </div>
     <button class="signout" type="button" id="signout">Sign out</button>
   </section>
+<dialog class="ref-dlg" id="ref-dlg" aria-labelledby="ref-h">
+  <button class="ref-x" type="button" id="ref-close" aria-label="Close">✕</button>
+  <p class="label">Refer &amp; earn</p>
+  <h2 id="ref-h">Know a business that needs content?</h2>
+  <p class="ref-sub">Send them your link. When they start a paid package with VYLE, you get <b>40% off</b> your next package.</p>
+  <ol class="ref-steps"><li>Copy or share your link</li><li>A business starts with VYLE through it</li><li>You get 40% off your next package</li></ol>
+  <div class="ref-link"><span id="ref-url" dir="ltr"></span><button type="button" id="ref-copy">Copy</button></div>
+  <a class="btn" id="ref-wa" href="#" target="_blank" rel="noopener">Share on WhatsApp</a>
+  <p class="ref-stat" id="ref-stat"></p>
+</dialog>
 <div class="feed" id="feed" hidden role="dialog" aria-modal="true" aria-label="Your work">
   <div class="feed-top"><span class="feed-count" id="feed-count"></span><div class="feed-tools"><button class="feed-btn" type="button" id="feed-sound" aria-label="Sound off"></button><button class="feed-btn" type="button" id="feed-close" aria-label="Close">✕</button></div></div>
   <div class="feed-track" id="feed-track"></div>
@@ -350,7 +361,9 @@ function showRef(c){const box=$('d-ref');if(!c.ref){box.hidden=true;return}
     if(!ok){const r=document.createRange();r.selectNodeContents($('ref-url'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r)}
     else{b.textContent=REF_TXT.copied;setTimeout(()=>b.textContent=REF_TXT.copy,1800)}};
   box.hidden=false}
-$('ref-toggle').addEventListener('click',()=>{const b=$('ref-toggle'),x=$('ref-box'),on=x.hidden;x.hidden=!on;b.setAttribute('aria-expanded',String(on));if(on)x.scrollIntoView({block:'nearest',behavior:'smooth'})});
+$('ref-toggle').addEventListener('click',()=>{const d=$('ref-dlg');if(d.showModal)d.showModal();else d.setAttribute('open','')});
+$('ref-close').addEventListener('click',()=>$('ref-dlg').close());
+$('ref-dlg').addEventListener('click',e=>{if(e.target===e.currentTarget)e.currentTarget.close()});
 function showDash(c){
   showRef(c);
   $('d-name').textContent=c.name||'Your brand';$('d-status').textContent=c.status||'Active';
