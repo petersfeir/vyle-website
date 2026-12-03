@@ -207,6 +207,8 @@ body.menu-on>:not(.film):not(.tint):not(.nav):not(script):not(#ptr){visibility:h
 .ref-dlg .btn{margin-top:12px}
 .ref-stat{margin-top:12px;text-align:center;font-size:12px;color:var(--mist)}
 @media(max-width:560px){.vids,.up{margin-top:28px}}
+html.modal-open,html.modal-open body{overflow:hidden;overscroll-behavior:none}
+.ref-dlg{overscroll-behavior:contain}
 </style>
 </head>
 <body>
@@ -361,7 +363,8 @@ function showRef(c){const box=$('d-ref');if(!c.ref){box.hidden=true;return}
     if(!ok){const r=document.createRange();r.selectNodeContents($('ref-url'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r)}
     else{b.textContent=REF_TXT.copied;setTimeout(()=>b.textContent=REF_TXT.copy,1800)}};
   box.hidden=false}
-$('ref-toggle').addEventListener('click',()=>{const d=$('ref-dlg');if(d.showModal)d.showModal();else d.setAttribute('open','')});
+$('ref-toggle').addEventListener('click',()=>{const d=$('ref-dlg');if(d.showModal)d.showModal();else d.setAttribute('open','');document.documentElement.classList.add('modal-open')});
+$('ref-dlg').addEventListener('close',()=>document.documentElement.classList.remove('modal-open'));
 $('ref-close').addEventListener('click',()=>$('ref-dlg').close());
 $('ref-dlg').addEventListener('click',e=>{if(e.target===e.currentTarget)e.currentTarget.close()});
 function showDash(c){
