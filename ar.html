@@ -630,12 +630,21 @@ h1,h2,h3{line-height:1.25}
 </nav>
 
 <script>
+// If the phone blocks the film (iPhone Low Power Mode, in-app browsers), swap in the same film as a moving image so it never shows a play button.
+function filmFallback(v,src,tall,base){var done=false,ua=navigator.userAgent,webkit=/iP(hone|ad|od)/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)||(/Safari/.test(ua)&&!/Chrome|Chromium|Android|Edg/.test(ua));
+function go(){if(done||!v.paused)return;done=true;var img=document.createElement('img'),loop=base+'monolith-loop.webp';img.className=v.className;img.alt='';img.setAttribute('aria-hidden','true');
+ img.style.cssText='position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;pointer-events:none';
+ img.onerror=function(){if(img.src.indexOf('loop')<0&&tall)img.src=loop;else img.remove()};
+ if(webkit)img.src=src;else if(tall)img.src=loop;else return;
+ img.onload=function(){v.style.visibility='hidden'};v.parentNode.insertBefore(img,v.nextSibling);
+ function back(){setTimeout(function(){if(!v.paused&&v.currentTime>0){v.style.visibility='';img.remove();v.removeEventListener('playing',back)}},600)}v.addEventListener('playing',back)}
+var p=v.play();if(p&&p.catch)p.catch(go);setTimeout(go,2500)}
 // Pick the sharpest film for the screen: tall phone cut for portrait screens, full HD otherwise.
 (function(){var tall=matchMedia('(max-aspect-ratio: 4/5)').matches;
 document.querySelectorAll('video[data-film]').forEach(function(v){
   v.poster='assets/'+(tall?'monolith-poster-phone.webp':'monolith-poster.webp');
   v.src='assets/'+(tall?'monolith-phone.mp4':'monolith-hd.mp4');
-  if(v.autoplay){var p=v.play();if(p)p.catch(function(){})}
+  filmFallback(v,v.src,tall,'assets/');
 });})();
 
 // iPhone Low Power Mode and some in-app browsers block autoplay and show a play button.
