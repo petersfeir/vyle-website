@@ -82,6 +82,7 @@ R = [
  ('target="_blank" rel="noopener">WhatsApp</a>','target="_blank" rel="noopener">واتساب</a>'),
  ('rel="noopener">Instagram</a>','rel="noopener">إنستغرام</a>'),
  ('rel="noopener">TikTok</a>','rel="noopener">تيك توك</a>'),
+ ('rel="noopener">LinkedIn</a>','rel="noopener">لينكدإن</a>'),
  ('>Sign out<','>تسجيل الخروج<'),
  # JS strings
  ("toLocaleDateString('en-GB'","toLocaleDateString('ar-LB-u-nu-latn'"),
