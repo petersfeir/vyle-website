@@ -28,7 +28,7 @@ T = {  # visible text: exact text-node matches
  "Let's make":"لنحقّق","it happen.":"ذلك معاً.","WhatsApp us":"راسلنا على واتساب","Worked with us? Leave a Google review":"عملت معنا؟ اترك تقييماً على Google",
  "Explore":"تصفّح","Follow":"تابعنا","Google reviews":"تقييمات Google","Based in":"مقرّنا","Beirut, Lebanon":"بيروت، لبنان",
  "Working worldwide":"نعمل حول العالم","Privacy":"الخصوصية","Terms":"الشروط","NEW CLIENT OFFER • FIRST VIDEO FREE •":"عرض العملاء الجدد • الفيديو الأول مجاناً •",
- "OFF":"خصم","WhatsApp":"واتساب","Instagram":"إنستغرام","TikTok":"تيك توك",
+ "OFF":"خصم","WhatsApp":"واتساب","Instagram":"إنستغرام","TikTok":"تيك توك","LinkedIn":"لينكدإن",
 }
 def tx(m):
     raw=m.group(1); k=raw.strip()
