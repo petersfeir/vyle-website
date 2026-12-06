@@ -3,7 +3,7 @@ import re, urllib.parse
 s = open('index.html', encoding='utf-8').read()
 
 T = {  # visible text: exact text-node matches
- "Client login":"دخول العملاء","Brands":"علامة تجارية","growing":"تنمو","with us":"معنا",
+ "Client login":"دخول العملاء","Brands":"علامات تجارية","growing":"تنمو","with us":"معنا",
  "Menu":"القائمة","Close":"إغلاق","Services":"الخدمات","Portfolio":"أعمالنا","Packages":"الباقات",
  "Shop":"المتجر","About":"من نحن","Contact":"تواصل معنا","Email":"البريد الإلكتروني",
  "Ideas into":"من الفكرة","impact.":"إلى الأثر.","Branding · Video editing · AI creative":"هوية بصرية · مونتاج فيديو · إبداع بالذكاء الاصطناعي",
@@ -103,7 +103,7 @@ for a,b in SEC:
 AR_SPOT="const SPOT_TXT={lang:'ar-LB-u-nu-latn',short:m=>'',parts:(n,m)=>n>0?[n,n===1?'مكان متاح':'أماكن متاحة','· '+m]:['','محجوز بالكامل','· انضم لقائمة '+m],open:(n,m)=>(n===1?'مكان واحد متاح':n===2?'مكانان متاحان':n+' أماكن متاحة')+' في '+m,full:m=>'محجوز بالكامل · انضم لقائمة '+m,note:(n,m)=>' '+(n===1?'تبقّى مكان واحد':n===2?'تبقّى مكانان':'تبقّت '+n+' أماكن')+' فقط في '+m+'.',wa:m=>'مرحباً VYLE، أريد حجز أحد الأماكن المتاحة لشهر '+m+'.',card:(n,m)=>(n===1?'مكان متاح':'أماكن متاحة')+' في '+m,cta:'احجز مكانك ←',ctaFull:'انضم للقائمة ←',pill:(n,m)=>n>0?'5 علامات تجارية تنمو معنا. '+n+' أماكن متاحة في '+m:'5 علامات تجارية تنمو معنا. محجوز بالكامل'};"
 _i=body.index("const SPOT_TXT={lang:'en-GB'");_j=body.index('\n',_i);body=body[:_i]+AR_SPOT+body[_j:]
 body=body.replace('<p class="fine">For new clients, once per brand.${','<p class="fine">للعملاء الجدد، مرة واحدة لكل علامة تجارية.${')
-for a,b in [('aria-label="5 brands growing with us"','aria-label="5 علامات تجارية تنمو معنا"'),('<span>Brands growing with us</span>','<span>علامات تجارية تنمو معنا</span>'),('Monthly packages. Single videos anytime.','الباقات الشهرية. الفيديوهات المنفردة في أي وقت.')]:
+for a,b in [('aria-label="3 brands growing with us"','aria-label="3 علامات تجارية تنمو معنا"'),('<span>Brands growing with us</span>','<span>علامات تجارية تنمو معنا</span>'),('Monthly packages. Single videos anytime.','الباقات الشهرية. الفيديوهات المنفردة في أي وقت.')]:
     assert a in body, a; body=body.replace(a,b)
 _c="const CMT_TXT={lang:'en',comment:'Comment',title:'Comments',empty:'No comments yet. Be the first.',who:'Visitor',you:'You',text:'Add a comment…',send:'Send',sent:'Comment posted',held:'Thanks for your comment!',tooMany:'Too many comments for now. Try again later.',fail:'Could not send. Check your internet and try again.',close:'Close comments'};"
 assert _c in body;body=body.replace(_c,"const CMT_TXT={lang:'ar',comment:'تعليق',title:'التعليقات',empty:'لا تعليقات بعد. كن أول من يعلّق.',who:'زائر',you:'أنت',text:'أضف تعليقاً…',send:'إرسال',sent:'تم نشر تعليقك',held:'شكراً على تعليقك!',tooMany:'تعليقات كثيرة حالياً. حاول لاحقاً.',fail:'تعذّر الإرسال. تحقق من الإنترنت وحاول مجدداً.',close:'إغلاق التعليقات'};")
