@@ -28,6 +28,7 @@ function doPost(e) {
     else if (body.action === 'uploadDone') out = uploadDone_(body);
     else if (body.action === 'partnerJoin') out = partnerJoin_(body);
     else if (body.action === 'packageBuilt') out = packageBuilt_(body);
+    else if (body.action === 'approve') out = approve_(body);
     else out = { ok: false, error: 'unknown' };
   } catch (err) {
     out = { ok: false, error: 'server' };
@@ -372,7 +373,7 @@ function videos_(token) {
   const m = String(client.drive || '').match(/folders\/([A-Za-z0-9_-]+)/);
   if (!m) return { ok: true, videos: [] };
 
-  const out = [];
+  const out = [], approved = approvalsFor_(email);
   let files;
   try { files = DriveApp.getFolderById(m[1]).getFiles(); }
   catch (err) { return { ok: true, videos: [] }; }  // bad or missing folder link
@@ -391,7 +392,8 @@ function videos_(token) {
       id: f.getId(),
       type: type,
       name: f.getName().replace(/\.[^.]+$/, ''),
-      date: f.getDateCreated().toISOString()
+      date: f.getDateCreated().toISOString(),
+      approved: approved[f.getId()] || ''
     });
   }
   out.sort(function (a, b) { return a.date < b.date ? 1 : -1; });
@@ -858,5 +860,61 @@ function packageBuilt_(b) {
     cache.put('pb:all', String(g + 1), 3600);
   } finally { lock.releaseLock(); }
   return { ok: true };
+}
+
+/* ---------- approvals ---------- */
+// A client presses "Approve" on a finished video in the portal: it is saved in the Approvals tab
+// (a written record that they accepted the work) and VYLE gets an email.
+const APPROVALS_SHEET = 'Approvals';
+function approvalsSheet_() {
+  const ss = SpreadsheetApp.getActive();
+  let sh = ss.getSheetByName(APPROVALS_SHEET);
+  if (!sh) {
+    sh = ss.insertSheet(APPROVALS_SHEET);
+    sh.getRange(1, 1, 1, 5).setValues([['Approved on', 'Client', 'Client Email', 'Video', 'File ID']]).setFontWeight('bold');
+    sh.setFrozenRows(1);
+  }
+  return sh;
+}
+function approvalsFor_(email) {
+  const map = {};
+  try {
+    const sh = SpreadsheetApp.getActive().getSheetByName(APPROVALS_SHEET);
+    if (!sh || sh.getLastRow() < 2) return map;
+    sh.getRange(2, 1, sh.getLastRow() - 1, 5).getValues().forEach(function (r) {
+      if (String(r[2]).trim().toLowerCase() === email && r[4]) map[String(r[4])] = r[0] instanceof Date ? Utilities.formatDate(r[0], 'Asia/Beirut', 'yyyy-MM-dd') : String(r[0]).slice(0, 10);
+    });
+  } catch (e) {}
+  return map;
+}
+function approve_(b) {
+  if (!b.token) return { ok: false, error: 'signed_out' };
+  const email = CacheService.getScriptCache().get('t:' + b.token);
+  if (!email) return { ok: false, error: 'signed_out' };
+  const client = findClient_(email);
+  if (!client) return { ok: false, error: 'signed_out' };
+  const id = String(b.id || '');
+  if (!/^[A-Za-z0-9_-]{10,}$/.test(id)) return { ok: false, error: 'bad' };
+  const m = String(client.drive || '').match(/folders\/([A-Za-z0-9_-]+)/);
+  if (!m) return { ok: false, error: 'bad' };
+  // Only a video that sits in this client's own Final Delivery folder can be approved.
+  let file, mine = false;
+  try { file = DriveApp.getFileById(id); const ps = file.getParents(); while (ps.hasNext()) if (ps.next().getId() === m[1]) mine = true; } catch (e) {}
+  if (!mine) return { ok: false, error: 'bad' };
+  const done = approvalsFor_(email);
+  if (done[id]) return { ok: true, approved: done[id] };
+  const lock = LockService.getScriptLock(); lock.waitLock(20000);
+  const today = Utilities.formatDate(new Date(), 'Asia/Beirut', 'yyyy-MM-dd');
+  const name = file.getName().replace(/\.[^.]+$/, '');
+  try {
+    approvalsSheet_().appendRow([Utilities.formatDate(new Date(), 'Asia/Beirut', 'yyyy-MM-dd HH:mm'), safeCell_(client.name), email, safeCell_(name), id]);
+  } finally { lock.releaseLock(); }
+  try {
+    const me = Session.getEffectiveUser().getEmail();
+    MailApp.sendEmail({ to: me, name: 'VYLE portal', subject: client.name + ' approved "' + name + '"',
+      htmlBody: vyleEmail_('APPROVED', client.name + ' approved a video.', ['<b>' + name + '</b>', 'Approved in the client portal on ' + today + '. It is saved in the Approvals tab of the client tracker.'], '', '') });
+    logEmail_('Video approved', client.name, me, client.name + ' approved "' + name + '"');
+  } catch (e) { Logger.log('approve mail: ' + e); }
+  return { ok: true, approved: today };
 }
 
