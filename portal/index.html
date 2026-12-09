@@ -127,6 +127,8 @@ h1{margin-top:12px;font-size:clamp(40px,6.2vw,80px);font-weight:800;line-height:
 .feed-act{display:flex;flex-direction:column;align-items:center;gap:5px;background:none;border:0;padding:0;color:var(--cream);font:700 11px/1 Montserrat,Tajawal,sans-serif;letter-spacing:.02em;text-shadow:0 1px 4px #0009;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .feed-act span{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#0c295299;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px #faf4eb26;transition:transform .15s}
 .feed-act:active span{transform:scale(.9)}
+.feed-act.busy span{animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.55}}
 :root[dir=rtl] .feed-act[data-act=share] svg{transform:scaleX(-1)}
 .feed-act svg{width:24px;height:24px;fill:none;stroke:var(--cream);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 .feed-act.liked svg{fill:#ff4d6d;stroke:#ff4d6d;animation:likepop .35s ease}
@@ -487,6 +489,7 @@ async function loadVideos(oneOff,drive){lastLoad={oneOff,drive,at:Date.now()};co
       b.innerHTML=(new Date(v.date)>week?'<span class="v-new">'+V_TXT.isNew+'</span>':'')+(v.approved?'<span class="v-ok">✓<span class="v-okt"> '+AP_TXT.approved+'</span></span>':'')+(isPic(v)?'':'<span class="play" aria-hidden="true"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span>')+'<span class="v-cap"><span class="v-title">'+esc(v.name)+'</span><span class="v-date" style="display:block">'+V_DATE(v)+'</span></span>';
       grid.appendChild(b)});list.appendChild(grid)});
   requestAnimationFrame(sizeTiles);
+  if(canShareFiles)vlist.forEach(v=>saveMeta(v));
   vlist.forEach((v,i)=>{if(isPic(v))orient(v,i)});
 }
 // iPhone photos (HEIC) keep their rotation in a tag that Google's previews ignore, so they show sideways.
@@ -570,6 +573,27 @@ track.addEventListener('click',e=>{if(e.target.closest('a,button'))return;const 
   const now=Date.now();
   if(now-tapAt<300){clearTimeout(tapT);tapAt=0;burst(sl,e);if(!loved.has(vlist[factive].id))toggleLove(sl,vlist[factive]);return}
   tapAt=now;tapT=setTimeout(()=>{if(pic)return;if(fv.paused){fv.play().catch(()=>{});sl.classList.remove('paused')}else{fv.pause();sl.classList.add('paused')}},300)});
+// Save on phones: small files go straight to the phone's gallery through the share sheet ("Save Video").
+// Big files (over SAVE_MAX) and computers keep the normal full-quality download link.
+const SAVE_TXT={loading:p=>p+'%',again:'Tap again',fail:'Try again'};
+const SAVE_MAX=150*1024*1024;
+const canShareFiles=(()=>{try{return !!(navigator.canShare&&matchMedia('(pointer:coarse)').matches&&navigator.canShare({files:[new File([''],'x.mp4',{type:'video/mp4'})]}))}catch(e){return false}})();
+const EXT={'video/mp4':'mp4','video/quicktime':'mov','image/jpeg':'jpg','image/png':'png','image/heic':'heic','image/heif':'heif','image/webp':'webp'};
+async function saveMeta(v){if(v.meta)return v.meta;try{v.meta=await fetch('https://www.googleapis.com/drive/v3/files/'+enc(v.id)+'?fields=size,mimeType&key='+DRIVE_KEY).then(r=>r.json())}catch(e){v.meta={}}return v.meta}
+async function shareFile(a,f){try{await navigator.share({files:[f]});saveReset(a)}catch(e){if(e&&e.name==='AbortError'){saveReset(a);return}a.dataset.state='ready';a.querySelector('b').textContent=SAVE_TXT.again}}
+function saveReset(a){a.dataset.state='';a.querySelector('b').textContent=V_TXT.download;a.classList.remove('busy')}
+track.addEventListener('click',async e=>{const a=e.target.closest('.feed-act[data-act="download"]');if(!a||!canShareFiles)return;
+  const v=vlist[+a.closest('.feed-slide').dataset.i];
+  if(a.dataset.state==='ready'&&a._file){e.preventDefault();shareFile(a,a._file);return}
+  if(a.dataset.state==='big')return;                                   // big file: normal download link
+  if(a.dataset.state==='loading'){e.preventDefault();return}
+  const m=v.meta;if(!m||!m.size||+m.size>SAVE_MAX){if(m&&+m.size>SAVE_MAX)a.dataset.state='big';return}   // unknown or big: normal download
+  e.preventDefault();a.dataset.state='loading';a.classList.add('busy');const lab=a.querySelector('b');lab.textContent=SAVE_TXT.loading(0);
+  try{const r=await fetch(V_SRC(v.id));if(!r.ok)throw 0;const total=+m.size,reader=r.body.getReader(),parts=[];let got=0;
+    for(;;){const {done,value}=await reader.read();if(done)break;parts.push(value);got+=value.length;lab.textContent=SAVE_TXT.loading(Math.min(99,Math.round(got/total*100)))}
+    const type=m.mimeType||(isPic(v)?'image/jpeg':'video/mp4'),f=new File(parts,(v.name||'VYLE').replace(/[\\/:*?"<>|]/g,'')+'.'+(EXT[type]||(isPic(v)?'jpg':'mp4')),{type});
+    a._file=f;a.classList.remove('busy');shareFile(a,f)}
+  catch(x){a.dataset.state='big';a.classList.remove('busy');lab.textContent=SAVE_TXT.fail}});      // next tap uses the normal download
 // Approve: the client confirms a finished video (two taps, so it is never pressed by accident).
 const AP_TXT={approve:'Approve',confirm:'Tap again to approve',approved:'Approved',fail:'Try again'};
 const apBtn=v=>v.approved?'<span class="btn done">✓ '+AP_TXT.approved+'</span>':'<button class="btn" type="button" data-approve>'+AP_TXT.approve+'</button>';
