@@ -27,6 +27,7 @@ function doPost(e) {
     else if (body.action === 'uploadStart') out = uploadStart_(body);
     else if (body.action === 'uploadDone') out = uploadDone_(body);
     else if (body.action === 'partnerJoin') out = partnerJoin_(body);
+    else if (body.action === 'packageBuilt') out = packageBuilt_(body);
     else out = { ok: false, error: 'unknown' };
   } catch (err) {
     out = { ok: false, error: 'server' };
@@ -821,3 +822,41 @@ function partnerJoin_(b) {
     return { ok: true, code: code };
   } finally { lock.releaseLock(); }
 }
+
+/* ---------- package builder log ---------- */
+// Every package someone builds on the website (or asks for in the portal) is saved here,
+// so we can see how many videos people want and what kind.
+const BUILDS_SHEET = 'Package Builds';
+const BUILD_TYPES = { edited: 'Edited videos', ai_video: 'AI videos', ai_image: 'AI images' };
+function packageBuilt_(b) {
+  const n = Math.round(Number(b.videos));
+  if (!(n >= 1 && n <= 30)) return { ok: false, error: 'bad' };
+  const cache = CacheService.getScriptCache();
+  const g = Number(cache.get('pb:all') || 0);
+  if (g >= 300) return { ok: true };                                    // quietly ignore floods
+  const types = (Array.isArray(b.types) ? b.types : []).map(function (t) { return BUILD_TYPES[t]; }).filter(Boolean).join(', ');
+  const plan = ['Starter', 'Growth', 'Pro'].indexOf(String(b.plan)) >= 0 ? String(b.plan) : '';
+  const portal = b.source === 'portal';
+  const when = portal ? (b.when === 'monthly' ? 'Every month (upgrade)' : 'This month only') : '';
+  const ref = String(b.ref || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 20);
+  let client = '';
+  if (portal && b.token) {
+    const email = cache.get('t:' + b.token);
+    if (email) { try { const c = findClient_(email); client = (c && c.name) || email; } catch (e) { client = email; } }
+  }
+  const lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    const ss = SpreadsheetApp.getActive();
+    let sh = ss.getSheetByName(BUILDS_SHEET);
+    if (!sh) {
+      sh = ss.insertSheet(BUILDS_SHEET);
+      sh.getRange(1, 1, 1, 9).setValues([['Date', 'Where', 'Language', 'Videos / month', 'What they need', 'Started from', 'Extra or upgrade', 'Referred by', 'Client']]).setFontWeight('bold');
+      sh.setFrozenRows(1);
+    }
+    sh.appendRow([Utilities.formatDate(new Date(), 'Asia/Beirut', 'yyyy-MM-dd HH:mm'), portal ? 'Client portal' : 'Website',
+      b.lang === 'ar' ? 'Arabic' : 'English', n, types, plan ? plan + ' package' : (portal ? '' : 'Build my package'), when, ref, safeCell_(client)]);
+    cache.put('pb:all', String(g + 1), 3600);
+  } finally { lock.releaseLock(); }
+  return { ok: true };
+}
+

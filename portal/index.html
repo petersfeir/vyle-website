@@ -209,6 +209,21 @@ body.menu-on>:not(.film):not(.tint):not(.nav):not(script):not(#ptr){visibility:h
 @media(max-width:560px){.vids,.up{margin-top:28px}}
 html.modal-open,html.modal-open body{overflow:hidden;overscroll-behavior:none}
 .ref-dlg{overscroll-behavior:contain}
+.more-link{margin-top:14px;padding:0;border:0;background:none;color:var(--cream);font:600 13px 'Montserrat',sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.more-link:hover{color:var(--mist)}
+.pk-count{display:flex;align-items:center;gap:12px;margin-top:18px;padding:14px;border:1px solid var(--dline)}
+.pk-count button{width:52px;height:52px;flex:none;border:1px solid var(--dline);background:transparent;color:var(--cream);font:500 26px/1 'Montserrat',sans-serif;cursor:pointer;transition:border-color .2s,opacity .2s}
+.pk-count button:hover{border-color:var(--cream)}
+.pk-count button:disabled{opacity:.3;cursor:default;border-color:var(--dline)}
+.pk-n{flex:1;min-width:0;margin:0;text-align:center}
+.pk-n b{display:block;font-size:52px;font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--cream)}
+.pk-n small{display:block;margin-top:6px;font-size:12px;color:var(--mist)}
+.pk-l{margin-top:16px}
+.pk-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pk-chips button{height:38px;padding:0 14px;border:1px solid var(--dline);border-radius:20px;font:700 11px/1 'Montserrat',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mist);background:#081d3c80;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.pk-chips button:hover{color:var(--cream);border-color:var(--mist)}
+.pk-chips button[aria-pressed="true"]{background:var(--cream);color:var(--navy);border-color:var(--cream)}
+@media(max-width:380px){.pk-count{padding:10px;gap:8px}.pk-count button{width:44px;height:44px;font-size:22px}.pk-n b{font-size:42px}}
 </style>
 </head>
 <body>
@@ -279,6 +294,7 @@ html.modal-open,html.modal-open body{overflow:hidden;overscroll-behavior:none}
         <p class="big"><span id="d-used"></span><small> / <span id="d-incl"></span> <span id="d-word">used</span></small></p>
         <div class="meter" aria-hidden="true"><b id="d-bar"></b></div>
         <p class="sub" id="d-left"></p>
+        <button class="more-link" type="button" id="more-open" aria-haspopup="dialog">Need more videos?</button>
       </div>
       <div class="tile">
         <p class="label">Package</p>
@@ -325,6 +341,16 @@ html.modal-open,html.modal-open body{overflow:hidden;overscroll-behavior:none}
   <div class="ref-link"><span id="ref-url" dir="ltr"></span><button type="button" id="ref-copy">Copy</button></div>
   <a class="btn" id="ref-wa" href="#" target="_blank" rel="noopener">Share on WhatsApp</a>
   <p class="ref-stat" id="ref-stat"></p>
+</dialog>
+<dialog class="ref-dlg" id="more-dlg" aria-labelledby="more-h">
+  <button class="ref-x" type="button" id="more-close" aria-label="Close">✕</button>
+  <p class="label">More videos</p>
+  <h2 id="more-h">How many more videos?</h2>
+  <div class="pk-count"><button type="button" id="more-minus">&minus;</button><p class="pk-n" aria-live="polite"><b id="more-n"></b><small id="more-unit"></small></p><button type="button" id="more-plus">+</button></div>
+  <div class="pk-chips" id="more-when"><button type="button" data-v="once" aria-pressed="true">This month only</button><button type="button" data-v="monthly" aria-pressed="false">Every month</button></div>
+  <p class="label pk-l">What do you need?</p>
+  <div class="pk-chips" id="more-types"><button type="button" data-k="edited" aria-pressed="true">Edited videos</button><button type="button" data-k="ai_video" aria-pressed="false">AI videos</button><button type="button" data-k="ai_image" aria-pressed="false">AI images</button></div>
+  <a class="btn" id="more-send" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
 </dialog>
 <div class="feed" id="feed" hidden role="dialog" aria-modal="true" aria-label="Your work">
   <div class="feed-top"><span class="feed-count" id="feed-count"></span><div class="feed-tools"><button class="feed-btn" type="button" id="feed-sound" aria-label="Sound off"></button><button class="feed-btn" type="button" id="feed-close" aria-label="Close">✕</button></div></div>
@@ -375,8 +401,30 @@ $('ref-toggle').addEventListener('click',()=>{const d=$('ref-dlg');if(d.showModa
 $('ref-dlg').addEventListener('close',()=>document.documentElement.classList.remove('modal-open'));
 $('ref-close').addEventListener('click',()=>$('ref-dlg').close());
 $('ref-dlg').addEventListener('click',e=>{if(e.target===e.currentTarget)e.currentTarget.close()});
+// Need more videos: the client picks how many more (this month or every month) and sends it on WhatsApp.
+const MORE_TXT={unit:n=>n===1?'more video':'more videos',less:'Fewer videos',more:'More videos',
+  names:{edited:'Edited videos',ai_video:'AI videos',ai_image:'AI images'},
+  msg:(who,n,monthly,t)=>'Hi VYLE, it\'s '+who+'. '+(monthly?'I\'d like to add '+n+' video'+(n===1?'':'s')+' to my package every month':'I\'d like '+n+' more video'+(n===1?'':'s')+' this month')+(t.length?' ('+t.join(', ')+')':'')+'. Can you send me the price?'};
+(function(){
+  let n=2,client=null;const dlg=$('more-dlg'),num=$('more-n'),unit=$('more-unit'),minus=$('more-minus'),plus=$('more-plus'),send=$('more-send');
+  minus.setAttribute('aria-label',MORE_TXT.less);plus.setAttribute('aria-label',MORE_TXT.more);
+  const when=()=>dlg.querySelector('#more-when [aria-pressed="true"]').dataset.v;
+  const keys=()=>[...dlg.querySelectorAll('#more-types [aria-pressed="true"]')].map(b=>b.dataset.k);
+  function upd(){n=Math.max(1,Math.min(20,n));num.textContent=n;unit.textContent=MORE_TXT.unit(n);minus.disabled=n<=1;plus.disabled=n>=20;
+    const who=(client&&client.name)||'a VYLE client';
+    send.href='https://wa.me/96170508546?text='+encodeURIComponent(MORE_TXT.msg(who,n,when()==='monthly',keys().map(k=>MORE_TXT.names[k])))}
+  minus.addEventListener('click',()=>{n--;upd()});plus.addEventListener('click',()=>{n++;upd()});
+  dlg.querySelectorAll('#more-when button').forEach(b=>b.addEventListener('click',()=>{dlg.querySelectorAll('#more-when button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));upd()}));
+  dlg.querySelectorAll('#more-types button').forEach(b=>b.addEventListener('click',()=>{b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'));upd()}));
+  send.addEventListener('click',()=>{try{fetch(API,{method:'POST',keepalive:true,body:JSON.stringify({action:'packageBuilt',source:'portal',lang:document.documentElement.lang==='ar'?'ar':'en',token:store.get(),videos:n,types:keys(),when:when()})}).catch(()=>{})}catch(e){}});
+  window.setMoreClient=c=>{client=c};
+  $('more-open').addEventListener('click',()=>{upd();if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');document.documentElement.classList.add('modal-open')});
+  dlg.addEventListener('close',()=>document.documentElement.classList.remove('modal-open'));
+  $('more-close').addEventListener('click',()=>dlg.close());
+  dlg.addEventListener('click',e=>{if(e.target===e.currentTarget)dlg.close()});
+})();
 function showDash(c){
-  showRef(c);
+  showRef(c);if(window.setMoreClient)setMoreClient(c);
   $('d-name').textContent=c.name||'Your brand';$('d-status').textContent=c.status||'Active';
   $('d-used').textContent=c.delivered;$('d-incl').textContent=c.included||'—';
   // One-off jobs (Single Video) are not monthly, so they get one-off wording.

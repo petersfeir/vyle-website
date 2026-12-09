@@ -722,19 +722,19 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden)kick
         <div class="plan-top"><p class="label">Starter</p></div>
         <p class="price"><span class="num-to" data-to="4">4</span><small> videos / month</small></p>
         <ul><li>Edited videos, AI videos or AI images: mix as you like</li><li>Cover image and caption for each</li><li>2 revision rounds per video</li><li>24/7 support for any adjustment</li><li class="more">More, tailored to your business</li></ul>
-        <a class="btn" href="https://wa.me/96170508546?text=Hi%20VYLE%2C%20I%27m%20interested%20in%20the%20Starter%20package.%20Can%20you%20send%20me%20the%20details%20and%20price%3F" target="_blank" rel="noopener">Ask about Starter</a>
+        <a class="btn" href="#build" data-plan="Starter" data-n="4">Ask about Starter</a>
       </div>
       <div class="plan main" style="--fx:0px;--ry:0deg;--dd:0s">
         <div class="plan-top"><p class="label">Growth</p><span class="tag">Most popular</span></div>
         <p class="price"><span class="num-to" data-to="8">8</span><small> videos / month</small></p>
         <ul><li>Edited videos, AI videos or AI images: mix as you like</li><li>Cover image and caption for each</li><li>3 revision rounds per video</li><li>24/7 support for any adjustment</li><li class="more">More, tailored to your business</li></ul>
-        <a class="btn" href="https://wa.me/96170508546?text=Hi%20VYLE%2C%20I%27m%20interested%20in%20the%20Growth%20package.%20Can%20you%20send%20me%20the%20details%20and%20price%3F" target="_blank" rel="noopener">Ask about Growth</a>
+        <a class="btn" href="#build" data-plan="Growth" data-n="8">Ask about Growth</a>
       </div>
       <div class="plan" style="--fx:calc(-100% - 16px);--ry:-38deg;--dd:.18s">
         <div class="plan-top"><p class="label">Pro</p></div>
         <p class="price"><span class="num-to" data-to="12">12</span><small> videos / month</small></p>
         <ul><li>Edited videos, AI videos or AI images: mix as you like</li><li>Cover image and caption for each</li><li>Unlimited revisions</li><li>Monthly strategy call</li><li>24/7 support for any adjustment</li><li class="more">More, tailored to your business</li></ul>
-        <a class="btn" href="https://wa.me/96170508546?text=Hi%20VYLE%2C%20I%27m%20interested%20in%20the%20Pro%20package.%20Can%20you%20send%20me%20the%20details%20and%20price%3F" target="_blank" rel="noopener">Ask about Pro</a>
+        <a class="btn" href="#build" data-plan="Pro" data-n="12">Ask about Pro</a>
       </div>
     </div>
     <div class="custom" data-from="fade">
@@ -1187,9 +1187,10 @@ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest
 {const fb=document.querySelector('.foot-band');if(fb&&'IntersectionObserver' in window)new IntersectionObserver(e=>document.body.classList.toggle('at-foot',e[0].isIntersecting)).observe(fb)}
 if(location.hash==='#refer'){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}addEventListener('load',()=>setTimeout(showRefer,300),{once:true})}
 // Package builder: pick how many videos and what kind, then send it on WhatsApp.
-const PK_TXT={unit:n=>n===1?'video / month':'videos / month',less:'Fewer videos',more:'More videos',plans:{4:'Starter',8:'Growth',12:'Pro'},match:p=>'Same as our '+p+' package',types:['Edited videos','AI videos','AI images'],
-  msg:(n,t)=>"Hi VYLE, I'd like to build my package: "+n+(n===1?' video':' videos')+' a month'+(t.length?' ('+t.join(', ')+')':'')+'. Can you send me the price?'};
-function showBuild(){show(`<div class="rf pk"><p class="label">Build my package</p>
+const PK_TXT={unit:n=>n===1?'video / month':'videos / month',less:'Fewer videos',more:'More videos',plans:{4:'Starter',8:'Growth',12:'Pro'},match:p=>'Same as our '+p+' package',planLabel:p=>p+' package',types:['Edited videos','AI videos','AI images'],
+  msg:(n,t)=>"Hi VYLE, I'd like to build my package: "+n+(n===1?' video':' videos')+' a month'+(t.length?' ('+t.join(', ')+')':'')+'. Can you send me the price?',
+  planMsg:(p,n,t)=>"Hi VYLE, I'm interested in the "+p+' package: '+n+' videos a month'+(t.length?' ('+t.join(', ')+')':'')+'. Can you send me the details and price?'};
+function showBuild(preset){show(`<div class="rf pk"><p class="label">Build my package</p>
 <h2 id="viewer-title">How many videos a month?</h2>
 <div class="pk-count"><button type="button" class="pk-minus">&minus;</button><p class="pk-n" aria-live="polite"><b></b><small></small></p><button type="button" class="pk-plus">+</button></div>
 <input class="pk-range" type="range" min="1" max="30" step="1">
@@ -1205,16 +1206,21 @@ function showBuild(){show(`<div class="rf pk"><p class="label">Build my package<
   const on=[true,false,false];
   PK_TXT.types.forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-pressed',String(on[i]));
     b.addEventListener('click',()=>{on[i]=!on[i];b.setAttribute('aria-pressed',String(on[i]));upd()});chips.appendChild(b)});
-  let n=6;
+  const plan=preset&&PK_TXT.plans[preset]?preset:0;let n=plan||6;
+  if(plan){box.querySelector('.label').textContent=PK_TXT.planLabel(PK_TXT.plans[plan]);send.dataset.where=['','','','','Starter','','','','Growth','','','','Pro'][plan]+' package';}
   function upd(){n=Math.max(1,Math.min(30,n));num.textContent=n;unit.textContent=PK_TXT.unit(n);range.value=n;
     minus.disabled=n<=1;plus.disabled=n>=30;const p=PK_TXT.plans[n];hint.textContent=p?PK_TXT.match(p):'';
-    send.href='https://wa.me/96170508546?text='+encodeURIComponent(PK_TXT.msg(n,PK_TXT.types.filter((t,i)=>on[i])))}
+    const picked=PK_TXT.types.filter((t,i)=>on[i]);
+    send.href='https://wa.me/96170508546?text='+encodeURIComponent(plan&&n===plan?PK_TXT.planMsg(PK_TXT.plans[plan],n,picked):PK_TXT.msg(n,picked))}
   minus.addEventListener('click',()=>{n--;upd()});plus.addEventListener('click',()=>{n++;upd()});
   range.addEventListener('input',()=>{n=+range.value;upd()});
-  send.addEventListener('click',()=>{if(typeof gtag==='function')gtag('event','package_built',{videos:n})});
+  send.addEventListener('click',()=>{const keys=['edited','ai_video','ai_image'].filter((k,i)=>on[i]),pl=plan?['','','','','Starter','','','','Growth','','','','Pro'][plan]:'';
+    if(typeof gtag==='function')gtag('event','package_built',{videos:n,content:keys.join('+')||'none',plan:pl||'custom'});
+    let ref='';try{const o=JSON.parse(localStorage.getItem('vyle_ref')||'null');if(o&&o.r&&Date.now()-o.t<60*864e5)ref=o.r}catch(e){}
+    try{fetch(RF_API,{method:'POST',keepalive:true,body:JSON.stringify({action:'packageBuilt',source:'site',lang:document.documentElement.lang==='ar'?'ar':'en',videos:n,types:keys,plan:pl,ref})}).catch(()=>{})}catch(e){}});
   upd();
 }
-document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href="#build"]');if(!a)return;e.preventDefault();if(typeof setMenu==='function')try{setMenu(false)}catch(_){}showBuild()});
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href="#build"]');if(!a)return;e.preventDefault();if(typeof setMenu==='function')try{setMenu(false)}catch(_){}showBuild(+a.dataset.n||0)});
 if(location.hash==='#build'){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}addEventListener('load',()=>setTimeout(showBuild,300),{once:true})}
 </script>
 </body>
