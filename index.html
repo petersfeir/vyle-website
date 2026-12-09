@@ -542,6 +542,21 @@ dialog.glass{overflow-x:hidden}
 .rf-form .btn{margin-top:4px}
 .rf-form .btn:disabled{opacity:.6}
 .rf-err{font-size:12px;color:#ff9a8a}
+.pk-count{display:flex;align-items:center;gap:12px;margin-top:20px;padding:14px;border:1px solid var(--dline)}
+.pk-count button{width:52px;height:52px;flex:none;border:1px solid var(--dline);background:transparent;color:var(--cream);font:500 26px/1 'Montserrat',sans-serif;cursor:pointer;transition:border-color .2s,opacity .2s}
+.pk-count button:hover{border-color:var(--cream)}
+.pk-count button:disabled{opacity:.3;cursor:default;border-color:var(--dline)}
+.pk-n{flex:1;min-width:0;text-align:center}
+.pk-n b{display:block;font-size:52px;font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--cream)}
+.pk-n small{display:block;margin-top:6px;font-size:12px;color:var(--mist)}
+.pk-range{display:block;width:100%;margin-top:14px;accent-color:#faf4eb;cursor:pointer}
+.pk-hint{margin-top:6px;min-height:1.5em;font-size:12px;color:var(--mist);text-align:center}
+.pk-l{margin-top:16px}
+.pk-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pk-chips button{height:38px;padding:0 14px;border:1px solid var(--dline);border-radius:20px;font:700 11px/1 'Montserrat',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mist);background:#081d3c80;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.pk-chips button:hover{color:var(--cream);border-color:var(--mist)}
+.pk-chips button[aria-pressed="true"]{background:var(--cream);color:var(--navy);border-color:var(--cream)}
+@media(max-width:380px){.pk-count{margin-top:16px;padding:10px;gap:8px}.pk-count button{width:44px;height:44px;font-size:22px}.pk-n b{font-size:42px}.pk-n small{font-size:11px}.pk-l{margin-top:12px}}
 .rf-done{margin-top:20px;padding-top:18px;border-top:1px solid var(--dline)}
 .rf-link{display:flex;align-items:center;gap:10px;margin-top:10px;padding:6px 6px 6px 14px;border:1px solid var(--dline);min-width:0}
 .rf-link span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;font-weight:600;color:var(--cream)}
@@ -724,7 +739,7 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden)kick
     </div>
     <div class="custom" data-from="fade">
       <div><h3>Need something different?</h3><p>Every business is different. Tell us what you need and we'll build your package around it.</p></div>
-      <a class="btn" href="https://wa.me/96170508546?text=Hi%20VYLE%2C%20I%27d%20like%20a%20custom%20package%20for%20my%20business." target="_blank" rel="noopener" data-where="custom package">Build my package</a>
+      <a class="btn" href="#build" data-where="custom package">Build my package</a>
     </div>
   </div>
 </section>
@@ -1171,6 +1186,36 @@ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest
 {const st=()=>document.body.classList.toggle('past-hero',scrollY>innerHeight*.3);addEventListener('scroll',st,{passive:true});st()}
 {const fb=document.querySelector('.foot-band');if(fb&&'IntersectionObserver' in window)new IntersectionObserver(e=>document.body.classList.toggle('at-foot',e[0].isIntersecting)).observe(fb)}
 if(location.hash==='#refer'){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}addEventListener('load',()=>setTimeout(showRefer,300),{once:true})}
+// Package builder: pick how many videos and what kind, then send it on WhatsApp.
+const PK_TXT={unit:n=>n===1?'video / month':'videos / month',less:'Fewer videos',more:'More videos',plans:{4:'Starter',8:'Growth',12:'Pro'},match:p=>'Same as our '+p+' package',types:['Edited videos','AI videos','AI images'],
+  msg:(n,t)=>"Hi VYLE, I'd like to build my package: "+n+(n===1?' video':' videos')+' a month'+(t.length?' ('+t.join(', ')+')':'')+'. Can you send me the price?'};
+function showBuild(){show(`<div class="rf pk"><p class="label">Build my package</p>
+<h2 id="viewer-title">How many videos a month?</h2>
+<div class="pk-count"><button type="button" class="pk-minus">&minus;</button><p class="pk-n" aria-live="polite"><b></b><small></small></p><button type="button" class="pk-plus">+</button></div>
+<input class="pk-range" type="range" min="1" max="30" step="1">
+<p class="pk-hint"></p>
+<p class="label pk-l">What do you need?</p>
+<div class="pk-chips"></div>
+<a class="btn pk-send" href="#" target="_blank" rel="noopener" data-where="package builder">Send on WhatsApp</a>
+<p class="rf-fine">We'll reply with your price.</p></div>`);
+  dlg.classList.add('glass');
+  const box=dlg.querySelector('.pk'),minus=box.querySelector('.pk-minus'),plus=box.querySelector('.pk-plus'),range=box.querySelector('.pk-range'),
+    num=box.querySelector('.pk-n b'),unit=box.querySelector('.pk-n small'),hint=box.querySelector('.pk-hint'),chips=box.querySelector('.pk-chips'),send=box.querySelector('.pk-send');
+  minus.setAttribute('aria-label',PK_TXT.less);plus.setAttribute('aria-label',PK_TXT.more);range.setAttribute('aria-label',dlg.querySelector('#viewer-title').textContent);
+  const on=[true,false,false];
+  PK_TXT.types.forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-pressed',String(on[i]));
+    b.addEventListener('click',()=>{on[i]=!on[i];b.setAttribute('aria-pressed',String(on[i]));upd()});chips.appendChild(b)});
+  let n=6;
+  function upd(){n=Math.max(1,Math.min(30,n));num.textContent=n;unit.textContent=PK_TXT.unit(n);range.value=n;
+    minus.disabled=n<=1;plus.disabled=n>=30;const p=PK_TXT.plans[n];hint.textContent=p?PK_TXT.match(p):'';
+    send.href='https://wa.me/96170508546?text='+encodeURIComponent(PK_TXT.msg(n,PK_TXT.types.filter((t,i)=>on[i])))}
+  minus.addEventListener('click',()=>{n--;upd()});plus.addEventListener('click',()=>{n++;upd()});
+  range.addEventListener('input',()=>{n=+range.value;upd()});
+  send.addEventListener('click',()=>{if(typeof gtag==='function')gtag('event','package_built',{videos:n})});
+  upd();
+}
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href="#build"]');if(!a)return;e.preventDefault();if(typeof setMenu==='function')try{setMenu(false)}catch(_){}showBuild()});
+if(location.hash==='#build'){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}addEventListener('load',()=>setTimeout(showBuild,300),{once:true})}
 </script>
 </body>
 </html>
