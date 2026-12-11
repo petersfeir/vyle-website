@@ -222,10 +222,22 @@ h2{font-size:clamp(28px,3.6vw,50px);line-height:1.05;letter-spacing:-.035em;font
 .card.now{cursor:zoom-in}
 .card-sound{position:absolute;right:10px;top:10px;z-index:1;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#081d3cc0;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:var(--cream);opacity:0;transition:opacity .4s}
 .card-sound svg{width:17px;height:17px;fill:currentColor}
-.card-bar{position:absolute;left:0;right:0;bottom:0;z-index:2;height:3px;background:#faf4eb38;opacity:0;transition:opacity .4s}
-.card-bar b{display:block;height:100%;background:var(--cream);transform:scaleX(0);transform-origin:left}
-[dir=rtl] .card-bar b{transform-origin:right}
+.card-bar{opacity:0;transition:opacity .4s;pointer-events:none}
+/* Scrubber: a line with a dot; hold and drag to any second, the time shows above the dot. */
+.scrub{position:absolute;left:0;right:0;bottom:0;z-index:3;height:22px;touch-action:none;cursor:pointer;--p:0}
+.scrub::before,.scrub b{content:"";position:absolute;bottom:0;height:3px;border-radius:2px;transition:height .15s}
+.scrub::before{left:0;right:0;background:#faf4eb38}
+.scrub b{left:0;width:calc(var(--p)*100%);background:var(--cream)}
+.scrub i{position:absolute;bottom:-4px;left:calc(var(--p)*100%);width:11px;height:11px;margin-left:-5.5px;border-radius:50%;background:var(--cream);box-shadow:0 1px 6px #0008;transition:transform .15s}
+[dir=rtl] .scrub b{left:auto;right:0}
+[dir=rtl] .scrub i{left:auto;right:calc(var(--p)*100%);margin:0 -5.5px 0 0}
+.scrub.drag::before,.scrub.drag b{height:5px}
+.scrub.drag i{transform:scale(1.35)}
+.scrub-tip{position:absolute;bottom:16px;left:clamp(40px,calc(var(--p)*100%),calc(100% - 40px));transform:translateX(-50%);padding:5px 9px;border-radius:10px;background:#081d3ce6;color:var(--cream);font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;direction:ltr;opacity:0;pointer-events:none;transition:opacity .15s}
+[dir=rtl] .scrub-tip{left:auto;right:clamp(40px,calc(var(--p)*100%),calc(100% - 40px));transform:translateX(50%)}
+.scrub.drag .scrub-tip{opacity:1}
 .card.now.playing .card-sound,.card.now.playing .card-bar{opacity:1}
+.card.now.playing .card-bar{pointer-events:auto}
 .card.now.playing .card-sound{animation:sndPulse 2.4s ease-in-out 3}
 @keyframes sndPulse{50%{transform:scale(1.15)}}
 .reel-info{display:flex;justify-content:space-between;align-items:end;gap:16px;max-width:620px;margin:clamp(24px,3vw,34px) auto 0}
@@ -246,7 +258,7 @@ h2{font-size:clamp(28px,3.6vw,50px);line-height:1.05;letter-spacing:-.035em;font
 .feed-track::-webkit-scrollbar{display:none}
 .feed-slide{position:relative;height:100svh;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;background:#000 center/contain no-repeat}
 .feed-slide video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
-.feed-info{position:absolute;inset:auto 0 0 0;z-index:2;padding:80px 18px calc(18px + env(safe-area-inset-bottom,0px));background:linear-gradient(0deg,#000000d9 0%,#00000080 55%,#0000 100%);pointer-events:none}
+.feed-info{position:absolute;inset:auto 0 0 0;z-index:2;padding:80px 18px calc(32px + env(safe-area-inset-bottom,0px));background:linear-gradient(0deg,#000000d9 0%,#00000080 55%,#0000 100%);pointer-events:none}
 .feed-info .label{color:var(--mist);font-size:10px}
 @media(min-width:761px){
   .feed{background:#05101f}
@@ -272,7 +284,7 @@ h2{font-size:clamp(28px,3.6vw,50px);line-height:1.05;letter-spacing:-.035em;font
 .feed-play{position:absolute;inset:0;margin:auto;z-index:2;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:#0009;pointer-events:none;opacity:0;transition:opacity .2s}
 .feed-play svg{width:24px;height:24px;fill:#fff;margin-inline-start:4px}
 .feed-slide.paused .feed-play{opacity:1}
-.feed-acts{position:absolute;inset-inline-end:10px;bottom:calc(98px + env(safe-area-inset-bottom,0px));z-index:4;display:flex;flex-direction:column;align-items:center;gap:16px}
+.feed-acts{position:absolute;inset-inline-end:10px;bottom:calc(112px + env(safe-area-inset-bottom,0px));z-index:4;display:flex;flex-direction:column;align-items:center;gap:16px}
 .feed-act{display:flex;flex-direction:column;align-items:center;gap:5px;background:none;border:0;padding:0;color:var(--cream);font:700 11px/1 Montserrat,Tajawal,sans-serif;letter-spacing:.02em;text-shadow:0 1px 4px #0009;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .feed-act span{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#0c295299;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px #faf4eb26;transition:transform .15s}
 .feed-act:active span{transform:scale(.9)}
@@ -285,8 +297,7 @@ h2{font-size:clamp(28px,3.6vw,50px);line-height:1.05;letter-spacing:-.035em;font
 .feed-toast{position:absolute;left:50%;top:calc(70px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:6;padding:9px 16px;border-radius:20px;background:#0c2952e6;color:var(--cream);font-size:12px;font-weight:700;pointer-events:none;animation:feedhint 1.8s ease both}
 .feed-hint{position:absolute;left:50%;bottom:calc(150px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:3;padding:8px 14px;border-radius:20px;background:#0c2952e6;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;pointer-events:none;animation:feedhint 2.6s ease 1s both}
 @keyframes feedhint{0%{opacity:0;transform:translate(-50%,10px)}15%,75%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-6px)}}
-.feed-bar{position:absolute;inset:auto 0 0 0;z-index:3;height:3px;background:#ffffff26}
-.feed-bar b{display:block;height:100%;width:0;background:var(--cream)}
+.feed-bar{bottom:env(safe-area-inset-bottom,0px);height:28px;z-index:4}
 dialog.watch{width:min(440px,94vw);padding:18px}
 dialog.watch{position:fixed}
 .watch-acts{display:flex;gap:10px;margin-top:12px}
@@ -667,7 +678,7 @@ document.querySelectorAll('video[data-film]').forEach(function(v){
 // iPhone Low Power Mode and some in-app browsers block autoplay and show a play button.
 // The button is hidden; the film starts on the visitor's first touch, tap or key press, and again when they come back to the tab.
 (function(){var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function kick(){if(still)return;document.querySelectorAll('video[data-film],.card video').forEach(function(v){if(v.paused&&v.isConnected){var p=v.play();if(p)p.catch(function(){})}})}
+function kick(){if(still)return;document.querySelectorAll('video[data-film],.card video:not([data-hold])').forEach(function(v){if(v.paused&&v.isConnected){var p=v.play();if(p)p.catch(function(){})}})}
 ['touchstart','touchend','pointerdown','click','keydown'].forEach(function(e){addEventListener(e,kick,{passive:true,capture:true})});
 document.addEventListener('visibilitychange',function(){if(!document.hidden)kick()});addEventListener('pageshow',kick);})();
 </script>
@@ -885,9 +896,19 @@ const WORK=[
   const deck=document.getElementById('deck'),meta=document.getElementById('r-meta'),title=document.getElementById('r-title'),count=document.getElementById('r-count');
   let list=WORK,cur=0,cards=[],seen=false;
   const pad=n=>String(n).padStart(2,'0');
+  const mmss=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+pad(s%60)};
+  // Hold the line (or its dot) and drag: the video follows the finger and the second shows above it; it plays on when let go.
+  function scrub(el,getV){const tip=el.querySelector('.scrub-tip'),rtl=document.documentElement.dir==='rtl';let drag=false,was=false,v=null;
+    const at=e=>{const r=el.getBoundingClientRect();let f=(e.clientX-r.left)/r.width;if(rtl)f=1-f;return Math.min(1,Math.max(0,f))};
+    const set=e=>{const f=at(e);el.style.setProperty('--p',f);v.currentTime=Math.min(f*v.duration,v.duration-.1);tip.textContent=mmss(f*v.duration)+' / '+mmss(v.duration)};
+    el.addEventListener('pointerdown',e=>{v=getV();if(!v||!v.duration)return;e.preventDefault();e.stopPropagation();drag=true;was=!v.paused;v.dataset.hold='1';v.pause();el.classList.add('drag');try{el.setPointerCapture(e.pointerId)}catch(_){}set(e)});
+    el.addEventListener('pointermove',e=>{if(drag){e.preventDefault();set(e)}});
+    const end=e=>{e.stopPropagation();if(!drag)return;drag=false;el.classList.remove('drag');delete v.dataset.hold;if(was)v.play().catch(()=>{})};
+    el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);el.addEventListener('click',e=>e.stopPropagation());
+    return ()=>drag}
   function build(){deck.innerHTML='';cards=list.map((w,i)=>{const b=document.createElement('button');b.type='button';b.className='card';b.dataset.i=i;
     b.setAttribute('aria-label',w.t+', '+w.svc);
-    b.innerHTML=`<img alt="${w.t}, ${w.m}" decoding="async" width="540" height="960" sizes="(max-width:700px) 56vw, 280px"><span class="card-tag">${w.svc}</span>${w.client?'<span class="card-client">Client work</span>':''}<span class="card-sound" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9.2h3.6L11.5 5v14l-4.9-4.2H3z"/><path d="M15 9l6 6m0-6l-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><span class="card-bar" aria-hidden="true"><b></b></span>`;deck.appendChild(b);return b});layout()}
+    b.innerHTML=`<img alt="${w.t}, ${w.m}" decoding="async" width="540" height="960" sizes="(max-width:700px) 56vw, 280px"><span class="card-tag">${w.svc}</span>${w.client?'<span class="card-client">Client work</span>':''}<span class="card-sound" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9.2h3.6L11.5 5v14l-4.9-4.2H3z"/><path d="M15 9l6 6m0-6l-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><span class="card-bar scrub" aria-hidden="true"><b></b><i></i><span class="scrub-tip"></span></span>`;deck.appendChild(b);return b});layout()}
   function layout(){
     const n=list.length;
     cards.forEach((c,i)=>{let o=i-cur;if(o>n/2)o-=n;if(o<-n/2)o+=n;const a=Math.abs(o);
@@ -898,13 +919,13 @@ const WORK=[
     const w=list[cur];meta.textContent=(w.client?'Client work · ':'')+w.m;title.replaceChildren(Object.assign(document.createElement('bdi'),{textContent:w.t}));count.textContent=pad(cur+1)+' / '+pad(n);
     preview()}
   // The centre card plays the whole piece muted, with a progress line and a sound-off icon, then moves on to the next piece.
-  function preview(){cards.forEach((c,i)=>{const v=c.querySelector('video');if(i!==cur&&v){v.pause();v.remove();c.classList.remove('playing');c.querySelector('.card-bar b').style.transform=''}});
+  function preview(){cards.forEach((c,i)=>{const v=c.querySelector('video');if(i!==cur&&v){v.pause();v.remove();c.classList.remove('playing');c.querySelector('.card-bar').style.setProperty('--p',0)}});
     if(reduce||!seen)return;const c=cards[cur];if(c.querySelector('video'))return;
     const v=document.createElement('video');v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.poster=`assets/work/${list[cur].id}.webp`;v.src=`assets/work/${list[cur].id}.mp4`;
-    const bar=c.querySelector('.card-bar b');
+    const bar=c.querySelector('.card-bar');if(!bar.dataset.s){bar.dataset.s=1;bar.busy=scrub(bar,()=>c.querySelector('video'))}
     v.addEventListener('playing',()=>{v.classList.add('on');c.classList.add('playing')},{once:true});
-    v.addEventListener('timeupdate',()=>{if(v.duration)bar.style.transform=`scaleX(${v.currentTime/v.duration})`});
-    v.addEventListener('ended',()=>{if(seen&&!fopen&&!dlg.open&&cards[cur]===c&&list.length>1)go(1);else{v.currentTime=0;v.play().catch(()=>{})}});
+    v.addEventListener('timeupdate',()=>{if(v.duration&&!bar.busy())bar.style.setProperty('--p',v.currentTime/v.duration)});
+    v.addEventListener('ended',()=>{if(bar.busy())return;if(seen&&!fopen&&!dlg.open&&cards[cur]===c&&list.length>1)go(1);else{v.currentTime=0;v.play().catch(()=>{})}});
     c.appendChild(v);const p=v.play();if(p)p.catch(()=>{})}
   function go(d){cur=(cur+d+list.length)%list.length;layout()}
 
@@ -932,11 +953,11 @@ const WORK=[
     fv.poster=`assets/work/${w.id}.webp`;fv.src=`assets/work/${w.id}.mp4`;if(resumeAt){const t0=resumeAt;resumeAt=0;fv.addEventListener('loadedmetadata',()=>{if(fv.duration>t0)fv.currentTime=t0},{once:true})}sl.insertBefore(fv,sl.firstChild);fsetSound();
     const p=fv.play();if(p)p.catch(()=>{fmuted=true;fsetSound();fv.play().catch(()=>sl.classList.add('paused'))});
     if(typeof gtag==='function')gtag('event','portfolio_play',{item:w.t,mode:'reel'})}
-  fv.addEventListener('timeupdate',()=>{const sl=fslides[factive];if(!sl||!fv.duration)return;sl.querySelector('.feed-bar b').style.width=(fv.currentTime/fv.duration*100)+'%'});
+  fv.addEventListener('timeupdate',()=>{const sl=fslides[factive];if(!sl||!fv.duration)return;const b=sl.querySelector('.feed-bar');if(!b.busy||!b.busy())b.style.setProperty('--p',fv.currentTime/fv.duration)});
   function openFeed(){fopen=true;track.innerHTML='';factive=-1;
     fslides=list.map((w,i)=>{const sl=document.createElement('section');sl.className='feed-slide';sl.dataset.i=i;sl.style.backgroundImage=`url(assets/work/${w.id}.webp)`;
-      sl.innerHTML=`<span class="feed-play" aria-hidden="true"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span><div class="feed-info"><p class="label">${w.client?'Client work · ':''}${w.m}</p><h3><bdi>${w.t}</bdi></h3><a class="btn" data-where="portfolio reel" href="https://wa.me/96170508546?text=${encodeURIComponent("Hi VYLE, I saw "+w.t+" on your website and I'd like something like it for my brand.")}" target="_blank" rel="noopener">Want this for your brand?</a></div><div class="feed-acts"><button class="feed-act" type="button" data-act="like" aria-pressed="false"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 7.9 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.4 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg></span><b></b></button><button class="feed-act" type="button" data-act="share"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l7 7-7 7M21 12H10c-3.9 0-7 3.1-7 7"/></svg></span><b></b></button></div><div class="feed-bar"><b></b></div>`;
-      track.appendChild(sl);likeUI(sl,w.id);sl.querySelector('[data-act=share] b').textContent=FEED_TXT.share;
+      sl.innerHTML=`<span class="feed-play" aria-hidden="true"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span><div class="feed-info"><p class="label">${w.client?'Client work · ':''}${w.m}</p><h3><bdi>${w.t}</bdi></h3><a class="btn" data-where="portfolio reel" href="https://wa.me/96170508546?text=${encodeURIComponent("Hi VYLE, I saw "+w.t+" on your website and I'd like something like it for my brand.")}" target="_blank" rel="noopener">Want this for your brand?</a></div><div class="feed-acts"><button class="feed-act" type="button" data-act="like" aria-pressed="false"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 7.9 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.4 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg></span><b></b></button><button class="feed-act" type="button" data-act="share"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l7 7-7 7M21 12H10c-3.9 0-7 3.1-7 7"/></svg></span><b></b></button></div><div class="feed-bar scrub" aria-hidden="true"><b></b><i></i><span class="scrub-tip"></span></div>`;
+      track.appendChild(sl);{const fb=sl.querySelector('.feed-bar');fb.busy=scrub(fb,()=>+sl.dataset.i===factive?fv:null)}likeUI(sl,w.id);sl.querySelector('[data-act=share] b').textContent=FEED_TXT.share;
       const cb=document.createElement('button');cb.className='feed-act';cb.type='button';cb.dataset.act='comment';cb.setAttribute('aria-label',CMT_TXT.title);cb.innerHTML='<span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/></svg></span><b></b>';sl.querySelector('.feed-acts').insertBefore(cb,sl.querySelector('[data-act=share]'));cmtUI(sl,w.id);return sl});
     loadComments().then(()=>fslides.forEach((x,i)=>cmtUI(x,list[i].id)));
     loadLikes().then(()=>fslides.forEach((x,i)=>likeUI(x,list[i].id)));
