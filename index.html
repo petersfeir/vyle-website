@@ -236,6 +236,7 @@ h2{font-size:clamp(28px,3.6vw,50px);line-height:1.05;letter-spacing:-.035em;font
 .scrub-tip{position:absolute;bottom:16px;left:clamp(40px,calc(var(--p)*100%),calc(100% - 40px));transform:translateX(-50%);padding:5px 9px;border-radius:10px;background:#081d3ce6;color:var(--cream);font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;direction:ltr;opacity:0;pointer-events:none;transition:opacity .15s}
 [dir=rtl] .scrub-tip{left:auto;right:clamp(40px,calc(var(--p)*100%),calc(100% - 40px));transform:translateX(50%)}
 .scrub.drag .scrub-tip{opacity:1}
+.card:has(.scrub.drag) .card-tag,.feed-slide:has(.scrub.drag) :is(.feed-info,.feed-acts){opacity:0!important;transition:opacity .15s}
 .card.now.playing .card-sound,.card.now.playing .card-bar{opacity:1}
 .card.now.playing .card-bar{pointer-events:auto}
 .card.now.playing .card-sound{animation:sndPulse 2.4s ease-in-out 3}
