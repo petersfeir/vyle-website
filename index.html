@@ -220,8 +220,8 @@ h2{font-size:clamp(28px,3.6vw,50px);line-height:1.05;letter-spacing:-.035em;font
 .card.now .card-tag{opacity:1}
 .card-client{position:absolute;left:12px;top:12px;z-index:1;padding:5px 9px;border-radius:12px;background:var(--cream);font-size:9px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--navy);box-shadow:0 4px 14px #081d3c59}
 .card.now{cursor:zoom-in}
-.card-sound{position:absolute;right:10px;top:10px;z-index:1;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#081d3cc0;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:var(--cream);opacity:0;transition:opacity .4s}
-.card-sound svg{width:15px;height:15px;fill:currentColor}
+.card-sound{position:absolute;right:10px;top:10px;z-index:1;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#081d3cc0;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:var(--cream);opacity:0;transition:opacity .4s}
+.card-sound svg{width:17px;height:17px;fill:currentColor}
 .card-bar{position:absolute;left:0;right:0;bottom:0;z-index:2;height:3px;background:#faf4eb38;opacity:0;transition:opacity .4s}
 .card-bar b{display:block;height:100%;background:var(--cream);transform:scaleX(0);transform-origin:left}
 [dir=rtl] .card-bar b{transform-origin:right}
@@ -887,7 +887,7 @@ const WORK=[
   const pad=n=>String(n).padStart(2,'0');
   function build(){deck.innerHTML='';cards=list.map((w,i)=>{const b=document.createElement('button');b.type='button';b.className='card';b.dataset.i=i;
     b.setAttribute('aria-label',w.t+', '+w.svc);
-    b.innerHTML=`<img alt="${w.t}, ${w.m}" decoding="async" width="540" height="960" sizes="(max-width:700px) 56vw, 280px"><span class="card-tag">${w.svc}</span>${w.client?'<span class="card-client">Client work</span>':''}<span class="card-sound" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.6 3 2.7-2.7-1.4-1.4-2.7 2.7-2.7-2.7-1.4 1.4 2.7 2.7-2.7 2.7 1.4 1.4 2.7-2.7 2.7 2.7 1.4-1.4z"/></svg></span><span class="card-bar" aria-hidden="true"><b></b></span>`;deck.appendChild(b);return b});layout()}
+    b.innerHTML=`<img alt="${w.t}, ${w.m}" decoding="async" width="540" height="960" sizes="(max-width:700px) 56vw, 280px"><span class="card-tag">${w.svc}</span>${w.client?'<span class="card-client">Client work</span>':''}<span class="card-sound" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9.2h3.6L11.5 5v14l-4.9-4.2H3z"/><path d="M15 9l6 6m0-6l-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><span class="card-bar" aria-hidden="true"><b></b></span>`;deck.appendChild(b);return b});layout()}
   function layout(){
     const n=list.length;
     cards.forEach((c,i)=>{let o=i-cur;if(o>n/2)o-=n;if(o<-n/2)o+=n;const a=Math.abs(o);
@@ -921,7 +921,7 @@ const WORK=[
   const feed=document.getElementById('feed'),track=document.getElementById('feed-track'),fcount=document.getElementById('feed-count'),fsound=document.getElementById('feed-sound');
   const phone=matchMedia('(max-width:760px)');
   const ICON_ON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
-  const ICON_OFF='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.6 3 2.7-2.7-1.4-1.4-2.7 2.7-2.7-2.7-1.4 1.4 2.7 2.7-2.7 2.7 1.4 1.4 2.7-2.7 2.7 2.7 1.4-1.4z"/></svg>';
+  const ICON_OFF='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.2h3.6L11.5 5v14l-4.9-4.2H3z"/><path d="M15 9l6 6m0-6l-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
   const fv=document.createElement('video');fv.playsInline=true;fv.setAttribute('playsinline','');fv.loop=true;fv.preload='auto';
   let fslides=[],factive=-1,fio=null,fmuted=false,fopen=false,resumeAt=0;
   function fsetSound(){fv.muted=fmuted;fsound.innerHTML=fmuted?ICON_OFF:ICON_ON;fsound.setAttribute('aria-label',fmuted?'Sound off':'Sound on')}
