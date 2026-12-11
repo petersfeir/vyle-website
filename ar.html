@@ -220,6 +220,14 @@ h2{font-size:clamp(28px,3.6vw,50px);line-height:1.05;letter-spacing:-.035em;font
 .card.now .card-tag{opacity:1}
 .card-client{position:absolute;left:12px;top:12px;z-index:1;padding:5px 9px;border-radius:12px;background:var(--cream);font-size:9px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--navy);box-shadow:0 4px 14px #081d3c59}
 .card.now{cursor:zoom-in}
+.card-sound{position:absolute;right:10px;top:10px;z-index:1;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#081d3cc0;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:var(--cream);opacity:0;transition:opacity .4s}
+.card-sound svg{width:15px;height:15px;fill:currentColor}
+.card-bar{position:absolute;left:0;right:0;bottom:0;z-index:2;height:3px;background:#faf4eb38;opacity:0;transition:opacity .4s}
+.card-bar b{display:block;height:100%;background:var(--cream);transform:scaleX(0);transform-origin:left}
+[dir=rtl] .card-bar b{transform-origin:right}
+.card.now.playing .card-sound,.card.now.playing .card-bar{opacity:1}
+.card.now.playing .card-sound{animation:sndPulse 2.4s ease-in-out 3}
+@keyframes sndPulse{50%{transform:scale(1.15)}}
 .reel-info{display:flex;justify-content:space-between;align-items:end;gap:16px;max-width:620px;margin:clamp(24px,3vw,34px) auto 0}
 .reel-text{min-width:0}
 .reel-text .label{color:var(--mist)}
@@ -887,7 +895,7 @@ const WORK=[
   const pad=n=>String(n).padStart(2,'0');
   function build(){deck.innerHTML='';cards=list.map((w,i)=>{const b=document.createElement('button');b.type='button';b.className='card';b.dataset.i=i;
     b.setAttribute('aria-label',w.t+', '+w.svc);
-    b.innerHTML=`<img alt="${w.t}, ${w.m}" decoding="async" width="540" height="960" sizes="(max-width:700px) 56vw, 280px"><span class="card-tag">${w.svc}</span>${w.client?'<span class="card-client">أعمال العملاء</span>':''}`;deck.appendChild(b);return b});layout()}
+    b.innerHTML=`<img alt="${w.t}, ${w.m}" decoding="async" width="540" height="960" sizes="(max-width:700px) 56vw, 280px"><span class="card-tag">${w.svc}</span>${w.client?'<span class="card-client">أعمال العملاء</span>':''}<span class="card-sound" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.6 3 2.7-2.7-1.4-1.4-2.7 2.7-2.7-2.7-1.4 1.4 2.7 2.7-2.7 2.7 1.4 1.4 2.7-2.7 2.7 2.7 1.4-1.4z"/></svg></span><span class="card-bar" aria-hidden="true"><b></b></span>`;deck.appendChild(b);return b});layout()}
   function layout(){
     const n=list.length;
     cards.forEach((c,i)=>{let o=i-cur;if(o>n/2)o-=n;if(o<-n/2)o+=n;const a=Math.abs(o);
@@ -897,10 +905,15 @@ const WORK=[
       const im=c.querySelector('img');if(a<=2&&!im.srcset){const id=list[i].id;im.srcset=`assets/work/${id}-s.webp 300w, assets/work/${id}.webp 540w`;im.src=`assets/work/${id}.webp`}});
     const w=list[cur];meta.textContent=(w.client?'أعمال العملاء · ':'')+w.m;title.replaceChildren(Object.assign(document.createElement('bdi'),{textContent:w.t}));count.textContent=pad(cur+1)+' / '+pad(n);
     preview()}
-  function preview(){cards.forEach((c,i)=>{const v=c.querySelector('video');if(i!==cur&&v){v.pause();v.remove()}});
+  // The centre card plays the whole piece muted, with a progress line and a sound-off icon, then moves on to the next piece.
+  function preview(){cards.forEach((c,i)=>{const v=c.querySelector('video');if(i!==cur&&v){v.pause();v.remove();c.classList.remove('playing');c.querySelector('.card-bar b').style.transform=''}});
     if(reduce||!seen)return;const c=cards[cur];if(c.querySelector('video'))return;
-    const v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.src=`assets/work/${list[cur].id}-p.mp4`;
-    v.addEventListener('playing',()=>v.classList.add('on'),{once:true});c.appendChild(v);const p=v.play();if(p)p.catch(()=>{})}
+    const v=document.createElement('video');v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.poster=`assets/work/${list[cur].id}.webp`;v.src=`assets/work/${list[cur].id}.mp4`;
+    const bar=c.querySelector('.card-bar b');
+    v.addEventListener('playing',()=>{v.classList.add('on');c.classList.add('playing')},{once:true});
+    v.addEventListener('timeupdate',()=>{if(v.duration)bar.style.transform=`scaleX(${v.currentTime/v.duration})`});
+    v.addEventListener('ended',()=>{if(seen&&!fopen&&!dlg.open&&cards[cur]===c&&list.length>1)go(1);else{v.currentTime=0;v.play().catch(()=>{})}});
+    c.appendChild(v);const p=v.play();if(p)p.catch(()=>{})}
   function go(d){cur=(cur+d+list.length)%list.length;layout()}
 
   // Likes: real counts shared by everyone, kept in VYLE's Supabase project. Each browser gets a random id so it can like a piece once.
@@ -918,13 +931,13 @@ const WORK=[
   const ICON_ON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
   const ICON_OFF='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.6 3 2.7-2.7-1.4-1.4-2.7 2.7-2.7-2.7-1.4 1.4 2.7 2.7-2.7 2.7 1.4 1.4 2.7-2.7 2.7 2.7 1.4-1.4z"/></svg>';
   const fv=document.createElement('video');fv.playsInline=true;fv.setAttribute('playsinline','');fv.loop=true;fv.preload='auto';
-  let fslides=[],factive=-1,fio=null,fmuted=false,fopen=false;
+  let fslides=[],factive=-1,fio=null,fmuted=false,fopen=false,resumeAt=0;
   function fsetSound(){fv.muted=fmuted;fsound.innerHTML=fmuted?ICON_OFF:ICON_ON;fsound.setAttribute('aria-label',fmuted?'الصوت مغلق':'الصوت مفتوح')}
   function factivate(i){if(i===factive||!fslides[i])return;factive=i;cur=i;const w=list[i],sl=fslides[i];
     fcount.textContent=pad(i+1)+' / '+pad(list.length);feed.style.setProperty('--feed-bg',`url(assets/work/${w.id}.webp)`);
     document.getElementById('feed-up').disabled=i===0;document.getElementById('feed-down').disabled=i===list.length-1;
     fslides.forEach(x=>x.classList.remove('paused'));
-    fv.poster=`assets/work/${w.id}.webp`;fv.src=`assets/work/${w.id}.mp4`;sl.insertBefore(fv,sl.firstChild);fsetSound();
+    fv.poster=`assets/work/${w.id}.webp`;fv.src=`assets/work/${w.id}.mp4`;if(resumeAt){const t0=resumeAt;resumeAt=0;fv.addEventListener('loadedmetadata',()=>{if(fv.duration>t0)fv.currentTime=t0},{once:true})}sl.insertBefore(fv,sl.firstChild);fsetSound();
     const p=fv.play();if(p)p.catch(()=>{fmuted=true;fsetSound();fv.play().catch(()=>sl.classList.add('paused'))});
     if(typeof gtag==='function')gtag('event','portfolio_play',{item:w.t,mode:'reel'})}
   fv.addEventListener('timeupdate',()=>{const sl=fslides[factive];if(!sl||!fv.duration)return;sl.querySelector('.feed-bar b').style.width=(fv.currentTime/fv.duration*100)+'%'});
@@ -1007,7 +1020,7 @@ const WORK=[
   document.getElementById('feed-close').addEventListener('click',()=>closeFeed(false));
   addEventListener('popstate',()=>closeFeed(true));
   addEventListener('keydown',e=>{if(!fopen)return;const sh=document.querySelector('.feed-sheet.open');if(sh&&e.key==='Escape'){closeSheet();return}if(e.target.closest&&e.target.closest('input,textarea'))return;if(e.key==='Escape')closeFeed(false);else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();track.scrollBy({top:(e.key==='ArrowDown'?1:-1)*track.clientHeight,behavior:'smooth'})}});
-  function watch(){openFeed();return;const w=list[cur];pause();
+  function watch(){const cv=cards[cur]&&cards[cur].querySelector('video');resumeAt=cv&&cv.currentTime>1&&!cv.ended?cv.currentTime:0;openFeed();return;const w=list[cur];pause();
     show(`<p class="label" style="color:var(--mist)">${w.client?'أعمال العملاء · ':''}${w.m}</p><h2 id="viewer-title" style="margin-top:6px"><bdi>${w.t}</bdi></h2><video src="assets/work/${w.id}.mp4" poster="assets/work/${w.id}.webp" controls autoplay playsinline></video><div class="watch-acts"><button class="feed-act" type="button" data-act="like" aria-pressed="false"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 7.9 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.4 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg></span><b></b></button><button class="feed-act" type="button" data-act="share"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l7 7-7 7M21 12H10c-3.9 0-7 3.1-7 7"/></svg></span><b></b></button></div><a class="btn" data-where="portfolio viewer" href="https://wa.me/96170508546?text=${encodeURIComponent("مرحباً VYLE، شاهدت "+w.t+" على موقعكم وأريد شيئاً مشابهاً لعلامتي التجارية.")}" target="_blank" rel="noopener">تريد مثله لعلامتك؟</a>`);
     dlg.classList.add('watch');likeUI(dlg,w.id);dlg.querySelector('[data-act=share] b').textContent=FEED_TXT.share;loadLikes().then(()=>{if(dlg.open)likeUI(dlg,w.id)});if(typeof gtag==='function')gtag('event','portfolio_play',{item:w.t})}
   function pause(){const v=cards[cur]&&cards[cur].querySelector('video');if(v)v.pause()}
