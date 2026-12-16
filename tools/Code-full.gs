@@ -993,6 +993,7 @@ function shopOrder_(b) {
 // event_id is the Whop payment id, the same id the shop's browser pixel sends, so Meta counts the sale once.
 const META_PIXEL = '1663689204719617';
 function metaPurchase_(b, pay, prod, email, name) {
+  if (String(b.internal || '') === '1') return 'Meta: skipped (VYLE device)';
   const token = PropertiesService.getScriptProperties().getProperty('CAPI_TOKEN');
   if (!token) return 'Meta: no token';
   const h = function (v) {
