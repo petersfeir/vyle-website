@@ -949,7 +949,7 @@ function shopOrder_(b) {
     let sh = ss.getSheetByName(SHOP_SHEET);
     if (!sh) {
       sh = ss.insertSheet(SHOP_SHEET);
-      sh.appendRow(['Date', 'Payment', 'Product', 'Buyer', 'Email', 'Amount', 'Language', 'Download email']);
+      sh.appendRow(['Date', 'Payment', 'Product', 'Buyer', 'Email', 'Amount', 'Language', 'Download email', 'Meta']);
       sh.setFrozenRows(1);
     }
     const ids = sh.getRange(1, 2, Math.max(sh.getLastRow(), 1), 1).getValues().map(function (r) { return String(r[0]); });
@@ -983,6 +983,44 @@ function shopOrder_(b) {
       MailApp.sendEmail({ to: me, name: 'VYLE shop', subject: 'New shop sale: ' + prod.name + (amount ? ' (' + amount + ')' : ''),
         htmlBody: vyleEmail_('NEW SALE', prod.name + ' sold.', ['Buyer: <b>' + (name || '—') + '</b><br>Email: ' + email + (amount ? '<br>Amount: ' + amount : ''), 'Download email: ' + sent + '. Every sale is in the Shop Orders tab.'], '', '') });
     } catch (e) { Logger.log('shop notify: ' + e); }
+    try { sh.getRange(row, 9).setValue(metaPurchase_(b, pay, prod, email, name)); } catch (e) { Logger.log('meta capi: ' + e); }
     return { ok: sent === 'Sent' };
   } finally { lock.releaseLock(); }
 }
+
+// Sends the sale to Meta (Conversions API) so ads count purchases the browser pixel misses.
+// Needs the Script Property CAPI_TOKEN (Events Manager > Data source > Settings > Conversions API > Generate access token).
+// event_id is the Whop payment id, the same id the shop's browser pixel sends, so Meta counts the sale once.
+const META_PIXEL = '1663689204719617';
+function metaPurchase_(b, pay, prod, email, name) {
+  const token = PropertiesService.getScriptProperties().getProperty('CAPI_TOKEN');
+  if (!token) return 'Meta: no token';
+  const h = function (v) {
+    v = String(v || '').trim().toLowerCase();
+    if (!v) return undefined;
+    return Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, v, Utilities.Charset.UTF_8)
+      .map(function (x) { return ('0' + (x & 0xff).toString(16)).slice(-2); }).join('');
+  };
+  const noEmail = /^NO BUYER EMAIL/.test(String(name || ''));
+  const first = noEmail ? '' : String(name || '').split(' ')[0];
+  const user = noEmail ? {} : { em: [h(email)] };
+  if (first) user.fn = [h(first)];
+  if (b.uid) user.external_id = [h(b.uid)];
+  if (b.ip) user.client_ip_address = String(b.ip);
+  if (b.ua) user.client_user_agent = String(b.ua);
+  if (b.fbp) user.fbp = String(b.fbp);
+  if (b.fbc) user.fbc = String(b.fbc);
+  const value = Number(b.amount) || 0;
+  const ev = {
+    event_name: 'Purchase', event_time: Math.floor(Date.now() / 1000), event_id: pay, action_source: 'website',
+    event_source_url: String(b.url || 'https://shop.vylelb.com/'), user_data: user,
+    custom_data: { value: value, currency: String(b.currency || 'USD').toUpperCase(), content_ids: [String(b.product)], content_type: 'product', content_name: prod.name }
+  };
+  const r = UrlFetchApp.fetch('https://graph.facebook.com/v21.0/' + META_PIXEL + '/events?access_token=' + encodeURIComponent(token), {
+    method: 'post', contentType: 'application/json', payload: JSON.stringify({ data: [ev] }), muteHttpExceptions: true
+  });
+  const code = r.getResponseCode();
+  if (code !== 200) Logger.log('meta capi ' + code + ': ' + r.getContentText().slice(0, 300));
+  return code === 200 ? 'Meta: sent' : 'Meta: error ' + code;
+}
+
