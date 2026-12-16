@@ -12,7 +12,7 @@
 <!-- Google Analytics -->
 <script>
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
-gtag('js',new Date());gtag('config','G-0S7D8YQK2B');
+gtag('js',new Date());gtag('config','G-0S7D8YQK2B',/(^|\.)vylelb\.com$/.test((document.referrer.split('/')[2]||''))?{ignore_referrer:true}:{});
 // Load the Analytics script once the page has finished loading, so it never slows the first view.
 addEventListener('load',function(){setTimeout(function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-0S7D8YQK2B';document.head.appendChild(s)},1200)});
 </script>
@@ -25,9 +25,11 @@ t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
 document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init','1663689204719617');
 fbq('track','PageView');
-// Every tap on a WhatsApp button counts as a lead ("Contact") for Meta ads.
+// Every tap on a WhatsApp button counts as a lead ("Contact") for Meta ads and Google Analytics.
 document.addEventListener('click',function(e){
-  if(e.target.closest&&e.target.closest('a[href*="wa.me"]')&&window.fbq)fbq('track','Contact');
+  if(!(e.target.closest&&e.target.closest('a[href*="wa.me"]')))return;
+  if(window.fbq)fbq('track','Contact');
+  if(typeof gtag==='function')gtag('event','contact',{method:'whatsapp'});
 },true);
 </script>
 <link rel="icon" href="favicon.ico?v=2" sizes="48x48">
@@ -1220,7 +1222,7 @@ function showRefer(){show(`<div class="rf"><p class="label">رشّح واربح<
     if(bad){er.textContent=RF_TXT.err[bad];er.hidden=false;return}
     b.disabled=true;b.textContent=RF_TXT.wait;
     try{const r=await(await fetch(RF_API,{method:'POST',body:JSON.stringify({action:'partnerJoin',name,phone,email,hp:f.hp.value})})).json();
-      if(r.ok){try{localStorage.setItem('vyle_my_ref',r.code)}catch(_){}rfDone(r.code);if(typeof gtag==='function')gtag('event','refer_signup')}
+      if(r.ok){try{localStorage.setItem('vyle_my_ref',r.code)}catch(_){}rfDone(r.code);if(typeof gtag==='function')gtag('event','refer_signup');if(window.fbq)fbq('track','CompleteRegistration',{content_name:'Refer & earn'})}
       else{er.textContent=RF_TXT.err[r.error]||RF_TXT.err.server;er.hidden=false}}
     catch(x){er.textContent=RF_TXT.err.server;er.hidden=false}
     b.disabled=false;b.textContent=RF_TXT.get});
@@ -1264,6 +1266,7 @@ function showBuild(preset){show(`<div class="rf pk"><p class="label">صمّم ب
   range.addEventListener('input',()=>{n=+range.value;upd()});
   send.addEventListener('click',()=>{const keys=['edited','ai_video','ai_image'].filter((k,i)=>on[i]),pl=plan?['','','','','Starter','','','','Growth','','','','Pro'][plan]:'';
     if(typeof gtag==='function')gtag('event','package_built',{videos:n,content:keys.join('+')||'none',plan:pl||'custom'});
+    if(window.fbq)fbq('track','Lead',{content_name:'Package builder',content_category:pl||'custom'});
     let ref='';try{const o=JSON.parse(localStorage.getItem('vyle_ref')||'null');if(o&&o.r&&Date.now()-o.t<60*864e5)ref=o.r}catch(e){}
     try{fetch(RF_API,{method:'POST',keepalive:true,body:JSON.stringify({action:'packageBuilt',source:'site',lang:document.documentElement.lang==='ar'?'ar':'en',videos:n,types:keys,plan:pl,ref})}).catch(()=>{})}catch(e){}});
   upd();
