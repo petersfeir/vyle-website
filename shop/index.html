@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#081d3c">
+<meta name="color-scheme" content="dark">
+<title>VYLE Shop | Ideas into impact.</title>
+<link rel="manifest" href="/site.webmanifest">
+<link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="preconnect" href="https://shop.vylelb.com">
+<!-- The VYLE shop inside the installed VYLE app (phones and tablets), so it opens with no browser bar on top.
+     Opened in a normal browser, this page just goes to shop.vylelb.com. -->
+<style>
+html,body{margin:0;height:100%;background:#081d3c;overflow:hidden;overscroll-behavior:none}
+#box{position:fixed;top:env(safe-area-inset-top,0px);right:env(safe-area-inset-right,0px);bottom:env(safe-area-inset-bottom,0px);left:env(safe-area-inset-left,0px)}
+iframe{display:block;width:100%;height:100%;border:0;background:#081d3c;color-scheme:dark}
+</style>
+</head>
+<body>
+<div id="box"><iframe id="shop" title="VYLE Shop" allow="payment *; clipboard-write *; web-share *; fullscreen *; autoplay *; publickey-credentials-get *"></iframe></div>
+<script>
+(function(){
+var S='https://shop.vylelb.com',q=new URLSearchParams(location.search),to=q.get('to')||'/';
+if(!/^\/(?!\/)/.test(to))to='/';
+var app=matchMedia('(display-mode: standalone), (display-mode: fullscreen), (display-mode: minimal-ui)').matches||navigator.standalone;
+try{app=app||sessionStorage.getItem('vyleApp')==='1'}catch(e){}
+if(!app){location.replace(S+to);return}
+if(/^\/ar(\/|$|\?|#)/.test(to))document.documentElement.lang='ar';
+document.getElementById('shop').src=S+to;
+// The shop tells this page where it is, so reopening the app lands on the same shop page.
+addEventListener('message',function(e){var d=e.data;if(e.origin!==S||!d||typeof d.vyleShop!=='string'||!/^\/(?!\/)/.test(d.vyleShop))return;
+  try{history.replaceState(null,'','/shop/?to='+encodeURIComponent(d.vyleShop))}catch(err){}
+  if(typeof d.title==='string'&&d.title)document.title=d.title;
+  document.documentElement.lang=/^\/ar(\/|$|\?|#)/.test(d.vyleShop)?'ar':'en'});
+})();
+</script>
+</body>
+</html>
