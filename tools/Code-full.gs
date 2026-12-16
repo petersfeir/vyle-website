@@ -29,6 +29,7 @@ function doPost(e) {
     else if (body.action === 'partnerJoin') out = partnerJoin_(body);
     else if (body.action === 'packageBuilt') out = packageBuilt_(body);
     else if (body.action === 'approve') out = approve_(body);
+    else if (body.action === 'shopOrder') out = shopOrder_(body);
     else out = { ok: false, error: 'unknown' };
   } catch (err) {
     out = { ok: false, error: 'server' };
@@ -918,3 +919,70 @@ function approve_(b) {
   return { ok: true, approved: today };
 }
 
+/* ---------- Shop (shop.vylelb.com): email the buyer their download ---------- */
+/* The shop's server calls this once a Whop payment is confirmed as paid.
+   Every payment is emailed once only, and logged in the "Shop Orders" tab. */
+const SHOP_KEY = 'SET_IN_APPS_SCRIPT'; // the real key lives only in the Apps Script editor (this file is public)
+const SHOP_PRODUCTS = {
+  prod_57TSypALmZUab: {
+    name: 'VYLE Sound FX Pack Vol. 1', nameAr: 'VYLE Sound FX Pack Vol. 1',
+    link: 'https://drive.google.com/drive/folders/1urF5xsqqpMTb6DixJ-Y43ItJXsK12AU7?usp=sharing',
+    info: '1,000 sounds in 12 folders, MP3 320 kbps.', infoAr: '1,000 صوت في 12 مجلداً بصيغة MP3 بجودة 320 kbps.'
+  }
+};
+const SHOP_SHEET = 'Shop Orders';
+
+function shopOrder_(b) {
+  if (String(b.key || '') !== SHOP_KEY) return { ok: false, error: 'unknown' };
+  const pay = String(b.payment || '').trim();
+  if (!/^pay_[A-Za-z0-9]+$/.test(pay)) return { ok: false, error: 'payment' };
+  const prod = SHOP_PRODUCTS[String(b.product || '')];
+  if (!prod) return { ok: false, error: 'product' };
+  const email = clean_(b.email);
+  if (!email || !validEmail_(email)) return { ok: false, error: 'email' };
+  const ar = b.lang === 'ar';
+  const name = String(b.name || '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 60);
+  const first = name.split(' ')[0];
+  const lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    const ss = SpreadsheetApp.getActive();
+    let sh = ss.getSheetByName(SHOP_SHEET);
+    if (!sh) {
+      sh = ss.insertSheet(SHOP_SHEET);
+      sh.appendRow(['Date', 'Payment', 'Product', 'Buyer', 'Email', 'Amount', 'Language', 'Download email']);
+      sh.setFrozenRows(1);
+    }
+    const ids = sh.getRange(1, 2, Math.max(sh.getLastRow(), 1), 1).getValues().map(function (r) { return String(r[0]); });
+    if (ids.indexOf(pay) >= 0) return { ok: true, already: true };
+    const amount = b.amount ? String(b.amount) + ' ' + String(b.currency || 'USD').toUpperCase() : '';
+    sh.appendRow([Utilities.formatDate(new Date(), 'Asia/Beirut', 'yyyy-MM-dd HH:mm'), pay, prod.name, safeCell_(name), email, amount, ar ? 'Arabic' : 'English', 'Sending']);
+    const row = sh.getLastRow();
+    let sent = 'Sent';
+    try {
+      const subject = ar ? 'تحميلك من VYLE: ' + prod.nameAr : 'Your VYLE download: ' + prod.name;
+      let html = ar
+        ? vyleEmail_('متجر VYLE', 'أصواتك جاهزة' + (first ? '، ' + first : '') + '.', [
+            'شكراً لشرائك <b>' + prod.nameAr + '</b>.',
+            prod.infoAr + ' حمّل المجلدات واحفظها على جهازك.',
+            '<b>الرخصة:</b> استخدم الأصوات في أعمالك وأعمال عملائك، بما في ذلك المحتوى الذي يحقق دخلاً. لا تُعِد بيع الأصوات نفسها ولا تشاركها.',
+            'تحتاج مساعدة؟ رُدّ على هذا البريد.'
+          ], 'افتح مجلد التحميل', prod.link)
+        : vyleEmail_('VYLE SHOP', 'Your sounds are ready' + (first ? ', ' + first : '') + '.', [
+            'Thank you for buying the <b>' + prod.name + '</b>.',
+            prod.info + ' Download the folders and save them to your computer.',
+            '<b>Licence:</b> use the sounds in your own and client work, including monetised content. Don\'t resell, share or give away the sounds themselves.',
+            'Need help? Just reply to this email.'
+          ], 'OPEN THE DOWNLOAD FOLDER', prod.link);
+      if (ar) html = '<div dir="rtl" style="text-align:right">' + html + '</div>';
+      MailApp.sendEmail({ to: email, name: 'VYLE', replyTo: 'info.vyle.lb@gmail.com', subject: subject, htmlBody: html });
+      logEmail_('Shop download', name || email, email, subject);
+    } catch (e) { sent = 'Failed: ' + e; Logger.log('shop mail: ' + e); }
+    sh.getRange(row, 8).setValue(sent);
+    try {
+      const me = Session.getEffectiveUser().getEmail();
+      MailApp.sendEmail({ to: me, name: 'VYLE shop', subject: 'New shop sale: ' + prod.name + (amount ? ' (' + amount + ')' : ''),
+        htmlBody: vyleEmail_('NEW SALE', prod.name + ' sold.', ['Buyer: <b>' + (name || '—') + '</b><br>Email: ' + email + (amount ? '<br>Amount: ' + amount : ''), 'Download email: ' + sent + '. Every sale is in the Shop Orders tab.'], '', '') });
+    } catch (e) { Logger.log('shop notify: ' + e); }
+    return { ok: sent === 'Sent' };
+  } finally { lock.releaseLock(); }
+}
