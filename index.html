@@ -1187,6 +1187,19 @@ addEventListener('wheel',function(e){var now=Date.now(),fresh=now-last>250;last=
 })();
 </script>
 <script>
+// Installed VYLE app on a phone or tablet: the shop opens inside the app (vylelb.com/shop/), with no browser bar on top.
+// Desktop apps already keep the shop inside the window, so they are left as they are.
+(function(){var app=matchMedia('(display-mode: standalone), (display-mode: fullscreen), (display-mode: minimal-ui)').matches||navigator.standalone||/[?&]app=1/.test(location.search);
+if(!app||!matchMedia('(pointer: coarse)').matches)return;
+document.querySelectorAll('script[type=speculationrules]').forEach(function(s){s.remove()});
+var l=document.createElement('link');l.rel='prefetch';l.href='/shop/';document.head.appendChild(l);
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="https://shop.vylelb.com"]');
+  if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();
+  try{sessionStorage.setItem('vyleApp','1')}catch(err){}
+  var u=new URL(a.href);location.href='/shop/?to='+encodeURIComponent(u.pathname+u.search+u.hash)});
+})();
+</script>
+<script>
 // Refer & earn: the round sticker, the top-bar/menu "Earn 20%" buttons and the Contact line all open this popup.
 const RF_TXT={name:'Your name',phone:'WhatsApp number',email:'Email (optional)',get:'Get my link',wait:'Creating your link…',yours:'Your link',copy:'Copy',copied:'Copied',share:'Share on WhatsApp',
   shareMsg:u=>'Need content for your business? VYLE makes Reels, video ads and branding: '+u,saved:"Save it. When a business you sent starts with VYLE, we'll contact you on WhatsApp.",
