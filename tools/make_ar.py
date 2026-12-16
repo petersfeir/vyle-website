@@ -94,6 +94,8 @@ body=re.sub(r'wa\.me/96170508546\?text=([^"\'&\s]+)', wa, body)
 
 body=body.replace('>+961 70 508 546<','><bdi dir="ltr">+961 70 508 546</bdi><')
 body=body.replace('style="margin-left:10px">&rarr;','style="margin-right:10px">&larr;')
+# Client login in the menu: the arrow points left in Arabic, like every other Arabic button
+body=body.replace('دخول العملاء <span aria-hidden="true">&rarr;</span>','دخول العملاء <span aria-hidden="true">&larr;</span>')
 body=body.replace('data-legal="terms">الشروط</button>','data-legal="terms">الشروط</button><a href="/" lang="en" style="margin-inline-start:16px">English</a>')
 body=body.replace('<a class="bar-lang" href="/ar" lang="ar" hreflang="ar" aria-label="النسخة العربية" data-lang-switch>عربي</a>','<a class="bar-lang" href="/" lang="en" hreflang="en" aria-label="English version" data-lang-switch style="font-family:Montserrat,sans-serif;font-size:12px;letter-spacing:.12em">EN</a>')
 body=body.replace('href="/portal/"','href="/portal/ar/"')
