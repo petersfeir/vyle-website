@@ -97,6 +97,7 @@ body=body.replace('style="margin-left:10px">&rarr;','style="margin-right:10px">&
 body=body.replace('data-legal="terms">الشروط</button>','data-legal="terms">الشروط</button><a href="/" lang="en" style="margin-inline-start:16px">English</a>')
 body=body.replace('<a class="bar-lang" href="/ar" lang="ar" hreflang="ar" aria-label="النسخة العربية" data-lang-switch>عربي</a>','<a class="bar-lang" href="/" lang="en" hreflang="en" aria-label="English version" data-lang-switch style="font-family:Montserrat,sans-serif;font-size:12px;letter-spacing:.12em">EN</a>')
 body=body.replace('href="/portal/"','href="/portal/ar/"')
+body=body.replace('href="https://shop.vylelb.com/"','href="https://shop.vylelb.com/ar/"')
 for a,b in [('aria-label="Portfolio reel"','aria-label="أعمالنا بوضع الريلز"'),('aria-label="Close reel"','aria-label="إغلاق"'),
  ("'Sound off':'Sound on'","'الصوت مغلق':'الصوت مفتوح'"),('aria-label="Sound off"','aria-label="الصوت مغلق"')]:
     assert a in body, a; body=body.replace(a,b)
