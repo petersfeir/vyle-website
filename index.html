@@ -11,13 +11,13 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Tajawal:wght@700&display=swap">
 <!-- Google Analytics -->
 <script>
-// Your own devices: open any page once with ?vyle_me=1 (main site or shop) and that browser stops counting in
-// Analytics and Meta. ?vyle_me=0 turns it back on. The mark is shared by vylelb.com and shop.vylelb.com.
+// Your own devices: open any page once with ?vyle_me=1 (main site or shop) and that browser no longer loads
+// Analytics or the Meta pixel, so your own visits and tests never count. ?vyle_me=0 turns it back on. The mark is shared by vylelb.com and shop.vylelb.com.
 (function(){try{var q=location.search,c=';domain=.vylelb.com;path=/;SameSite=Lax';if(/[?&]vyle_me=1/.test(q))document.cookie='vyle_me=1'+c+';max-age=63072000';if(/[?&]vyle_me=0/.test(q))document.cookie='vyle_me='+c+';max-age=0'}catch(e){}window.vyleMe=/(?:^|; )vyle_me=1/.test(document.cookie)})();
-window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
-gtag('js',new Date());if(window.vyleMe)gtag('set',{traffic_type:'internal'});gtag('config','G-0S7D8YQK2B',/(^|\.)vylelb\.com$/.test((document.referrer.split('/')[2]||''))?{ignore_referrer:true}:{});
+window.dataLayer=window.dataLayer||[];function gtag(){if(!window.vyleMe)dataLayer.push(arguments)}
+gtag('js',new Date());gtag('config','G-0S7D8YQK2B',/(^|\.)vylelb\.com$/.test((document.referrer.split('/')[2]||''))?{ignore_referrer:true}:{});
 // Load the Analytics script once the page has finished loading, so it never slows the first view.
-addEventListener('load',function(){setTimeout(function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-0S7D8YQK2B';document.head.appendChild(s)},1200)});
+if(!window.vyleMe)addEventListener('load',function(){setTimeout(function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-0S7D8YQK2B';document.head.appendChild(s)},1200)});
 </script>
 <!-- Meta Pixel -->
 <script>
