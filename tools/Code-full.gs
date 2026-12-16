@@ -927,7 +927,20 @@ const SHOP_PRODUCTS = {
   prod_57TSypALmZUab: {
     name: 'VYLE Sound FX Pack Vol. 1', nameAr: 'VYLE Sound FX Pack Vol. 1',
     link: 'https://drive.google.com/drive/folders/1urF5xsqqpMTb6DixJ-Y43ItJXsK12AU7?usp=sharing',
-    info: '1,000 sounds in 12 folders, MP3 320 kbps.', infoAr: '1,000 صوت في 12 مجلداً بصيغة MP3 بجودة 320 kbps.'
+    info: '1,000 sounds in 12 folders, MP3 320 kbps.', infoAr: '1,000 صوت في 12 مجلداً بصيغة MP3 بجودة 320 kbps.',
+    ready: 'Your sounds are ready', readyAr: 'أصواتك جاهزة',
+    save: 'Download the folders and save them to your computer.', saveAr: 'حمّل المجلدات واحفظها على جهازك.',
+    licence: 'use the sounds in your own and client work, including monetised content. Don\'t resell, share or give away the sounds themselves.',
+    licenceAr: 'استخدم الأصوات في أعمالك وأعمال عملائك، بما في ذلك المحتوى الذي يحقق دخلاً. لا تُعِد بيع الأصوات نفسها ولا تشاركها.'
+  },
+  prod_HTH877elQOlMg: {
+    name: 'VYLE 15K Luxury Reels', nameAr: 'VYLE 15K Luxury Reels',
+    link: 'https://drive.google.com/drive/folders/1Q_JGf_NB3AyUw67JFCPAh7Hi5pew0sCa?usp=sharing',
+    info: '15,000 luxury reels plus a Canva crash course.', infoAr: '15,000 ريل فاخر مع دورة Canva مكثّفة.',
+    ready: 'Your reels are ready', readyAr: 'ريلزاتك جاهزة',
+    save: 'Open the access guide in the folder to get the reels and the course.', saveAr: 'افتح دليل الوصول داخل المجلد لتحصل على الريلز والدورة.',
+    licence: 'post the reels on your own and client accounts, including monetised content. Don\'t resell, share or give away the reels themselves.',
+    licenceAr: 'انشر الريلز على حساباتك وحسابات عملائك، بما في ذلك المحتوى الذي يحقق دخلاً. لا تُعِد بيع الريلز نفسها ولا تشاركها.'
   }
 };
 const SHOP_SHEET = 'Shop Orders';
@@ -961,16 +974,16 @@ function shopOrder_(b) {
     try {
       const subject = ar ? 'تحميلك من VYLE: ' + prod.nameAr : 'Your VYLE download: ' + prod.name;
       let html = ar
-        ? vyleEmail_('متجر VYLE', 'أصواتك جاهزة' + (first ? '، ' + first : '') + '.', [
+        ? vyleEmail_('متجر VYLE', prod.readyAr + (first ? '، ' + first : '') + '.', [
             'شكراً لشرائك <b>' + prod.nameAr + '</b>.',
-            prod.infoAr + ' حمّل المجلدات واحفظها على جهازك.',
-            '<b>الرخصة:</b> استخدم الأصوات في أعمالك وأعمال عملائك، بما في ذلك المحتوى الذي يحقق دخلاً. لا تُعِد بيع الأصوات نفسها ولا تشاركها.',
+            prod.infoAr + ' ' + prod.saveAr,
+            '<b>الرخصة:</b> ' + prod.licenceAr,
             'تحتاج مساعدة؟ رُدّ على هذا البريد.'
           ], 'افتح مجلد التحميل', prod.link)
-        : vyleEmail_('VYLE SHOP', 'Your sounds are ready' + (first ? ', ' + first : '') + '.', [
+        : vyleEmail_('VYLE SHOP', prod.ready + (first ? ', ' + first : '') + '.', [
             'Thank you for buying the <b>' + prod.name + '</b>.',
-            prod.info + ' Download the folders and save them to your computer.',
-            '<b>Licence:</b> use the sounds in your own and client work, including monetised content. Don\'t resell, share or give away the sounds themselves.',
+            prod.info + ' ' + prod.save,
+            '<b>Licence:</b> ' + prod.licence,
             'Need help? Just reply to this email.'
           ], 'OPEN THE DOWNLOAD FOLDER', prod.link);
       if (ar) html = '<div dir="rtl" style="text-align:right">' + html + '</div>';
