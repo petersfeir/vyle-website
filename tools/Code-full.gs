@@ -934,13 +934,13 @@ const SHOP_PRODUCTS = {
     licenceAr: 'استخدم الأصوات في أعمالك وأعمال عملائك، بما في ذلك المحتوى الذي يحقق دخلاً. لا تُعِد بيع الأصوات نفسها ولا تشاركها.'
   },
   prod_HTH877elQOlMg: {
-    name: 'VYLE 15K Luxury Reels', nameAr: 'VYLE 15K Luxury Reels',
+    name: 'VYLE Luxury Clips Pack', nameAr: 'VYLE Luxury Clips Pack',
     link: 'https://drive.google.com/drive/folders/1Q_JGf_NB3AyUw67JFCPAh7Hi5pew0sCa?usp=sharing',
-    info: '15,000 luxury reels plus a Canva crash course.', infoAr: '15,000 ريل فاخر مع دورة Canva مكثّفة.',
-    ready: 'Your reels are ready', readyAr: 'ريلزاتك جاهزة',
-    save: 'Open the access guide in the folder to get the reels and the course.', saveAr: 'افتح دليل الوصول داخل المجلد لتحصل على الريلز والدورة.',
-    licence: 'post the reels on your own and client accounts, including monetised content. Don\'t resell, share or give away the reels themselves.',
-    licenceAr: 'انشر الريلز على حساباتك وحسابات عملائك، بما في ذلك المحتوى الذي يحقق دخلاً. لا تُعِد بيع الريلز نفسها ولا تشاركها.'
+    info: '15,000+ luxury clips plus a Canva crash course.', infoAr: 'أكثر من 15,000 مقطع فاخر مع دورة Canva مكثّفة.',
+    ready: 'Your clips are ready', readyAr: 'مقاطعك جاهزة',
+    save: 'Open the access guide in the folder to get the clips and the course.', saveAr: 'افتح دليل الوصول داخل المجلد لتحصل على المقاطع والدورة.',
+    licence: 'use the clips in your own and client work, including monetised content. Don\'t resell, share or give away the clips themselves.',
+    licenceAr: 'استخدم المقاطع في أعمالك وأعمال عملائك، بما في ذلك المحتوى الذي يحقق دخلاً. لا تُعِد بيع المقاطع نفسها ولا تشاركها.'
   }
 };
 const SHOP_SHEET = 'Shop Orders';
