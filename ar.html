@@ -25,11 +25,9 @@ t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
 document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init','1663689204719617');
 fbq('track','PageView');
-// Every tap on a WhatsApp button counts as a lead ("Contact") for Meta ads and Google Analytics.
+// Every tap on a WhatsApp button counts as a lead ("Contact") for Meta ads (Analytics gets whatsapp_click below).
 document.addEventListener('click',function(e){
-  if(!(e.target.closest&&e.target.closest('a[href*="wa.me"]')))return;
-  if(window.fbq)fbq('track','Contact');
-  if(typeof gtag==='function')gtag('event','contact',{method:'whatsapp'});
+  if(e.target.closest&&e.target.closest('a[href*="wa.me"]')&&window.fbq)fbq('track','Contact');
 },true);
 </script>
 <link rel="icon" href="favicon.ico?v=2" sizes="48x48">
