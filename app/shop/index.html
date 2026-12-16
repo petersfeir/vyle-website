@@ -33,7 +33,7 @@ if(/^\/ar(\/|$|\?|#)/.test(to))document.documentElement.lang='ar';
 document.getElementById('shop').src=S+to;
 // The shop tells this page where it is, so reopening the app lands on the same shop page.
 addEventListener('message',function(e){var d=e.data;if(e.origin!==S||!d||typeof d.vyleShop!=='string'||!/^\/(?!\/)/.test(d.vyleShop))return;
-  try{history.replaceState(null,'','/shop/?to='+encodeURIComponent(d.vyleShop))}catch(err){}
+  try{history.replaceState(null,'','/app/shop/?to='+encodeURIComponent(d.vyleShop))}catch(err){}
   if(typeof d.title==='string'&&d.title)document.title=d.title;
   document.documentElement.lang=/^\/ar(\/|$|\?|#)/.test(d.vyleShop)?'ar':'en'});
 })();
