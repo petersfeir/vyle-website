@@ -50,7 +50,10 @@ document.addEventListener('click',function(e){
 <meta name="twitter:image" content="https://vylelb.com/assets/og-image.jpg">
 <meta name="theme-color" content="#081d3c">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
-<link rel="manifest" href="site.webmanifest?v=2">
+<link rel="manifest" href="site.webmanifest?v=3">
+<!-- Shop opens fast: connect early, and load it in the background when someone is about to tap a Shop link -->
+<link rel="preconnect" href="https://shop.vylelb.com">
+<script type="speculationrules">{"prerender":[{"where":{"href_matches":"https://shop.vylelb.com/*"},"eagerness":"moderate"}],"prefetch":[{"where":{"href_matches":"https://shop.vylelb.com/*"},"eagerness":"moderate"}]}</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"VYLE","url":"https://vylelb.com/","logo":"https://vylelb.com/icon-512.png","image":"https://vylelb.com/assets/og-image.jpg","slogan":"Ideas into impact.","description":"Human-run creative agency based in Beirut, working worldwide on branding, video editing and AI creative. Currently growing 3 brands.","email":"info.vyle.lb@gmail.com","telephone":"+96170508546","address":{"@type":"PostalAddress","addressLocality":"Beirut","addressCountry":"LB"},"areaServed":"Worldwide","sameAs":["https://www.instagram.com/vyle.lb/","https://www.tiktok.com/@vyle.lb","https://www.linkedin.com/company/vylelb/"],"knowsAbout":["Branding","Video editing","AI creative"],"makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Branding"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Video Editing"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"AI Creative"}}]}
 </script>
