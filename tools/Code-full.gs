@@ -1017,7 +1017,7 @@ function metaPurchase_(b, pay, prod, email, name) {
     custom_data: { value: value, currency: String(b.currency || 'USD').toUpperCase(), content_ids: [String(b.product)], content_type: 'product', content_name: prod.name }
   };
   const r = UrlFetchApp.fetch('https://graph.facebook.com/v21.0/' + META_PIXEL + '/events?access_token=' + encodeURIComponent(token), {
-    method: 'post', contentType: 'application/json', payload: JSON.stringify({ data: [ev] }), muteHttpExceptions: true
+    method: 'post', contentType: 'application/json', payload: JSON.stringify(b.testCode ? { data: [ev], test_event_code: String(b.testCode) } : { data: [ev] }), muteHttpExceptions: true
   });
   const code = r.getResponseCode();
   if (code !== 200) Logger.log('meta capi ' + code + ': ' + r.getContentText().slice(0, 300));
