@@ -173,6 +173,8 @@ h1,h2,h3{line-height:1.25}
 #r-count{direction:ltr;unicode-bidi:isolate}
 </style>
 </head>''',1)
+# Arabic number agreement: 11 and up take the singular noun
+body=body.replace('data-to="12">12</span><small> فيديوهات / شهرياً','data-to="12">12</span><small> فيديو / شهرياً')
 open('ar.html','w',encoding='utf-8').write(head+'<body'+body)
 # report leftover English text nodes
 left=[x.strip() for x in re.findall(r'>([^<]+)<',re.sub(r'<script.*?</script>|<style.*?</style>','',body,flags=re.S)) if re.search('[A-Za-z]{3}',x) and x.strip() not in ('VYLE',)]
