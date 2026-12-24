@@ -162,6 +162,11 @@ head=head.replace('<html lang="en">','<html lang="ar" dir="rtl">')
 head=head.replace('<title>VYLE | Ideas Into Impact</title>','<title>VYLE | من الفكرة إلى الأثر</title>')
 head=head.replace('content="VYLE is a human-run creative agency based in Beirut, working worldwide on branding, video editing and AI creative."',
                   'content="VYLE وكالة إبداعية يديرها فريق بشري في بيروت، نعمل حول العالم في الهوية البصرية ومونتاج الفيديو والإبداع بالذكاء الاصطناعي."')
+# Search engines: /ar is its own page, not a copy of the English one
+for a,b in [('<link rel="canonical" href="https://vylelb.com/">','<link rel="canonical" href="https://vylelb.com/ar">'),
+            ('<meta property="og:url" content="https://vylelb.com/">','<meta property="og:url" content="https://vylelb.com/ar">'),
+            ('<meta property="og:locale" content="en_US">','<meta property="og:locale" content="ar_LB">')]:
+    assert a in head, a; head=head.replace(a,b)
 head=head.replace('family=Montserrat:wght@400;500;600;700;800&family=Tajawal:wght@700&display=swap','family=Montserrat:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap')
 head=head.replace('</head>','''<style>
 /* Arabic: Tajawal for Arabic letters, Montserrat stays for Latin (VYLE, numbers) */
