@@ -636,9 +636,9 @@ dialog{overscroll-behavior:contain}
   <div class="bar-right">
     <a class="bar-lang" href="/ar" lang="ar" hreflang="ar" aria-label="النسخة العربية" data-lang-switch>عربي</a>
     <a class="bar-login label" href="/portal/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2h1v7h-9V7zm1.5 0h4V5a2 2 0 0 0-4 0z"/></svg>Client login</a>
-    <div class="stat-wrap"><button class="stat-pill" type="button" id="stat-btn" aria-expanded="false" aria-controls="stat-card" aria-label="3 brands growing with us"><span class="stat-roll" aria-hidden="true"><span class="stat-a"><i></i><b class="num-to" id="helped" data-to="3">3</b><span>Brands <span class="opt">growing </span>with us</span></span><span class="stat-b"><i></i><b id="stat-n"></b><span id="stat-w"></span><em id="stat-m"><span class="m-long"></span><span class="m-short"></span></em></span></span></button>
+    <div class="stat-wrap"><button class="stat-pill" type="button" id="stat-btn" aria-expanded="false" aria-controls="stat-card" aria-label="4 brands growing with us"><span class="stat-roll" aria-hidden="true"><span class="stat-a"><i></i><b class="num-to" id="helped" data-to="4">4</b><span>Brands <span class="opt">growing </span>with us</span></span><span class="stat-b"><i></i><b id="stat-n"></b><span id="stat-w"></span><em id="stat-m"><span class="m-long"></span><span class="m-short"></span></em></span></span></button>
       <div class="stat-card" id="stat-card" hidden>
-        <p class="stat-row"><i class="g" aria-hidden="true"></i><b>3</b><span>Brands growing with us</span></p>
+        <p class="stat-row"><i class="g" aria-hidden="true"></i><b>4</b><span>Brands growing with us</span></p>
         <p class="stat-row"><i class="o" aria-hidden="true"></i><b id="card-n"></b><span id="card-t"></span></p>
         <p class="stat-note">Monthly packages. Single videos anytime.</p>
         <a class="stat-cta" id="card-cta" data-where="stats card" target="_blank" rel="noopener"></a>
@@ -854,13 +854,13 @@ function showLegal(k){const [h,t]=legal[k];show(`<h2 id="viewer-title">${h}</h2>
 const SPOTS=1,CUTOFF=20;
 const FEED_TXT={hintPhone:'Swipe up for more ↑',hintDesk:'Scroll for more ↓',like:'Like',share:'Share',copied:'Link copied',shareText:t=>`${t}, made by VYLE`};
 const CMT_TXT={lang:'en',comment:'Comment',title:'Comments',empty:'No comments yet. Be the first.',who:'Visitor',you:'You',text:'Add a comment…',send:'Send',sent:'Comment posted',held:'Thanks for your comment!',tooMany:'Too many comments for now. Try again later.',fail:'Could not send. Check your internet and try again.',close:'Close comments'};
-const SPOT_TXT={lang:'en-GB',short:m=>'· '+m.slice(0,3),parts:(n,m)=>n>0?[n,`Spot${n>1?'s':''} open`,`· ${m}`]:['','Fully booked',`· Join the ${m} list`],open:(n,m)=>`${n} spot${n>1?'s':''} open for ${m}`,full:m=>`Fully booked · Join the ${m} list`,note:(n,m)=>` Only ${n} spot${n>1?'s':''} left for ${m}.`,wa:m=>`Hi VYLE, I'd like to book one of the spots for ${m}.`,card:(n,m)=>`Spot${n>1?'s':''} open for ${m}`,cta:'Book a spot →',ctaFull:'Join the list →',pill:(n,m)=>n>0?`3 brands growing with us. ${n} spot${n>1?'s':''} open for ${m}`:'3 brands growing with us. Fully booked',};
+const SPOT_TXT={lang:'en-GB',short:m=>'· '+m.slice(0,3),parts:(n,m)=>n>0?[n,`Spot${n>1?'s':''} open`,`· ${m}`]:['','Fully booked',`· Join the ${m} list`],open:(n,m)=>`${n} spot${n>1?'s':''} open for ${m}`,full:m=>`Fully booked · Join the ${m} list`,note:(n,m)=>` Only ${n} spot${n>1?'s':''} left for ${m}.`,wa:m=>`Hi VYLE, I'd like to book one of the spots for ${m}.`,card:(n,m)=>`Spot${n>1?'s':''} open for ${m}`,cta:'Book a spot →',ctaFull:'Join the list →',pill:(n,m)=>n>0?`4 brands growing with us. ${n} spot${n>1?'s':''} open for ${m}`:'4 brands growing with us. Fully booked',};
 const SPOT_MONTH=(()=>{const now=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Beirut'}));const d=new Date(now.getFullYear(),now.getMonth()+(now.getDate()>CUTOFF?1:0),1);return d.toLocaleString(SPOT_TXT.lang,{month:'long'})})();
 document.querySelectorAll('[data-spots]').forEach(a=>{
   const [n,w,m]=SPOT_TXT.parts(SPOTS,SPOT_MONTH);a.querySelector('b').textContent=n;a.querySelector('span').textContent=w;a.querySelector('em').textContent=m;
   a.setAttribute('aria-label',SPOTS>0?SPOT_TXT.open(SPOTS,SPOT_MONTH):SPOT_TXT.full(SPOT_MONTH));
   a.classList.toggle('full',SPOTS<=0);a.href='https://wa.me/96170508546?text='+encodeURIComponent(SPOT_TXT.wa(SPOT_MONTH));a.hidden=false});
-// Top pill: flips between "3 brands" and the open spots; tap opens a small card with a WhatsApp button.
+// Top pill: flips between the brand count and the open spots; tap opens a small card with a WhatsApp button.
 (function(){const btn=document.getElementById('stat-btn'),card=document.getElementById('stat-card'),roll=btn.querySelector('.stat-roll');
   const [n,w,m]=SPOT_TXT.parts(SPOTS,SPOT_MONTH);
   document.getElementById('stat-n').textContent=n;document.getElementById('stat-w').textContent=w;const sm=document.getElementById('stat-m');sm.querySelector('.m-long').textContent=m;sm.querySelector('.m-short').textContent=SPOTS>0?SPOT_TXT.short(SPOT_MONTH):'';
