@@ -3,7 +3,7 @@ import re, urllib.parse
 s = open('index.html', encoding='utf-8').read()
 
 T = {  # visible text: exact text-node matches
- "Client login":"دخول العملاء","Brands":"علامات تجارية","growing":"تنمو","with us":"معنا",
+ "Client login":"دخول العملاء","Phone":"الهاتف","Brands":"علامات تجارية","growing":"تنمو","with us":"معنا",
  "Menu":"القائمة","Close":"إغلاق","Services":"الخدمات","Portfolio":"أعمالنا","Packages":"الباقات",
  "Shop":"المتجر","About":"من نحن","Contact":"تواصل معنا","Email":"البريد الإلكتروني",
  "Ideas into":"من الفكرة","impact.":"إلى الأثر.","Branding · Video editing · AI creative":"هوية بصرية · مونتاج فيديو · إبداع بالذكاء الاصطناعي",
@@ -92,7 +92,6 @@ def wa(m):
     return 'wa.me/96170508546?text='+urllib.parse.quote(WA.get(t,t),safe='') if t in WA else m.group(0)
 body=re.sub(r'wa\.me/96170508546\?text=([^"\'&\s]+)', wa, body)
 
-body=body.replace('>+961 70 508 546<','><bdi dir="ltr">+961 70 508 546</bdi><')
 body=body.replace('style="margin-left:10px">&rarr;','style="margin-right:10px">&larr;')
 # Client login in the menu: the arrow points left in Arabic, like every other Arabic button
 body=body.replace('دخول العملاء <span aria-hidden="true">&rarr;</span>','دخول العملاء <span aria-hidden="true">&larr;</span>')
@@ -171,6 +170,11 @@ body,button,input,select,textarea{font-family:'Montserrat','Tajawal',system-ui,s
 h1,h2,h3{line-height:1.25}
 .card-tag{left:auto;right:12px}
 #r-count{direction:ltr;unicode-bidi:isolate}
+/* The moving brand strip runs left to right, and the floating buttons swap sides so they don't cover text that starts on the right */
+.marquee{direction:ltr}.brands .label{padding-left:0;padding-right:var(--gl)}
+.wa{right:auto;left:calc(env(safe-area-inset-left,0px) + 20px)}
+.sticker{left:auto!important;right:calc(env(safe-area-inset-right,0px) + 20px)}
+@media(max-width:560px){.sticker{right:calc(env(safe-area-inset-right,0px) + 14px)}}
 </style>
 </head>''',1)
 # Arabic number agreement: 11 and up take the singular noun
