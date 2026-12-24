@@ -231,6 +231,9 @@ h2{font-size:clamp(28px,3.6vw,50px);line-height:1.05;letter-spacing:-.035em;font
 .card.now{cursor:zoom-in}
 .card-sound{position:absolute;right:10px;top:10px;z-index:1;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#081d3cc0;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:var(--cream);opacity:0;transition:opacity .4s}
 .card-sound svg{width:17px;height:17px;fill:currentColor}
+/* Pieces with their hook at the very top: labels sit at the bottom so nothing covers it */
+.card.low .card-client{top:auto;bottom:44px}.card.low .card-sound{top:auto;bottom:10px}
+[dir=rtl] .card.low .card-client{left:auto;right:12px}[dir=rtl] .card.low .card-sound{right:auto;left:10px}
 .card-bar{opacity:0;transition:opacity .4s;pointer-events:none}
 /* Scrubber: a line with a dot; hold and drag to any second, the time shows above the dot. */
 .scrub{position:absolute;left:0;right:0;bottom:0;z-index:3;height:22px;touch-action:none;cursor:pointer;--p:0}
@@ -889,6 +892,7 @@ document.querySelectorAll('[data-legal]').forEach(b=>b.addEventListener('click',
 
 // Portfolio reel deck
 const WORK=[
+ ['p27','1% League · POV Story','مونتاج الفيديو','إعلان ستوري','ads',1,1],
  ['p26','Bernard Beaino · My Program','مونتاج الفيديو','إعلان برنامج','ads',1],
  ['p25','Beauty Within · Morpheus8','مونتاج الفيديو','ريل لعيادة تجميل','ads',1],
  ['p24','1% League · Explainer','مونتاج الفيديو','إعلان أمام الكاميرا','ads',1],
@@ -915,7 +919,7 @@ const WORK=[
  ['p06','Hot Wheels Tee','ذكاء اصطناعي','فيلم منتج · تصوّر','products'],
  ['p08','Game Night','مونتاج الفيديو','مونتاج رياضي','edits'],
  ['p17','Perla','مونتاج الفيديو','فيديو زفاف','ads',1]
-].map(([id,t,svc,m,f,client])=>({id,t,svc,m,f,client:!!client}));
+].map(([id,t,svc,m,f,client,low])=>({id,t,svc,m,f,client:!!client,low:!!low}));
 (function(){
   const deck=document.getElementById('deck'),meta=document.getElementById('r-meta'),title=document.getElementById('r-title'),count=document.getElementById('r-count');
   let list=WORK,cur=0,cards=[],seen=false;
@@ -930,7 +934,7 @@ const WORK=[
     const end=e=>{e.stopPropagation();if(!drag)return;drag=false;el.classList.remove('drag');delete v.dataset.hold;if(was)v.play().catch(()=>{})};
     el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);el.addEventListener('click',e=>e.stopPropagation());
     return ()=>drag}
-  function build(){deck.innerHTML='';cards=list.map((w,i)=>{const b=document.createElement('button');b.type='button';b.className='card';b.dataset.i=i;
+  function build(){deck.innerHTML='';cards=list.map((w,i)=>{const b=document.createElement('button');b.type='button';b.className='card'+(w.low?' low':'');b.dataset.i=i;
     b.setAttribute('aria-label',w.t+', '+w.svc);
     b.innerHTML=`<img alt="${w.t}, ${w.m}" decoding="async" width="540" height="960" sizes="(max-width:700px) 56vw, 280px"><span class="card-tag">${w.svc}</span>${w.client?'<span class="card-client">أعمال العملاء</span>':''}<span class="card-sound" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9.2h3.6L11.5 5v14l-4.9-4.2H3z"/><path d="M15 9l6 6m0-6l-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><span class="card-bar scrub" aria-hidden="true"><b></b><i></i><span class="scrub-tip"></span></span>`;deck.appendChild(b);return b});layout()}
   function layout(){
