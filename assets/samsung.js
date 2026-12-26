@@ -192,7 +192,10 @@
     if (bd) {
       // Borders get darker there. An outline in a slightly softer shade, a little stronger, does not.
       var all = w[0] && w[1] && w[2] && w[3];
-      if (bg && same(bg.c, bd.c)) { css += 'border-color:transparent;'; bd = null; }
+      if (bg && same(bg.c, bd.c)) { // the edge has the card's own colour: let the layer reach under it
+        css += 'border-color:transparent;'; bd = null;
+        if (s.overflowX === 'hidden' && s.overflowY === 'hidden') { css += 'overflow:clip;overflow-clip-margin:' + Math.max.apply(0, w) + 'px;'; clips = false; }
+      }
       else if (all && (clips || bd.c[3] < .75)) { var k = .8, a = Math.min(1, bd.c[3] / k), soft = bd.c[3] < .75; css += 'border-color:transparent;outline:' + w[0] + 'px solid ' + (soft ? 'rgba(' + [0, 1, 2].map(function (i) { return Math.round(bd.c[i] * k); }) + ',' + a.toFixed(3) + ')' : 'rgba(' + bd.c + ')') + ';outline-offset:-' + w[0] + 'px;'; bd = null; }
       else css += 'border-color:transparent;' + (bg ? '' : 'isolation:isolate;' + (s.position === 'static' ? 'position:relative;' : ''));
     }
