@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#081d3c">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="only dark">
 <title>VYLE Shop | Ideas into impact.</title>
 <link rel="manifest" href="/site.webmanifest">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
@@ -16,11 +16,13 @@
      Opened in a normal browser, this page just goes to shop.vylelb.com. -->
 <style>
 html,body{margin:0;height:100%;background:#081d3c;overflow:hidden;overscroll-behavior:none}
-#box{position:fixed;top:env(safe-area-inset-top,0px);right:env(safe-area-inset-right,0px);bottom:env(safe-area-inset-bottom,0px);left:env(safe-area-inset-left,0px)}
-iframe{display:block;width:100%;height:100%;border:0;background:#081d3c;color-scheme:dark}
+#box{position:fixed;inset:0}
+#sa{position:fixed;visibility:hidden;pointer-events:none;width:0;height:0;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+iframe{display:block;width:100%;height:100%;border:0;background:#081d3c;color-scheme:only dark}
 </style>
 </head>
 <body>
+<div id="sa"></div>
 <div id="box"><iframe id="shop" title="VYLE Shop" allow="payment *; clipboard-write *; web-share *; fullscreen *; autoplay *; publickey-credentials-get *"></iframe></div>
 <script>
 (function(){
@@ -30,9 +32,15 @@ var app=matchMedia('(display-mode: standalone), (display-mode: fullscreen), (dis
 try{app=app||sessionStorage.getItem('vyleApp')==='1'}catch(e){}
 if(!app){location.replace(S+to);return}
 if(/^\/ar(\/|$|\?|#)/.test(to))document.documentElement.lang='ar';
-document.getElementById('shop').src=S+to;
+// The shop fills the whole screen like the main site; it can't see the phone's notch and bottom bar from inside a frame, so pass the sizes on.
+var fr=document.getElementById('shop');
+function insets(){var c=getComputedStyle(document.getElementById('sa'));return 'sa:'+[c.paddingTop,c.paddingRight,c.paddingBottom,c.paddingLeft].map(parseFloat).join(',')}
+function tell(){var v=insets();fr.name=v;try{fr.contentWindow.postMessage({vyleInsets:v},S)}catch(e){}}
+fr.name=insets();
+addEventListener('resize',function(){tell();setTimeout(tell,400)});
+fr.src=S+to;
 // The shop tells this page where it is, so reopening the app lands on the same shop page.
-addEventListener('message',function(e){var d=e.data;if(e.origin!==S||!d||typeof d.vyleShop!=='string'||!/^\/(?!\/)/.test(d.vyleShop))return;
+addEventListener('message',function(e){var d=e.data;if(e.origin===S)tell();if(e.origin!==S||!d||typeof d.vyleShop!=='string'||!/^\/(?!\/)/.test(d.vyleShop))return;
   try{history.replaceState(null,'','/app/shop/?to='+encodeURIComponent(d.vyleShop))}catch(err){}
   if(typeof d.title==='string'&&d.title)document.title=d.title;
   document.documentElement.lang=/^\/ar(\/|$|\?|#)/.test(d.vyleShop)?'ar':'en'});

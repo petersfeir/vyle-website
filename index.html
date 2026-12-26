@@ -53,11 +53,26 @@ document.addEventListener('click',function(e){
 <meta name="twitter:description" content="Branding, video editing and AI creative. A human-run creative agency based in Beirut.">
 <meta name="twitter:image" content="https://vylelb.com/assets/og-image.jpg">
 <meta name="theme-color" content="#081d3c">
+<meta name="color-scheme" content="only dark">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <link rel="manifest" href="site.webmanifest?v=3">
 <!-- Shop opens fast: connect early, and load it in the background when someone is about to tap a Shop link -->
 <link rel="preconnect" href="https://shop.vylelb.com">
 <script type="speculationrules">{"prerender":[{"where":{"href_matches":"https://shop.vylelb.com/*"},"eagerness":"moderate"}],"prefetch":[{"where":{"href_matches":"https://shop.vylelb.com/*"},"eagerness":"moderate"}]}</script>
+<script>
+// Phones and browsers without that (iPhone): quietly fetch the shop's opening page and its files once this page is up,
+// so tapping Shop opens something already on the phone. Skipped on data saver.
+(function(){var c=navigator.connection;if(c&&(c.saveData||/2g/.test(c.effectiveType||'')))return;
+var S='https://shop.vylelb.com',U=S+(document.documentElement.lang==='ar'?'/ar':'/'),at=0,got={};
+function warm(){if(Date.now()-at<24e4)return;at=Date.now();
+  fetch(U,{credentials:'include'}).then(function(r){return r.ok?r.text():''}).then(function(h){
+    (h.match(/\/assets\/[\w.-]+\.(?:js|css|woff2)/g)||[]).forEach(function(u){if(got[u])return;got[u]=1;fetch(S+u,{mode:'no-cors',credentials:'include',priority:'low'}).catch(function(){})})
+  }).catch(function(){at=0})}
+function start(){setTimeout(warm,1500)}
+document.readyState==='complete'?start():addEventListener('load',start);
+['pointerdown','mouseover'].forEach(function(e){document.addEventListener(e,function(v){var a=v.target.closest&&v.target.closest('a[href^="'+S+'"],#menu-open');if(a)warm()},{passive:true,capture:true})});
+})();
+</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"VYLE","url":"https://vylelb.com/","logo":"https://vylelb.com/icon-512.png","image":"https://vylelb.com/assets/og-image.jpg","slogan":"Ideas into impact.","description":"Human-run creative agency based in Beirut, working worldwide on branding, video editing and AI creative. Currently growing 4 brands.","email":"info.vyle.lb@gmail.com","telephone":"+96170508546","address":{"@type":"PostalAddress","addressLocality":"Beirut","addressCountry":"LB"},"areaServed":"Worldwide","sameAs":["https://www.instagram.com/vyle.lb/","https://www.tiktok.com/@vyle.lb","https://www.linkedin.com/company/vylelb/"],"knowsAbout":["Branding","Video editing","AI creative"],"makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Branding"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Video Editing"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"AI Creative"}}]}
 </script>
@@ -68,7 +83,7 @@ body{margin:0}img{max-width:100%}[hidden]{display:none!important}
    Opening, Services, brand line, Portfolio, Packages, About, contact.
    Navy and cream only. Montserrat only. */
 :root{
-  color-scheme:light;
+  color-scheme:only dark;
   --navy:#0c2952;
   --deep:#081d3c;
   --cream:#faf4eb;
@@ -529,6 +544,12 @@ dialog .btn{margin-top:16px;background:var(--cream);color:var(--navy);border-col
   .svc-cta{flex-direction:column;align-items:flex-start}
   .legal button{margin:0 18px 0 0}
 }
+/* Same top bar as the shop: pill as tall as its neighbour on small tablets, and out of the way on very small phones */
+@media(min-width:561px) and (max-width:760px){.stat-pill{height:44px}}
+@media(max-width:350px){.stat-wrap{display:none}.bar .logo{flex:none}}
+/* Small phones: the line under the title stays on one line, same size as on the shop */
+@media(max-width:385px){.hero .sub{font-size:10px;letter-spacing:.17em;line-height:1.76}}
+@media(max-width:340px){.hero .sub{font-size:9px;letter-spacing:.12em;line-height:1.95}}
 @media(max-width:400px){.stat-pill .opt{display:none}.bar .logo,.nav-top .logo{width:58px}.stat-pill{padding:0 11px;gap:6px;letter-spacing:.08em}.bar-right{gap:8px}}
 @media(prefers-reduced-motion:reduce){.stat-pill i{animation:none}html{scroll-behavior:auto}*{transition:none!important}.plan{opacity:1!important;transform:none!important;filter:none!important}.plan::after{display:none}.marquee ul{animation:none}footer::before{animation:none;display:none}}
 
