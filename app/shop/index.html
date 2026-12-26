@@ -38,7 +38,8 @@ function insets(){var c=getComputedStyle(document.getElementById('sa'));return '
 function tell(){var v=insets();fr.name=v;try{fr.contentWindow.postMessage({vyleInsets:v},S)}catch(e){}}
 fr.name=insets();
 addEventListener('resize',function(){tell();setTimeout(tell,400)});
-fr.src=S+to;
+// The opening pages have a ready-made copy that never waits for the shop's server.
+fr.src=S+(to==='/'?'/home.html':to==='/ar'?'/ar-home.html':to);
 // The shop tells this page where it is, so reopening the app lands on the same shop page.
 addEventListener('message',function(e){var d=e.data;if(e.origin===S)tell();if(e.origin!==S||!d||typeof d.vyleShop!=='string'||!/^\/(?!\/)/.test(d.vyleShop))return;
   try{history.replaceState(null,'','/app/shop/?to='+encodeURIComponent(d.vyleShop))}catch(err){}
