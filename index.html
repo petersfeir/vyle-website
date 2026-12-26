@@ -78,6 +78,11 @@ var ua=navigator.userAgent,ios=/iP(hone|ad|od)/.test(ua)||(navigator.platform===
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="'+S+'"]');if(!a||navigator.standalone||e.metaKey||e.ctrlKey||e.shiftKey)return;
   var m=new URL(a.href);if(!/^\/(ar)?$/.test(m.pathname)||(!ios&&Date.now()-ok<27e4))return;
   var was=a.getAttribute('href');a.href=S+(m.pathname==='/ar'?'/ar-home.html':'/home.html')+m.search+m.hash;setTimeout(function(){a.setAttribute('href',was)},1200)},true);
+// Leaving for another VYLE page: rest the background film at the tap, so the phone puts all its power into opening the next page
+// (Safari opened the shop about 1.6 seconds later without this). It plays again if you come back.
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||e.defaultPrevented||a.target==='_blank'||e.metaKey||e.ctrlKey||e.shiftKey||!/^http/.test(a.protocol))return;
+  if(a.origin===location.origin&&a.pathname===location.pathname)return;
+  var v=document.getElementById('film');if(!v||v.paused)return;v.pause();setTimeout(function(){if(!document.hidden){var p=v.play();if(p&&p.catch)p.catch(function(){})}},5000)});
 })();
 </script>
 <script type="application/ld+json">
