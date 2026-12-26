@@ -729,5 +729,6 @@ addEventListener('wheel',function(e){var now=Date.now(),fresh=now-last>250;last=
   clearTimeout(rt);if(acc>=400){armed=false;go();return}rt=setTimeout(function(){acc=0;reset()},500)},{passive:true});
 })();
 </script>
+<script>if(/SamsungBrowser/i.test(navigator.userAgent)){var sbs=document.createElement('script');sbs.src='/assets/samsung.js?v=1';sbs.async=false;document.body.appendChild(sbs)}</script>
 </body>
 </html>

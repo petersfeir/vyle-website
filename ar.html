@@ -1338,5 +1338,6 @@ function showBuild(preset){show(`<div class="rf pk"><p class="label">صمّم ب
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href="#build"]');if(!a)return;e.preventDefault();if(typeof setMenu==='function')try{setMenu(false)}catch(_){}showBuild(+a.dataset.n||0)});
 if(location.hash==='#build'){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}addEventListener('load',()=>setTimeout(showBuild,300),{once:true})}
 </script>
+<script>if(/SamsungBrowser/i.test(navigator.userAgent)){var sbs=document.createElement('script');sbs.src='/assets/samsung.js?v=1';sbs.async=false;document.body.appendChild(sbs)}</script>
 </body>
 </html>
