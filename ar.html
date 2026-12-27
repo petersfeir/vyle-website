@@ -556,9 +556,8 @@ dialog .btn{margin-top:16px;background:var(--cream);color:var(--navy);border-col
   .svc-cta{flex-direction:column;align-items:flex-start}
   .legal button{margin:0 18px 0 0}
 }
-/* Same top bar as the shop: pill as tall as its neighbour on small tablets, and out of the way on very small phones */
+/* Same top bar as the shop: pill as tall as its neighbour on small tablets */
 @media(min-width:561px) and (max-width:760px){.stat-pill{height:44px}}
-@media(max-width:350px){.stat-wrap{display:none}.bar .logo{flex:none}}
 /* Small phones: the line under the title stays on one line, same size as on the shop */
 @media(max-width:385px){.hero .sub{font-size:10px;letter-spacing:.17em;line-height:1.76}}
 @media(max-width:340px){.hero .sub{font-size:9px;letter-spacing:.12em;line-height:1.95}}
@@ -637,6 +636,10 @@ dialog.glass{overflow-x:hidden}
 @media(max-width:370px){.stat-pill{width:142px}.bar-lang{width:40px}.bar-right{gap:6px}}
 /* Phone: no month in the pill, so the text sits centred like the Arabic one */
 @media(max-width:760px){.stat-b em,.stat-pill .opt{display:none!important}}
+/* Very narrow phones (or a large display size): the pill stays, with shorter words, so the spots always show. Same on the shop */
+@media(max-width:359px){.bar .logo{flex:none}.stat-pill{width:min(calc(100vw - 222px),112px);padding:0 4px}.stat-roll{padding:0 4px;margin:0 -4px}.stat-roll>span{column-gap:5px}.stat-pill .opt2{display:none}}
+@media(max-width:314px){.stat-roll i{display:none}}
+@media(max-width:302px){.stat-pill{width:calc(100vw - 214px);font-size:8px;padding:0 1px}.stat-pill b{font-size:13px}.stat-roll{padding:0;margin:0}.stat-roll>span{column-gap:4px}}
 /* Popups: the page behind stays still while one is open */
 html.modal-open,html.modal-open body{overflow:hidden;overscroll-behavior:none}
 dialog{overscroll-behavior:contain}
@@ -679,7 +682,7 @@ h1,h2,h3{line-height:1.25}
   <div class="bar-right">
     <a class="bar-lang" href="/" lang="en" hreflang="en" aria-label="English version" data-lang-switch style="font-family:Montserrat,sans-serif;font-size:12px;letter-spacing:.12em">EN</a>
     <a class="bar-login label" href="/portal/ar/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2h1v7h-9V7zm1.5 0h4V5a2 2 0 0 0-4 0z"/></svg>دخول العملاء</a>
-    <div class="stat-wrap"><button class="stat-pill" type="button" id="stat-btn" aria-expanded="false" aria-controls="stat-card" aria-label="4 علامات تجارية تنمو معنا"><span class="stat-roll" aria-hidden="true"><span class="stat-a"><i></i><b class="num-to" id="helped" data-to="4">4</b><span>علامات تجارية <span class="opt">تنمو </span>معنا</span></span><span class="stat-b"><i></i><b id="stat-n"></b><span id="stat-w"></span><em id="stat-m"><span class="m-long"></span><span class="m-short"></span></em></span></span></button>
+    <div class="stat-wrap"><button class="stat-pill" type="button" id="stat-btn" aria-expanded="false" aria-controls="stat-card" aria-label="4 علامات تجارية تنمو معنا"><span class="stat-roll" aria-hidden="true"><span class="stat-a"><i></i><b class="num-to" id="helped" data-to="4">4</b><span>علامات تجارية <span class="opt">تنمو </span><span class="opt2">معنا</span></span></span><span class="stat-b"><i></i><b id="stat-n"></b><span id="stat-w"></span><em id="stat-m"><span class="m-long"></span><span class="m-short"></span></em></span></span></button>
       <div class="stat-card" id="stat-card" hidden>
         <p class="stat-row"><i class="g" aria-hidden="true"></i><b>4</b><span>علامات تجارية تنمو معنا</span></p>
         <p class="stat-row"><i class="o" aria-hidden="true"></i><b id="card-n"></b><span id="card-t"></span></p>
