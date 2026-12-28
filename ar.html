@@ -439,7 +439,7 @@ dialog.watch .btn{width:100%}
 .shop-box .btn:hover{background:var(--mist)}
 @media(max-width:560px){.shop-box .btn{width:100%}}
 @media(prefers-reduced-motion:reduce){.shop-box.in::after,.soon i{animation:none}}
-.sticker{position:fixed;z-index:25;left:calc(env(safe-area-inset-left,0px) + 20px);bottom:calc(env(safe-area-inset-bottom,0px) + 20px);display:flex;align-items:center;height:52px;min-width:52px;padding:0 14px;gap:0;border:1px solid #faf4eb59;border-radius:40px;background:#0c2952e6;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--cream);font:700 11px/1 'Montserrat',sans-serif;letter-spacing:.14em;text-transform:uppercase;box-shadow:0 10px 30px #081d3c80;cursor:pointer}
+.sticker{position:fixed;z-index:25;left:calc(env(safe-area-inset-left,0px) + 20px);bottom:calc(env(safe-area-inset-bottom,0px) + 20px);display:flex;align-items:center;height:52px;min-width:52px;padding:0 14px;gap:0;border:1px solid #faf4eb59;border-radius:40px;background:#0c2952e6;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--cream);font:700 11px/1 'Montserrat','Tajawal',sans-serif;letter-spacing:.14em;text-transform:uppercase;box-shadow:0 10px 30px #081d3c80;cursor:pointer}
 .sticker svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .sticker b{position:absolute;top:-9px;right:-12px;display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:20px;background:var(--cream);color:var(--navy);font-size:10px;font-weight:800;letter-spacing:.02em;box-shadow:0 4px 12px #081d3c66}
 .sticker span{max-width:0;overflow:hidden;white-space:nowrap;transition:max-width .35s ease,margin .35s ease}
@@ -659,7 +659,7 @@ h1,h2,h3{line-height:1.25}
 /* The moving brand strip runs left to right, and the floating buttons swap sides so they don't cover text that starts on the right */
 .marquee{direction:ltr}.brands .label{padding-left:0;padding-right:var(--gl)}
 .wa{right:auto;left:calc(env(safe-area-inset-left,0px) + 20px)}
-.sticker{left:auto!important;right:calc(env(safe-area-inset-right,0px) + 20px)}
+.sticker{left:auto!important;right:calc(env(safe-area-inset-right,0px) + 20px)}.sticker span{line-height:1.9}
 @media(max-width:560px){.sticker{right:calc(env(safe-area-inset-right,0px) + 14px)}}
 </style>
 </head>
