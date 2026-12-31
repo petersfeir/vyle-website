@@ -727,7 +727,7 @@ function filmGuard(v){var s=document.createElement('img');s.className=v.classNam
  v.addEventListener('timeupdate',on);v.addEventListener('pause',off);document.addEventListener('visibilitychange',off)}
 // If the phone blocks the film (iPhone Low Power Mode, in-app browsers), swap in the same film as a moving image so it never shows a play button.
 function filmFallback(v,src,tall,base){var done=false,ua=navigator.userAgent,webkit=/iP(hone|ad|od)/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)||(/Safari/.test(ua)&&!/Chrome|Chromium|Android|Edg/.test(ua));
-function go(){if(done||!v.paused)return;done=true;var img=document.createElement('img'),loop=base+(tall?'monolith-loop.webp':'monolith-loop-wide.webp');img.className=v.className;img.alt='';img.setAttribute('aria-hidden','true');
+function go(){if(done||!v.paused)return;if(v.leaving){setTimeout(go,2500);return}done=true;var img=document.createElement('img'),loop=base+(tall?'monolith-loop.webp':'monolith-loop-wide.webp');img.className=v.className;img.alt='';img.setAttribute('aria-hidden','true');
  img.style.cssText='position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;pointer-events:none';
  img.onerror=function(){if(img.src.indexOf('loop')<0)img.src=loop;else img.remove()};
  if(webkit)img.src=src;else if(tall||!matchMedia('(prefers-reduced-motion: reduce)').matches)img.src=loop;else return;
